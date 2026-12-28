@@ -53,6 +53,25 @@
         .glow-purple { box-shadow: 0 0 24px -6px rgba(139, 92, 246, 0.55); }
         .glow-emerald { box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.55); }
         .glow-amber { box-shadow: 0 0 24px -6px rgba(245, 158, 11, 0.55); }
+        .glow-rose { box-shadow: 0 0 28px -6px rgba(244, 63, 94, 0.6); }
+
+        .who-card {
+            transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+        }
+        .who-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: rgba(244, 63, 94, 0.7);
+            background-color: rgba(39, 51, 78, 0.92);
+        }
+        .who-card-winner {
+            border-color: #fb7185 !important;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(245, 158, 11, 0.14)) !important;
+            box-shadow: 0 0 30px -6px rgba(244, 63, 94, 0.6);
+        }
+        .who-card-dim {
+            opacity: 0.55;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+        }
 
         .option-card {
             transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease;
@@ -125,7 +144,7 @@
                     <h1 class="font-extrabold text-lg leading-none tracking-tight bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
                         Bizim Ekip
                     </h1>
-                    <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Canlı Arkadaş Quiz Oyunu</p>
+                    <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Canlı Arkadaş Parti Oyunu</p>
                 </div>
             </div>
 
@@ -183,13 +202,13 @@
             <div class="text-center mb-9">
                 <div class="inline-flex items-center gap-2 bg-violet-500/15 border border-violet-500/30 text-violet-300 px-4 py-1.5 rounded-full text-xs font-bold mb-4">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    <span>Canlı Oda · Geniş Ekran Oyun Gecesi</span>
+                    <span>Canlı Oda · Klasik Quiz + Kim Daha Çok?</span>
                 </div>
                 <h2 class="text-5xl font-extrabold tracking-tight text-white mb-3">
                     Bizim Ekip
                 </h2>
                 <p class="text-slate-400 text-lg max-w-xl mx-auto">
-                    Arkadaşlarını gerçekten tanıyor musun? Gizli sorularını yaz, blöfü yakala ve grubun dedektifi ol.
+                    Arkadaşlarını gerçekten tanıyor musun? İster gizli sorularını yaz, ister 180 soruluk <strong class="text-rose-300">Kim Daha Çok?</strong> kaosuna dal.
                 </p>
             </div>
 
@@ -345,53 +364,122 @@
                 <!-- Sağ: Oyun Ayarları & Başlat -->
                 <div class="lg:col-span-5 flex flex-col gap-6">
                     <div class="glass rounded-3xl p-6">
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center justify-between mb-4">
                             <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
                                 <i data-lucide="sliders-horizontal" class="w-5 h-5 text-violet-400"></i>
-                                Oyun Ayarları
+                                Mod & Ayarlar
                             </h3>
                             <span id="settings-role-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
                                 Salt Okunur
                             </span>
                         </div>
 
-                        <!-- Kişi Başı Soru Sayısı -->
+                        <!-- Mod Seçici -->
                         <div class="mb-5">
-                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Kişi Başı Soru Sayısı</label>
-                            <div class="grid grid-cols-3 gap-2" id="setting-qpp-group">
-                                <button type="button" data-qpp="4" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">4 Soru</button>
-                                <button type="button" data-qpp="5" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">5 Soru</button>
-                                <button type="button" data-qpp="6" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">6 Soru</button>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Oyun Modu</label>
+                            <div class="grid grid-cols-2 gap-2.5" id="lobby-mode-selector">
+                                <button type="button" data-mode="classic" class="mode-btn text-left p-3 rounded-2xl border-2 transition">
+                                    <div class="text-lg mb-1">🎯</div>
+                                    <div class="text-sm font-extrabold leading-tight">Klasik Quiz</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">4 şıklı gizli sorular</div>
+                                </button>
+                                <button type="button" data-mode="who" class="mode-btn text-left p-3 rounded-2xl border-2 transition">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-lg">👥</span>
+                                        <span class="text-[10px] font-extrabold bg-rose-500/25 text-rose-200 px-1.5 py-0.5 rounded-full">YENİ</span>
+                                    </div>
+                                    <div class="text-sm font-extrabold leading-tight">Kim Daha Çok?</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">180 hazır soru & ifşa</div>
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Soru Süresi -->
-                        <div class="mb-5">
-                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Soru Süresi</label>
-                            <div class="grid grid-cols-4 gap-2" id="setting-time-group">
-                                <button type="button" data-time="20" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">20 sn</button>
-                                <button type="button" data-time="30" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">30 sn</button>
-                                <button type="button" data-time="45" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">45 sn</button>
-                                <button type="button" data-time="0" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">Süresiz</button>
+                        <!-- KLASİK MOD AYARLARI -->
+                        <div id="classic-settings-panel">
+                            <!-- Kişi Başı Soru Sayısı -->
+                            <div class="mb-5">
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Kişi Başı Soru Sayısı</label>
+                                <div class="grid grid-cols-3 gap-2" id="setting-qpp-group">
+                                    <button type="button" data-qpp="4" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">4 Soru</button>
+                                    <button type="button" data-qpp="5" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">5 Soru</button>
+                                    <button type="button" data-qpp="6" class="setting-btn py-2.5 rounded-xl font-bold text-sm border transition">6 Soru</button>
+                                </div>
+                            </div>
+
+                            <!-- Soru Süresi -->
+                            <div class="mb-5">
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Soru Süresi</label>
+                                <div class="grid grid-cols-4 gap-2" id="setting-time-group">
+                                    <button type="button" data-time="20" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">20 sn</button>
+                                    <button type="button" data-time="30" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">30 sn</button>
+                                    <button type="button" data-time="45" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">45 sn</button>
+                                    <button type="button" data-time="0" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">Süresiz</button>
+                                </div>
+                            </div>
+
+                            <!-- Hız Bonusu -->
+                            <div class="flex items-center justify-between bg-[#111827] border border-slate-800 rounded-2xl p-4">
+                                <div>
+                                    <p class="text-sm font-bold text-white">Hız Bonusu (+0 / +20)</p>
+                                    <p class="text-xs text-slate-400">Hızlı bilen ekstra puan kapar</p>
+                                </div>
+                                <button type="button" id="setting-speed-toggle" class="w-12 h-7 rounded-full p-1 transition flex items-center bg-emerald-500">
+                                    <span id="setting-speed-knob" class="w-5 h-5 rounded-full bg-white shadow transition-transform translate-x-5"></span>
+                                </button>
+                            </div>
+
+                            <!-- Mini Kurallar Hatırlatma -->
+                            <div class="mt-5 pt-5 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
+                                <p>• Herkes <strong class="text-slate-200">sadece kendi hakkında</strong> gizli soru yazar.</p>
+                                <p>• Doğru cevap <strong class="text-emerald-400">+100</strong> · Dengeli soru sahibine <strong class="text-amber-400">+50</strong>.</p>
+                                <p>• Oyun boyu 1'er kez <strong class="text-cyan-400">%50</strong> ve <strong class="text-amber-400">2x</strong> jokeri var.</p>
                             </div>
                         </div>
 
-                        <!-- Hız Bonusu -->
-                        <div class="flex items-center justify-between bg-[#111827] border border-slate-800 rounded-2xl p-4">
-                            <div>
-                                <p class="text-sm font-bold text-white">Hız Bonusu (+0 / +20)</p>
-                                <p class="text-xs text-slate-400">Hızlı bilen ekstra puan kapar</p>
+                        <!-- KİM DAHA ÇOK? MOD AYARLARI -->
+                        <div id="who-settings-panel" class="hidden">
+                            <!-- Tur Sayısı -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tur Sayısı</label>
+                                <div class="grid grid-cols-4 gap-2" id="who-setting-rounds-group">
+                                    <button type="button" data-who-rounds="5" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">5 Tur</button>
+                                    <button type="button" data-who-rounds="10" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">10 Tur</button>
+                                    <button type="button" data-who-rounds="15" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">15 Tur</button>
+                                    <button type="button" data-who-rounds="20" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">20 Tur</button>
+                                </div>
                             </div>
-                            <button type="button" id="setting-speed-toggle" class="w-12 h-7 rounded-full p-1 transition flex items-center bg-emerald-500">
-                                <span id="setting-speed-knob" class="w-5 h-5 rounded-full bg-white shadow transition-transform translate-x-5"></span>
-                            </button>
-                        </div>
 
-                        <!-- Mini Kurallar Hatırlatma -->
-                        <div class="mt-5 pt-5 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
-                            <p>• Herkes <strong class="text-slate-200">sadece kendi hakkında</strong> gizli soru yazar.</p>
-                            <p>• Doğru cevap <strong class="text-emerald-400">+100</strong> · Dengeli soru sahibine <strong class="text-amber-400">+50</strong>.</p>
-                            <p>• Oyun boyu 1'er kez <strong class="text-cyan-400">%50</strong> ve <strong class="text-amber-400">2x</strong> jokeri var.</p>
+                            <!-- Oylama Süresi -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Oylama Süresi</label>
+                                <div class="grid grid-cols-3 gap-2" id="who-setting-time-group">
+                                    <button type="button" data-who-time="15" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">15 sn</button>
+                                    <button type="button" data-who-time="20" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">20 sn</button>
+                                    <button type="button" data-who-time="30" class="setting-btn py-2.5 rounded-xl font-bold text-xs border transition">30 sn</button>
+                                </div>
+                            </div>
+
+                            <!-- Kategoriler (9 adet) -->
+                            <div class="mb-4">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kategoriler</label>
+                                    <div class="flex items-center gap-1.5">
+                                        <span id="who-pool-status" class="text-[11px] font-semibold text-cyan-300">9/9</span>
+                                        <button type="button" id="btn-who-cat-all" class="hidden text-[10px] font-bold text-slate-300 hover:text-white bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-md transition">Tümü</button>
+                                        <button type="button" id="btn-who-reset-seen" class="hidden text-[10px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-md transition" title="Tekrar etmeme geçmişini sıfırlar">Sıfırla</button>
+                                    </div>
+                                </div>
+                                <div id="who-categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
+                                    <!-- JS ile dolar -->
+                                </div>
+                            </div>
+
+                            <!-- Mini Kurallar Hatırlatma -->
+                            <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
+                                <p>• Hazır havuz · <strong class="text-slate-200">Tekrar etmez</strong> · <strong class="text-cyan-300">Kendine oy serbest</strong>.</p>
+                                <p>• Çoğunluğu bilene <strong class="text-emerald-400">+100</strong> · En çok oyu yiyene <strong class="text-rose-400">+50 kurban</strong>.</p>
+                                <p>• Oylar gizli, sonuçta <strong class="text-amber-300">tam ifşa</strong> · Jokersiz ve hızlı.</p>
+                            </div>
                         </div>
                     </div>
 
@@ -404,11 +492,15 @@
                             <i data-lucide="pen-line" class="w-5 h-5"></i>
                             <span>Soru Yazmaya Geç</span>
                         </button>
+                        <button id="btn-start-who" class="hidden w-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-600 hover:from-rose-400 hover:via-fuchsia-400 hover:to-violet-500 text-white font-extrabold text-lg py-4 rounded-2xl transition transform hover:scale-[1.01] active:scale-[0.99] glow-rose flex items-center justify-center gap-2">
+                            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                            <span>Kim Daha Çok? Başlat</span>
+                        </button>
                     </div>
                     <div id="lobby-guest-waiting" class="hidden glass rounded-2xl p-4 text-center border-slate-700/80">
                         <div class="inline-flex items-center gap-2 text-cyan-300 font-bold text-sm">
                             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                            Kurucunun soru yazma aşamasını başlatması bekleniyor...
+                            <span id="lobby-guest-waiting-text">Kurucunun soru yazma aşamasını başlatması bekleniyor...</span>
                         </div>
                     </div>
                 </div>
@@ -551,13 +643,17 @@
         <section id="screen-playing" class="hidden animate-fade-up">
             <!-- Üst Bilgi Şeridi -->
             <div class="glass rounded-2xl px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 flex-wrap">
                     <span id="game-q-counter" class="bg-violet-500/20 border border-violet-400/40 text-violet-200 font-extrabold text-sm px-3.5 py-1.5 rounded-xl">
                         Soru 1 / 10
                     </span>
                     <div id="game-owner-badge" class="flex items-center gap-2 bg-[#111827] border border-slate-700 px-3.5 py-1.5 rounded-xl">
                         <span id="game-owner-emoji" class="text-lg">😎</span>
                         <span class="text-sm text-slate-300"><strong id="game-owner-name" class="text-white">Ahmet</strong> kendi hakkında soruyor</span>
+                    </div>
+                    <div id="who-header-badge" class="hidden items-center gap-2 bg-rose-500/15 border border-rose-400/35 px-3.5 py-1.5 rounded-xl">
+                        <span class="text-base">👥</span>
+                        <span class="text-sm font-bold text-rose-200">Kim Daha Çok?</span>
                     </div>
                 </div>
 
@@ -567,10 +663,15 @@
                         <i data-lucide="timer" class="w-4 h-4 text-cyan-400"></i>
                         <span id="timer-text" class="font-extrabold text-lg tabular-nums text-white">30</span>
                     </div>
-                    <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 bg-[#111827] border border-slate-800 px-3 py-2 rounded-xl">
+                    <span id="classic-kbd-hint" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 bg-[#111827] border border-slate-800 px-3 py-2 rounded-xl">
                         <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">1-4</kbd> Seç ·
                         <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">Enter</kbd> Kilitle ·
                         <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">Boşluk</kbd> Aç
+                    </span>
+                    <span id="who-kbd-hint" class="hidden items-center gap-1.5 text-[11px] font-semibold text-slate-400 bg-[#111827] border border-slate-800 px-3 py-2 rounded-xl">
+                        <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">1-9</kbd> Seç ·
+                        <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">Enter</kbd> Kilitle ·
+                        <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">Boşluk</kbd> İleri
                     </span>
                 </div>
             </div>
@@ -592,9 +693,9 @@
                     </div>
                 </aside>
 
-                <!-- Orta: Soru Kartı ve 2x2 Şıklar -->
+                <!-- Orta: Aktif Mod Kartı -->
                 <div class="lg:col-span-9 space-y-5 order-1 lg:order-2">
-                    <div class="glass rounded-3xl p-7 relative overflow-hidden">
+                    <div id="classic-play-card" class="glass rounded-3xl p-7 relative overflow-hidden">
                         <!-- Durum Şeridi -->
                         <div class="flex items-center justify-between mb-4">
                             <span id="phase-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
@@ -702,6 +803,81 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- B) KİM DAHA ÇOK? MOD KARTI -->
+                    <div id="who-play-card" class="hidden glass rounded-3xl p-7 relative overflow-hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="who-category-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35">
+                                    😂 Kanka Geyiği
+                                </span>
+                                <span id="who-phase-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                    Gizli Oylama
+                                </span>
+                            </div>
+                            <button type="button" id="btn-who-swap" class="hidden bg-[#111827] hover:bg-amber-500/20 border border-amber-500/40 text-amber-200 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Soruyu Değiştir</span>
+                            </button>
+                        </div>
+
+                        <h2 id="who-question-text" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-2">
+                            Soru yükleniyor...
+                        </h2>
+                        <p id="who-hint-text" class="text-xs sm:text-sm text-slate-400 mb-6">
+                            Kendine de oy verebilirsin. Seçimler gizlidir, sonuçlar aynı anda açılır.
+                        </p>
+
+                        <!-- Oyuncu Oylama / Tam İfşa Kartları -->
+                        <div id="who-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            <!-- JS ile dolar -->
+                        </div>
+
+                        <!-- Oylama Alt Çubuğu (Henüz Oy Vermedi) -->
+                        <div id="who-answering-controls" class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span id="who-vote-progress" class="text-xs font-bold text-slate-300 bg-[#111827] border border-slate-700 px-3.5 py-2 rounded-xl">
+                                    0 / 0 oy verdi
+                                </span>
+                                <button type="button" id="btn-who-force-reveal" class="hidden bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    <span>Şimdi Aç</span>
+                                </button>
+                            </div>
+                            <button type="button" id="btn-who-lock" disabled class="bg-gradient-to-r from-rose-500 to-violet-600 hover:from-rose-400 hover:to-violet-500 disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base px-8 py-3 rounded-xl transition shadow-lg flex items-center gap-2">
+                                <i data-lucide="lock" class="w-4 h-4"></i>
+                                <span>Oyu Kilitle (Enter)</span>
+                            </button>
+                        </div>
+
+                        <!-- Oy Kilitlendi Mesajı -->
+                        <div id="who-locked-banner" class="hidden mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-center gap-3">
+                            <span class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-sm px-5 py-2.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span id="who-locked-text">Oyun gizlice kilitlendi! Diğer oyuncular bekleniyor...</span>
+                            </span>
+                            <button type="button" id="btn-who-force-reveal-locked" class="hidden bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold text-xs px-4 py-2.5 rounded-full transition flex items-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>Beklemeden Şimdi Aç</span>
+                            </button>
+                        </div>
+
+                        <!-- Tam İfşa Tur Sonu Özeti (Savunma notu yok, hızlı akış) -->
+                        <div id="who-revealed-panel" class="hidden mt-6 pt-5 border-t border-slate-800 space-y-4">
+                            <div id="who-round-points-list" class="flex flex-wrap gap-2">
+                                <!-- JS ile dolar -->
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" id="btn-who-next" class="hidden bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-600 hover:from-rose-400 hover:via-fuchsia-400 hover:to-violet-500 text-white font-extrabold text-base px-8 py-3.5 rounded-2xl transition shadow-lg flex items-center gap-2">
+                                    <span id="btn-who-next-label">Sonraki Tur (Boşluk)</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                                <p id="who-next-waiting-note" class="hidden text-xs text-slate-400 self-center">
+                                    Kurucunun sonraki tura geçmesi bekleniyor...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -722,8 +898,8 @@
                     <!-- JS ile dolar -->
                 </div>
 
-                <!-- Komik Unvan Rozetleri -->
-                <div class="mb-9 text-left">
+                <!-- Komik Unvan Rozetleri (Sadece Klasik Modda) -->
+                <div id="final-titles-section" class="mb-9 text-left">
                     <h3 class="text-sm font-extrabold text-slate-400 uppercase tracking-wider mb-3 text-center">Geceye Damga Vuran Unvanlar</h3>
                     <div id="final-titles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <!-- JS ile dolar -->
@@ -831,6 +1007,382 @@
             "Sosyal medyada gizlice en çok baktığım şey?"
         ];
 
+
+        // --- KİM DAHA ÇOK? HAZIR SORU HAVUZU (9 Kategori x 20 Soru = 180 Soru) ---
+        const WHO_CATEGORIES = [
+        {
+                "id": "kanka",
+                "label": "Kanka Geyiği",
+                "emoji": "😂",
+                "desc": "Hafif, günlük, herkesin rahat güleceği muhabbetler",
+                "questions": [
+                        "Sadece '5 dakikaya oradayım' deyip henüz yataktan çıkmamış olma ihtimali en yüksek kişi?",
+                        "Grubun WhatsApp mesajlarına sesli yanıt atıp 4 dakikalık podcast çeken kişi?",
+                        "Yeni bir ortama girip 10 dakika içinde herkesin en yakın arkadaşı olan kişi?",
+                        "Ciddiyet gerektiren bir ortamda aniden kontrolsüz gülme krizine giren kişi?",
+                        "Aynı hikâyeyi 5. kez 'bunu size anlatmış mıydım?' diye baştan anlatan kişi?",
+                        "Bir filmi açıp yarısına gelmeden koltukta horlayarak uyuyakalan kişi?",
+                        "Fotoğraf çektirmeden önce 'dur çok kötü çıktım' deyip 27 kare daha çektiren kişi?",
+                        "Herkes hararetli tartışırken alakasız bir konu açıp muhabbeti dağıtan kişi?",
+                        "Çok ciddi bir anı anlatırken herkesi güldüren ama kendi gülmeyen kişi?",
+                        "Telefonda konuşurken el kol hareketleri yapıp evin içinde 5 kilometre yürüyen kişi?",
+                        "Kendi esprisine herkesten önce ve herkesten çok gülen kişi?",
+                        "Ekibin buluşma gününü karıştırıp yanlış günde hazırlanmaya çalışan kişi?",
+                        "Sohbette 'bir şey diyeceğim ama kimseye söyleme' deyip 1 dakika sonra her şeyi anlatan kişi?",
+                        "Küçücük bir grip olduğunda sanki ömrünün son saatlerindeymiş gibi davranan kişi?",
+                        "Grup fotoğrafında gözleri kapalı veya alakasız bir yöne bakarken yakalanan kişi?",
+                        "Berberden/kuaförden çıkınca 'çok güzel oldu' deyip eve gidince aynada pişman olan kişi?",
+                        "Çocukluk anısını anlatırken olayın yarısını süsleyerek destana çeviren kişi?",
+                        "İki dakika bir şeye bakıp telefonun galerisinde kaybolarak 2 saat geçiren kişi?",
+                        "Karşısındakini dinliyor gibi başını sallayıp aslında kafasında bambaşka şey düşünen kişi?",
+                        "İlk defa gittiği bir yerde yolu çok iyi biliyormuş gibi davranıp ekibi kaybettiren kişi?"
+                ]
+        },
+        {
+                "id": "kaos",
+                "label": "Kaos & İfşa",
+                "emoji": "🔥",
+                "desc": "Satma, yalan, dedikodu ve 'niye beni seçtiniz?' kavgası",
+                "questions": [
+                        "Telefonu yanlışlıkla gruba düşse ilk sileceği şey en bol olan kişi?",
+                        "İyi bir fırsat çıksa gözünü kırpmadan grubu satıp ilk kaçacak kişi?",
+                        "Bir sırrı 'mezara kadar saklarım' deyip aynı akşam en az iki kişiye çıtlatan kişi?",
+                        "Tartışmayı kazandıktan sonra bile 'az önce şunu da demeliydim' diye saatlerce düşünen kişi?",
+                        "Kendi yaptığı hatayı ustaca başkasına yıkıp bir de haklı çıkabilen kişi?",
+                        "Bir ortamda kavga çıkmasa bile ufak bir laf atıp ortalığı kızıştırmayı seven kişi?",
+                        "'Ben hiç dedikodu yapmam' dedikten hemen sonra en detaylı analizi yapan kişi?",
+                        "İçten içe haklı olduğunu bilse de sırf gıcıklığına tam tersini savunan kişi?",
+                        "Gruptaki herkesin gizli bir ekran görüntüsünü arşivinde saklıyor olma ihtimali en yüksek kişi?",
+                        "Yıllar önce kendisine yapılan ufak bir yamuğu hâlâ deftere yazılı tutan en kindar kişi?",
+                        "Olayı hiç bilmemesine rağmen dedikoduda en mantıklı ve en tehlikeli teoriyi üreten kişi?",
+                        "Sessiz sakin durup sinirlenince herkesi şok edecek en ağır çıkışı yapan kişi?",
+                        "Yanlışlıkla birinin eski fotoğrafını beğenip panikle hesabını dondurmaya kadar giden kişi?",
+                        "Hem 'beni hiç karıştırmayın' deyip hem de olayın bütün detaylarını ilk soran kişi?",
+                        "Grubun sohbet geçmişi sızdırılsa en önce başı belaya girecek kişi?",
+                        "İki kişi arasında arabuluculuk yapmaya çalışırken olayı iki kat büyüten kişi?",
+                        "Haksız olduğunu %100 anladığı halde asla geri vites yapmayan en inatçı kişi?",
+                        "Bir arkadaşını savunurken ondan daha sinirli olup karşı tarafla davalık olacak kişi?",
+                        "Kendi mesajını silip 'ne yazmıştın?' sorusuna sadece 'yanlışlık oldu' diyerek gizem kasan kişi?",
+                        "Önemli bir bilgiyi herkese eşit değil, önce kendi favori kişisine fısıldayan kişi?"
+                ]
+        },
+        {
+                "id": "absurt",
+                "label": "Absürt Senaryo",
+                "emoji": "👽",
+                "desc": "Zombi kıyameti, ıssız ada, milyon dolar, saçma hayaller",
+                "questions": [
+                        "Zombi kıyameti patlasa panikten ilk 10 dakikada elenecek kişi?",
+                        "Uzaylılar dünyaya inse hiç korkmadan yanlarına gidip sohbet açmaya çalışan kişi?",
+                        "Issız adaya düşse hayatta kalmak yerine önce hindistanceviziyle şaka yapıp morali bozulacak kişi?",
+                        "Korku filminde 'ses gelen bodruma ben bir bakayım' deyip ilk giden kişi?",
+                        "Bir günlüğüne görünmez olsa dünyayı kurtarmak yerine tamamen saçma bir trollük yapacak kişi?",
+                        "Yanlışlıkla gizli bir tarikata katılıp 3 hafta boyunca kulüp sandığı için çıkmayan kişi?",
+                        "Zaman makinesi bulsa tarihi değiştirmek yerine sadece eski bir yemeği yemeye gidecek kişi?",
+                        "Bir sabah kedi veya köpek olarak uyansa hayatından zerre şikâyet etmeyecek kişi?",
+                        "Milyon dolarlık bir müzede 'buna dokunmayın' yazısını görüp sırf meraktan dokunan kişi?",
+                        "Hayvanlarla konuşabilse en çok mahalle kedileriyle dedikodu yapacak kişi?",
+                        "Asansörde tanımadığı biriyle 2 saat mahsur kalsa çıkışta nikâh şahidi olacak kadar samimileşen kişi?",
+                        "Bir yarışmada tüm Türkiye izlerken en basit soruda donup rezil olacak kişi?",
+                        "Bir aksiyon filminde ana karakter olmak yerine arka planda döner yiyerek olayı izleyen kişi?",
+                        "Kendi heykelinin dikilmesini en çok isteyecek ve açılışa takım elbiseyle gidecek kişi?",
+                        "Elektrikler 1 hafta kesilse ilk 3 saatte mum ışığında hayatı sorgulayıp pes edecek kişi?",
+                        "Bir günlüğüne başka birinin bedenine geçse onun hayatını altüst edip geri veren kişi?",
+                        "Denizde yüzerken ayağına yosun değdiği an köpekbalığı saldırısı sanıp suyun üstünde koşan kişi?",
+                        "Süper gücü olsa kesin en gereksiz ve en tembel işlerde kullanacak kişi?",
+                        "Bir mafya dizisine figüran diye girip yanlışlıkla başrolü kapacak kişi?",
+                        "Piyangodan para çıksa 'gizli tutacağım' deyip ertesi gün mahalleye davul zurna getiren kişi?"
+                ]
+        },
+        {
+                "id": "discord",
+                "label": "Oyun / Discord Ekibi",
+                "emoji": "🎮",
+                "desc": "Mikrofon kazaları, tilt olma, suçu takıma atma",
+                "questions": [
+                        "Oyun kaybedildiğinde önce 'benlik bir şey yok, takım kötü' diyerek suçu dağıtan kişi?",
+                        "Mikrofonunu kapalı sanıp arkada evde geçen en komik olayı tüm odaya dinleten kişi?",
+                        "Son elde 'bu son maç, yatıyorum' deyip sabahın 5'ine kadar lobiden çıkmayan kişi?",
+                        "Ping veya FPS bahane edip aslında tamamen kendi hatasıyla ölen kişi?",
+                        "Bir oyuna 200 saat gömüp ilk günkü kadar kötü oynamaya devam eden kişi?",
+                        "Haritanın en alakasız köşesinde tek başına gezerken pusuya düşüp 'kimse gelmedi' diyen kişi?",
+                        "Sesli sohbette 'geldim geldim' deyip 20 dakika mutfaktan geri dönmeyen kişi?",
+                        "İnterneti bir anda kesilince suçu modemden başlayıp tüm ülkeye atan kişi?",
+                        "Oyun başında 'bugün çok sakinim, tilt olmam' deyip 5. dakikada klavyeye kafa atacak kıvama gelen kişi?",
+                        "Takımın en önemli anında el bombasını veya yeteneğini yanlışlıkla kendi arkadaşına atan kişi?",
+                        "Büyük bir indirimde 'kesin oynarım' diye 10 oyun alıp hiçbirini indirmeyen kişi?",
+                        "Discord'da ekran paylaşırken yanlışlıkla özel bir sekmesini veya mesajını açıp yakalanan kişi?",
+                        "Herkes taktik konuşurken altta reels kaydırıp 'ha ne, tekrar söyle' diyen kişi?",
+                        "Maç kazanınca MVP olmasa bile sanki maçı tek başına taşımış gibi övünen kişi?",
+                        "Yeni çıkan bir oyuna herkesi gazlayıp aldırdıktan 2 gün sonra sıkılıp bırakan kişi?",
+                        "Kulaklığı takılıyken dışarıdan çağıranı duymayıp evde paniğe yol açan kişi?",
+                        "Takımda en sessiz oynayıp maç sonu tek bir cümleyle herkesi bitiren kişi?",
+                        "İyi bir ganimet veya silah görünce arkadaşını kurtarmak yerine önce onu toplayan kişi?",
+                        "Arkadan köpek, elektrik süpürgesi veya TV sesi açıp bas-konuş kullanmayan kişi?",
+                        "Rastgele bir yabancıyla oyun içinde tartışmaya girip akşamı orada tüketen kişi?"
+                ]
+        },
+        {
+                "id": "ask",
+                "label": "Aşk, Flört & İlişki",
+                "emoji": "💘",
+                "desc": "Ghosting, ilk buluşma rezillikleri, kıskançlık ve stalk",
+                "questions": [
+                        "Karşıdaki kişiden tek bir günaydın mesajı alıp kafasında düğün salonunu bile tutan kişi?",
+                        "'Artık kimseyi takmayacağım' dedikten 2 gün sonra eski mesajları tekrar okuyan kişi?",
+                        "İlk buluşmada heyecandan saçma bir espri yapıp gece uyurken aklına geldikçe utanan kişi?",
+                        "Birinin sosyal medya hesabını stalklarken 2017 yılındaki bir fotoğrafa kadar inen kişi?",
+                        "Hoşlandığı kişiyle konuşurken gruba ekran görüntüsü atıp 'şuna ne yazayım?' diye kurul toplayan kişi?",
+                        "Flörtü 10 dakika geç yazınca hemen 'kesin benden soğudu' senaryosunu yazan kişi?",
+                        "Kırmızı bayrakları görüp 'ben onu düzeltirim' diyerek direkt içeri atlayan kişi?",
+                        "Cevap yazmadan önce mesajı 14 kere yazıp silen ve en sonunda 'aynen' gönderen kişi?",
+                        "Kıskançlık yapmıyormuş gibi davranıp aslında her takipçiyi gizlice analiz eden kişi?",
+                        "İlk görüşte âşık olup 3 hafta sonra neden hoşlandığını unutan en maymun iştahlı kişi?",
+                        "Ayrılık sonrası en hüzünlü şarkıları açıp hiç yaşamamış gibi trip atan kişi?",
+                        "Flörtünü etkilemek için hiç bilmediği bir konuda uzman gibi konuşup yakalanan kişi?",
+                        "Mesaja hemen dönerse 'çok hevesli görünmeyeyim' diye bilerek 47 dakika bekleten kişi?",
+                        "Eski sevgilisinin yeni sevgilisini tüm arkadaşlarına detaylı sunumla araştırtan kişi?",
+                        "İlk randevuya yanlış kıyafet seçtiğini yolda fark edip bütün akşam gerilen kişi?",
+                        "Arkadaşının ilişkisine en iyi terapist tavsiyelerini verip kendi ilişkisinde sıfır çeken kişi?",
+                        "Birine 'iyi ki varsın' yazmak yerine lafı dolaştırıp şakaya vuran en utangaç kişi?",
+                        "İlişkide en ufak bir küslükte 'ben gidiyorum' blöfü yapıp 1 saat sonra dayanamayan kişi?",
+                        "Sadece sesi güzel veya gülüşü tatlı diye bütün kusurları görmezden gelen kişi?",
+                        "Grubun içinde en beklenmedik anda 'size bir şey söylemem lazım' diye aşk bombası patlatacak kişi?"
+                ]
+        },
+        {
+                "id": "para",
+                "label": "Para & Savurganlık",
+                "emoji": "💸",
+                "desc": "Cimrilik, hesaptan kaçma, saçma harcamalar ve maaş batırma",
+                "questions": [
+                        "Maaş veya harçlık yattığı gün zengin gibi yaşayıp 4. günde makarnaya dönen kişi?",
+                        "Bir şeyi 'indirimde, kaçmaz' diye alıp hiç ihtiyacı olmadığı halde eve getiren kişi?",
+                        "Hesap geldiğinde aniden telefonuna bakan veya lavaboya gitmesi gereken kişi?",
+                        "Ucuz diye 3 kilometre yürüyüp yol üstünde 4 katı gereksiz şeye para harcayan kişi?",
+                        "100 TL indirim kovalamak için saatlerce site gezen ama gece 2'de yemek siparişi gömen kişi?",
+                        "Eline geçen her parayı yemeğe harcayıp 'önce boğaz' diyen kişi?",
+                        "Bir kere arkadaş grubuna ısmarladıysa o iyiliği 3 ay şakayla hatırlatan kişi?",
+                        "Büyük bir iş veya yatırım hayaliyle zengin olma planı anlatıp en sonunda zarar eden kişi?",
+                        "Kredi kartı ekstresini görünce 'bunu ben mi harcamışım?' deyip şok geçiren kişi?",
+                        "Cebinde son 50 TL kalsa bile onu kahveye veya lüks bir abur cubura gömecek kişi?",
+                        "Pazarlık yaparken karşı tarafı pes ettirip fiyatı yarıya indirme potansiyeli en yüksek kişi?",
+                        "İnternette gece yarısı görüp aldığı saçma ürün kargo gelince utanan kişi?",
+                        "Sürekli 'tasarruf edeceğim, birikim yapıyorum' deyip aynı akşam yeni plan kuran kişi?",
+                        "Hesap bölüşülürken 'ben sadece su içtim' hesabını kuruşuna kadar çıkaran kişi?",
+                        "Zengin olursa arkadaşlarından kaçmak yerine hepsine garip hediyeler alacak kişi?",
+                        "Küçük bir abonelik ücretini aylarca iptal etmeyi unutup boşuna para ödeyen kişi?",
+                        "Dolabında etiketi hâlâ üstünde duran, hiç giyilmemiş kıyafeti en çok olan kişi?",
+                        "Biri borç istese hayır diyemeyip kendi parasından olan en yumuşak kalpli kişi?",
+                        "En lüks restorana girip fiyatlara bakınca 'pek aç değilmişim' diyerek sadece çay söyleyen kişi?",
+                        "Yemekten sonra son lokma kalınca 'ayıp olmasın' deyip tabağı silip süpüren kişi?"
+                ]
+        },
+        {
+                "id": "huylar",
+                "label": "Tuhaf Huylar",
+                "emoji": "🧠",
+                "desc": "Geç dönme, 12 alarm, uyku düzeni ve garip alışkanlıklar",
+                "questions": [
+                        "Mesajı bildirimden okuyup 'sonra dönerim' diyerek 3 gün sonra hatırlayan kişi?",
+                        "Sabah 7'den itibaren 5 dakika arayla 12 tane alarm kurup yine de uyuyakalan kişi?",
+                        "Yemeği yerken kesinlikle bir video açıp yarım saat izlenecek şey arayan kişi?",
+                        "Evden çıkarken kapıyı/ocağı kontrol etmek için merdivenden 3 kez geri dönen kişi?",
+                        "Tarayıcısında en az 47 tane açık sekme tutup 'lazım olur' diye kapatmayan kişi?",
+                        "Bir şarkıya takıntı yapıp bıkana kadar 2 gün aralıksız sadece onu dinleyen kişi?",
+                        "Buzdolabını hiçbir şey olmadığını bildiği halde 20 dakikada bir açıp boş boş bakan kişi?",
+                        "Duşta kendi kendine hararetli tartışmalar yapıp hayali konuşmalarda herkesi yenen kişi?",
+                        "Gece 3'te aniden hayatı düzene sokma gazı gelip sabah 11'de her şeyi unutan kişi?",
+                        "Biriyle konuşurken kalem, saç veya elindeki herhangi bir şeyle oynamadan duramayan kişi?",
+                        "Şarjı %5'e düşmeden prize takmayan ve hep 'şarj aleti olan var mı?' diyen kişi?",
+                        "İnternette bir şey almadan önce 2 hafta boyunca 80 yorum ve video izleyen en kararsız kişi?",
+                        "Bir bardak suyu yarım bırakıp her odaya ayrı ayrı bardak biriktiren kişi?",
+                        "Uyku düzeni tamamen çökmüş olup güneş doğunca yeni uykusu gelen kişi?",
+                        "Aynı restorana gidip menüye 5 dakika baktıktan sonra yine her zamanki şeyi söyleyen kişi?",
+                        "Kargosunun nerede olduğunu her 2 saatte bir uygulamadan kontrol eden en sabırsız kişi?",
+                        "Bir şeye şaşırdığında veya sinirlendiğinde kesin kendine has tek bir tepki cümlesi olan kişi?",
+                        "Müzik dinlerken kendini klip çekiyormuş sanıp camda/ayna karşısında triplere giren kişi?",
+                        "Çantasından veya cebinden alakasız ve hayat kurtaran garip eşyalar çıkan kişi?",
+                        "Konuşurken 'kısaca anlatayım' dedikten sonra 15 dakika durmadan konuşan kişi?"
+                ]
+        },
+        {
+                "id": "tatil",
+                "label": "Tatil & Gece Hayatı",
+                "emoji": "🌙",
+                "desc": "Plan bozma, eve en son dönen, yolculuk ve mekân olayları",
+                "questions": [
+                        "Geceden 'yarın kesin dışarıdayız' diye gaz verip buluşmaya 1 saat kala planı bozan kişi?",
+                        "Tatil valizine 'belki lazım olur' diye 18 tişört koyup yine aynı 2 tişörtü giyen kişi?",
+                        "Bütün gece enerjisi bitmeyip herkes yorgunken 'hadi bir yere daha gidelim' diyen kişi?",
+                        "Dışarı çıkıldıktan 40 dakika sonra 'eve dönsek mi ya?' bakışı atmaya başlayan kişi?",
+                        "Tatile çıkarken kimlik, cüzdan veya şarj aletini evde unutma ihtimali en yüksek kişi?",
+                        "Bilinmeyen bir şehirde sadece restoran yorumlarına bakıp 40 dakika aç yürüyen kişi?",
+                        "Gece yarısı 'açık çorbacı veya kokoreççi var mıdır?' ekibini örgütleyen kişi?",
+                        "Otel odasına girer girmez ilk iş yatağa zıplayıp klima kumandasını sahiplenen kişi?",
+                        "Arabada yardımcı koltuğuna (DJ koltuğuna) oturup en alakasız şarkıları peş peşe açan kişi?",
+                        "Trafikte şarkı söylerken yan araçtaki adamla göz göze gelip anında donan kişi?",
+                        "Garsonun veya güvenliğin 'olmaz' dediği bir yerden tatlı dille içeri girebilen kişi?",
+                        "Planlı tatil yapmak yerine 'oraya gidince bakarız' deyip doğaçlama kaosa sürükleyen kişi?",
+                        "Tatil bittiğinde herkesin 200 fotoğrafını çekip kendine 1 tane bile çekilmeyen kişi?",
+                        "Yolculukta otobüs veya uçak kalkar kalkmaz kafayı cama yaslayıp varışa kadar uyuyan kişi?",
+                        "Gece dışarıda üşüyüp 'bana bir şey olmaz' dedikten sonra herkesin ceketini isteyen kişi?",
+                        "Yeni açılan bir mekâna gidip kalabalıktan 5 dakika sonra başka yere kaçmak isteyen kişi?",
+                        "Sabah erken kalkıp kahvaltıya gidelim diye anlaşılan saatte hâlâ mışıl mışıl uyuyan kişi?",
+                        "Bir gece dışarı çıkıp dönüşte eve kadar başına 3 farklı film gibi olay gelen kişi?",
+                        "Mekânda otururken sürekli masanın yerini beğenmeyip 'şuraya geçelim mi' diyen kişi?",
+                        "Bir buluşma sonrası eve gidince gruba 'çok iyi gündü, tekrar yapalım' diye ilk yazan kişi?"
+                ]
+        },
+        {
+                "id": "bahane",
+                "label": "Kriz & Bahane Ustası",
+                "emoji": "🕵️",
+                "desc": "Çevirmeye yakalanma, yalan uydurma ve sıyrılma taktikleri",
+                "questions": [
+                        "Trafik çevirmesinde polisi en inandırıcı hikâyeyle ikna edip ceza yemeden sıyrılan kişi?",
+                        "Bir işi yapmadığı halde son dakikada herkesin inandığı o mantıklı bahaneyi uyduran kişi?",
+                        "Geç kaldığında 'trafik / otobüs / kedim hastalandı' repertuarı en geniş kişi?",
+                        "Sınavdan veya işten önce 'hiç çalışmadım, mahvoldum' deyip en yüksek sonucu alan kişi?",
+                        "Önemli bir günü unutup anında Oscarlık telafi hikâyesi üreten kişi?",
+                        "Telefonda konuşurken 'şarjım bitiyor, çekmiyor' taktiğiyle ustaca kaçan kişi?",
+                        "Bir şeyi kırdığında veya bozduğunda 'bence zaten önceden böyleydi' savunması yapan kişi?",
+                        "Hoşlanmadığı bir davetten kırıcı olmadan çıkmak için Oscarlık hastalık senaryosu yazan kişi?",
+                        "Kriz anında herkes panik yaparken soğukkanlılıkla tek başına durumu kurtaran kişi?",
+                        "Bir yere girilmesi yasakken 'biz arkadaşa bakıp çıkacağız' özgüveniyle geçebilen kişi?",
+                        "Mesaja 2 gün dönmeyip 'bildirim gelmemiş ya, şimdi gördüm' bahanesini en çok kullanan kişi?",
+                        "Bir yalanı yakalansa bile gözünün içine baka baka 'yanlış anlamışsın' diye çevirebilen kişi?",
+                        "Yaptığı yemek kötü olunca 'ben zaten baharatı az severim' diyerek üste çıkan kişi?",
+                        "Önemli bir dosyayı unutup 'bilgisayar çöktü, açılmıyor' kartını oynayan kişi?",
+                        "Yanlışlıkla aradığı kişiye 'elim çarpmış' demek yerine 2 dakika sohbet edip kapatan kişi?",
+                        "Eski bir olay yüzüne vurulduğunda konuyu saniyesinde başka bir yere çevirebilen kişi?",
+                        "Patron veya hoca aniden soru sorduğunda hiç bilmediği halde akıcı konuşarak sıyrılan kişi?",
+                        "Bir sırrı az kalsın ağzından kaçırdığında 'şaka yapıyorum ya, yüzünü görmeliydin' diye kurtaran kişi?",
+                        "İki tarafı da idare etmek için her ikisine ayrı mantıklı açıklama yapabilen en diplomatik kişi?",
+                        "Bütün deliller aleyhinde olsa bile yüzündeki masum ifadeyle herkesi şüpheye düşüren kişi?"
+                ]
+        }
+];
+        const WHO_CATEGORY_IDS = WHO_CATEGORIES.map(c => c.id);
+        const WHO_SEEN_STORAGE_KEY = 'be_who_seen_ids';
+
+        function getSeenWhoIds() {
+            try {
+                const raw = localStorage.getItem(WHO_SEEN_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(parsed) ? parsed : []);
+            } catch {
+                return new Set();
+            }
+        }
+
+        function saveSeenWhoIds(seenSet) {
+            try {
+                localStorage.setItem(WHO_SEEN_STORAGE_KEY, JSON.stringify([...seenSet]));
+            } catch {}
+        }
+
+        function getWhoPoolByCategories(catIds) {
+            const validIds = (Array.isArray(catIds) && catIds.length > 0)
+                ? catIds.filter(id => WHO_CATEGORY_IDS.includes(id))
+                : WHO_CATEGORY_IDS;
+            const activeIds = validIds.length > 0 ? validIds : WHO_CATEGORY_IDS;
+            const pool = [];
+            WHO_CATEGORIES.forEach(cat => {
+                if (!activeIds.includes(cat.id)) return;
+                cat.questions.forEach((text, i) => {
+                    pool.push({
+                        poolId: `${cat.id}_${i}`,
+                        category: cat.id,
+                        categoryLabel: cat.label,
+                        categoryEmoji: cat.emoji,
+                        text
+                    });
+                });
+            });
+            return pool;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildWhoDeck(catIds, totalRounds) {
+            const pool = getWhoPoolByCategories(catIds);
+            const seenSet = getSeenWhoIds();
+            const unseen = shuffleArray(pool.filter(item => !seenSet.has(item.poolId)));
+
+            let deck = [];
+            if (unseen.length >= totalRounds) {
+                deck = unseen.slice(0, totalRounds);
+            } else {
+                deck = [...unseen];
+                const takenIds = new Set(deck.map(d => d.poolId));
+                pool.forEach(item => seenSet.delete(item.poolId));
+                const rest = shuffleArray(pool.filter(item => !takenIds.has(item.poolId)));
+                deck = [...deck, ...rest.slice(0, Math.max(0, totalRounds - deck.length))];
+            }
+
+            deck.forEach(item => seenSet.add(item.poolId));
+            saveSeenWhoIds(seenSet);
+            return deck;
+        }
+
+        function pickReplacementWhoQuestion(catIds, currentPoolId, usedPoolIdsSet) {
+            const pool = getWhoPoolByCategories(catIds);
+            const seenSet = getSeenWhoIds();
+
+            let candidates = pool.filter(item => !seenSet.has(item.poolId) && !usedPoolIdsSet.has(item.poolId));
+            if (candidates.length === 0) {
+                candidates = pool.filter(item => !seenSet.has(item.poolId) && item.poolId !== currentPoolId);
+            }
+            if (candidates.length === 0) {
+                pool.forEach(item => seenSet.delete(item.poolId));
+                candidates = pool.filter(item => !usedPoolIdsSet.has(item.poolId) && item.poolId !== currentPoolId);
+            }
+            if (candidates.length === 0) {
+                candidates = pool.filter(item => item.poolId !== currentPoolId);
+            }
+            if (candidates.length === 0) {
+                candidates = pool;
+            }
+
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            if (currentPoolId) seenSet.add(currentPoolId);
+            if (chosen) seenSet.add(chosen.poolId);
+            saveSeenWhoIds(seenSet);
+            return chosen;
+        }
+
+        function getActiveWhoSettings() {
+            const raw = state.room?.whoSettings || {};
+            const validCats = Array.isArray(raw.categories)
+                ? raw.categories.filter(id => WHO_CATEGORY_IDS.includes(id))
+                : WHO_CATEGORY_IDS.slice();
+            return {
+                totalRounds: [5, 10, 15, 20].includes(Number(raw.totalRounds)) ? Number(raw.totalRounds) : 10,
+                timeLimit: [15, 20, 30].includes(Number(raw.timeLimit)) ? Number(raw.timeLimit) : 20,
+                categories: validCats.length > 0 ? validCats : WHO_CATEGORY_IDS.slice()
+            };
+        }
+
+        function getRoomMode() {
+            return state.room?.mode === 'who' ? 'who' : 'classic';
+        }
+
+        function getActiveTimeLimit() {
+            if (!state.room) return 0;
+            if (getRoomMode() === 'who') {
+                return getActiveWhoSettings().timeLimit;
+            }
+            return state.room.settings?.timeLimit || 0;
+        }
+
         // --- WEB AUDIO API SES MOTORU ---
         let soundEnabled = localStorage.getItem('be_sound') !== 'off';
         let audioCtx = null;
@@ -871,6 +1423,7 @@
             correct: () => { playTone(523, 0.1, 'triangle', 0.12); playTone(659, 0.1, 'triangle', 0.12, 0.09); playTone(784, 0.22, 'triangle', 0.14, 0.18); },
             wrong: () => { playTone(260, 0.16, 'sawtooth', 0.08); playTone(200, 0.24, 'sawtooth', 0.08, 0.14); },
             bonus: () => { playTone(659, 0.08, 'sine', 0.1); playTone(880, 0.08, 'sine', 0.1, 0.08); playTone(1046, 0.18, 'sine', 0.12, 0.16); },
+            reveal: () => { playTone(392, 0.11, 'triangle', 0.12); playTone(523, 0.11, 'triangle', 0.12, 0.09); playTone(659, 0.18, 'triangle', 0.14, 0.18); },
             turn: () => { playTone(740, 0.09, 'sine', 0.11); playTone(987, 0.14, 'sine', 0.11, 0.1); },
             final: () => {
                 [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.12, i * 0.11));
@@ -893,17 +1446,20 @@
             unsubs: [],
             writingSlot: 0,
             selectedOption: null,
+            whoSelectedTarget: null,
             pendingDouble: false,
             pending50: false,
             pendingRemoved: [],
             lastTimerSecond: null,
             timerInterval: null,
             lastPhaseKey: null,
+            lastWhoSwapKey: null,
             lastFinalCelebrated: false,
             titleFlashInterval: null,
             defaultTitle: 'Bizim Ekip — Arkadaşlarını Gerçekten Tanıyor musun?',
             scoringInProgress: false,
-            advancingPhase: false
+            advancingPhase: false,
+            swappingWho: false
         };
 
         // --- YARDIMCI FONKSİYONLAR ---
@@ -1202,10 +1758,16 @@
                 await setDoc(roomDocRef(code), {
                     hostId: currentUid,
                     status: 'lobby',
+                    mode: 'classic',
                     settings: {
                         questionsPerPlayer: 5,
                         timeLimit: 30,
                         speedBonus: true
+                    },
+                    whoSettings: {
+                        totalRounds: 10,
+                        timeLimit: 20,
+                        categories: WHO_CATEGORY_IDS.slice()
                     },
                     roundOrder: [],
                     currentIndex: 0,
@@ -1285,6 +1847,8 @@
             state.questions = [];
             state.answers = [];
             state.lastPhaseKey = null;
+            state.lastWhoSwapKey = null;
+            state.whoSelectedTarget = null;
             state.lastFinalCelebrated = false;
             localStorage.removeItem('be_last_room');
             document.getElementById('rejoin-banner').classList.add('hidden');
@@ -1306,6 +1870,8 @@
             state.unsubs = [];
             state.roomCode = code;
             state.lastPhaseKey = null;
+            state.lastWhoSwapKey = null;
+            state.whoSelectedTarget = null;
             state.lastFinalCelebrated = false;
             localStorage.setItem('be_last_room', code);
 
@@ -1336,7 +1902,11 @@
             const uAnswers = onSnapshot(answersColRef(code), (snap) => {
                 state.answers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                 renderAll();
-                checkAutoDistribution();
+                if (getRoomMode() === 'who') {
+                    checkAutoWhoReveal();
+                } else {
+                    checkAutoDistribution();
+                }
             }, (err) => console.error('Answers listener error:', err));
 
             state.unsubs = [uRoom, uPlayers, uQuestions, uAnswers];
@@ -1354,6 +1924,11 @@
             if (!state.room || !state.room.roundOrder?.length) return null;
             const qid = state.room.roundOrder[state.room.currentIndex];
             return state.questions.find(q => q.id === qid) || null;
+        }
+
+        function getCurrentWhoAnswers(q) {
+            if (!q) return [];
+            return state.answers.filter(a => a.questionId === q.id && (!a.poolId || a.poolId === q.poolId));
         }
 
         function renderAll() {
@@ -1399,11 +1974,34 @@
             });
 
             const host = isHost();
+            const mode = getRoomMode();
             const badge = document.getElementById('settings-role-badge');
             badge.textContent = host ? 'Kurucu Kontrolü' : 'Salt Okunur';
             badge.className = host
                 ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40'
                 : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+
+            document.querySelectorAll('[data-mode]').forEach(btn => {
+                const m = btn.dataset.mode;
+                const active = m === mode;
+                btn.disabled = !host;
+                if (m === 'who') {
+                    btn.className = `mode-btn text-left p-3 rounded-2xl border-2 transition ${
+                        active
+                            ? 'bg-gradient-to-br from-rose-500/25 to-violet-600/20 border-rose-400 text-white shadow-lg shadow-rose-900/30'
+                            : 'bg-[#111827] border-slate-800 text-slate-400'
+                    } ${host ? 'hover:border-rose-500/60 cursor-pointer' : 'cursor-default opacity-85'}`;
+                } else {
+                    btn.className = `mode-btn text-left p-3 rounded-2xl border-2 transition ${
+                        active
+                            ? 'bg-gradient-to-br from-violet-600/25 to-cyan-500/15 border-violet-400 text-white shadow-lg shadow-violet-900/30'
+                            : 'bg-[#111827] border-slate-800 text-slate-400'
+                    } ${host ? 'hover:border-violet-500/60 cursor-pointer' : 'cursor-default opacity-85'}`;
+                }
+            });
+
+            document.getElementById('classic-settings-panel').classList.toggle('hidden', mode !== 'classic');
+            document.getElementById('who-settings-panel').classList.toggle('hidden', mode !== 'who');
 
             const settings = state.room.settings || { questionsPerPlayer: 5, timeLimit: 30, speedBonus: true };
             document.querySelectorAll('[data-qpp]').forEach(btn => {
@@ -1429,8 +2027,73 @@
             toggle.className = `w-12 h-7 rounded-full p-1 transition flex items-center ${settings.speedBonus ? 'bg-emerald-500' : 'bg-slate-700'} ${host ? 'cursor-pointer' : 'cursor-default opacity-75'}`;
             knob.className = `w-5 h-5 rounded-full bg-white shadow transition-transform ${settings.speedBonus ? 'translate-x-5' : 'translate-x-0'}`;
 
+            const whoSettings = getActiveWhoSettings();
+            document.querySelectorAll('[data-who-rounds]').forEach(btn => {
+                const val = Number(btn.dataset.whoRounds);
+                const active = val === whoSettings.totalRounds;
+                btn.disabled = !host;
+                btn.className = `setting-btn py-2.5 rounded-xl font-bold text-xs border transition ${
+                    active ? 'bg-rose-500/25 border-rose-400 text-white' : 'bg-[#111827] border-slate-800 text-slate-400'
+                } ${host ? 'hover:border-rose-500/60 cursor-pointer' : 'cursor-default opacity-80'}`;
+            });
+            document.querySelectorAll('[data-who-time]').forEach(btn => {
+                const val = Number(btn.dataset.whoTime);
+                const active = val === whoSettings.timeLimit;
+                btn.disabled = !host;
+                btn.className = `setting-btn py-2.5 rounded-xl font-bold text-xs border transition ${
+                    active ? 'bg-cyan-500/25 border-cyan-400 text-white' : 'bg-[#111827] border-slate-800 text-slate-400'
+                } ${host ? 'hover:border-cyan-500/60 cursor-pointer' : 'cursor-default opacity-80'}`;
+            });
+
+            const catGrid = document.getElementById('who-categories-grid');
+            catGrid.innerHTML = '';
+            const selectedPool = getWhoPoolByCategories(whoSettings.categories);
+            const seenSet = getSeenWhoIds();
+            const unseenCount = selectedPool.filter(item => !seenSet.has(item.poolId)).length;
+
+            document.getElementById('who-pool-status').textContent = host
+                ? `${whoSettings.categories.length}/9 · ${unseenCount} yeni`
+                : `${whoSettings.categories.length}/9 seçili (${selectedPool.length} soru)`;
+            document.getElementById('btn-who-cat-all').classList.toggle('hidden', !host || whoSettings.categories.length === WHO_CATEGORY_IDS.length);
+            document.getElementById('btn-who-reset-seen').classList.toggle('hidden', !host || seenSet.size === 0);
+
+            WHO_CATEGORIES.forEach(cat => {
+                const active = whoSettings.categories.includes(cat.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = !host;
+                btn.title = cat.desc;
+                btn.className = `px-2.5 py-2 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 text-left ${
+                    active
+                        ? 'bg-rose-500/20 border-rose-400/70 text-rose-100'
+                        : 'bg-[#111827] border-slate-800 text-slate-500'
+                } ${host ? 'hover:border-rose-400 cursor-pointer' : 'cursor-default opacity-85'}`;
+                btn.innerHTML = `<span class="text-sm shrink-0">${cat.emoji}</span><span class="truncate">${escapeHtml(cat.label)}</span>`;
+                if (host) {
+                    btn.onclick = () => {
+                        const cur = getActiveWhoSettings().categories;
+                        let next;
+                        if (cur.includes(cat.id)) {
+                            if (cur.length <= 1) {
+                                return showToast('En az 1 kategori seçili kalmalı!', 'error');
+                            }
+                            next = cur.filter(id => id !== cat.id);
+                        } else {
+                            next = [...cur, cat.id];
+                        }
+                        updateWhoSettings({ categories: next });
+                    };
+                }
+                catGrid.appendChild(btn);
+            });
+
             document.getElementById('lobby-host-action').classList.toggle('hidden', !host);
+            document.getElementById('btn-start-writing').classList.toggle('hidden', mode !== 'classic');
+            document.getElementById('btn-start-who').classList.toggle('hidden', mode !== 'who');
             document.getElementById('lobby-guest-waiting').classList.toggle('hidden', host);
+            document.getElementById('lobby-guest-waiting-text').textContent = mode === 'who'
+                ? 'Kurucunun Kim Daha Çok? oyununu başlatması bekleniyor...'
+                : 'Kurucunun soru yazma aşamasını başlatması bekleniyor...';
             document.getElementById('lobby-player-hint').classList.toggle('hidden', state.players.length >= 2);
         }
 
@@ -1439,6 +2102,17 @@
             const url = `${window.location.origin}${window.location.pathname}?oda=${state.roomCode}`;
             copyText(url, 'Davet linki kopyalandı!');
         });
+
+        async function updateMode(mode) {
+            if (!isHost()) return;
+            try {
+                await updateDoc(roomDocRef(state.roomCode), {
+                    mode,
+                    updatedAt: Date.now()
+                });
+                SFX.select();
+            } catch (e) { console.error(e); }
+        }
 
         async function updateSettings(patch) {
             if (!isHost()) return;
@@ -1451,20 +2125,110 @@
             } catch (e) { console.error(e); }
         }
 
+        async function updateWhoSettings(patch) {
+            if (!isHost()) return;
+            try {
+                const cur = getActiveWhoSettings();
+                await updateDoc(roomDocRef(state.roomCode), {
+                    whoSettings: { ...cur, ...patch },
+                    updatedAt: Date.now()
+                });
+                SFX.select();
+            } catch (e) { console.error(e); }
+        }
+
+        document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => updateMode(b.dataset.mode)));
         document.querySelectorAll('[data-qpp]').forEach(b => b.addEventListener('click', () => updateSettings({ questionsPerPlayer: Number(b.dataset.qpp) })));
         document.querySelectorAll('[data-time]').forEach(b => b.addEventListener('click', () => updateSettings({ timeLimit: Number(b.dataset.time) })));
         document.getElementById('setting-speed-toggle').addEventListener('click', () => updateSettings({ speedBonus: !state.room.settings.speedBonus }));
+
+        document.querySelectorAll('[data-who-rounds]').forEach(b => b.addEventListener('click', () => updateWhoSettings({ totalRounds: Number(b.dataset.whoRounds) })));
+        document.querySelectorAll('[data-who-time]').forEach(b => b.addEventListener('click', () => updateWhoSettings({ timeLimit: Number(b.dataset.whoTime) })));
+        document.getElementById('btn-who-cat-all').addEventListener('click', () => updateWhoSettings({ categories: WHO_CATEGORY_IDS.slice() }));
+        document.getElementById('btn-who-reset-seen').addEventListener('click', () => {
+            localStorage.removeItem(WHO_SEEN_STORAGE_KEY);
+            showToast('Oynanan soru geçmişi sıfırlandı, 180 soru yeniden hazır!', 'success');
+            renderLobby();
+        });
 
         document.getElementById('btn-start-writing').addEventListener('click', async () => {
             if (!isHost()) return;
             try {
                 await updateDoc(roomDocRef(state.roomCode), {
+                    mode: 'classic',
                     status: 'writing',
                     updatedAt: Date.now()
                 });
                 SFX.join();
             } catch (e) {
                 showErrorModal('Başlatılamadı', e.message);
+            }
+        });
+
+        document.getElementById('btn-start-who').addEventListener('click', async () => {
+            if (!isHost()) return;
+            const whoSettings = getActiveWhoSettings();
+            const deck = buildWhoDeck(whoSettings.categories, whoSettings.totalRounds);
+            if (deck.length === 0) {
+                return showToast('Seçili kategorilerde soru bulunamadı!', 'error');
+            }
+            const now = Date.now();
+            const btn = document.getElementById('btn-start-who');
+            btn.disabled = true;
+            try {
+                const [oldQSnap, oldASnap] = await Promise.all([
+                    getDocs(questionsColRef(state.roomCode)),
+                    getDocs(answersColRef(state.roomCode))
+                ]);
+                const deleteRefs = [];
+                oldQSnap.forEach(d => deleteRefs.push(d.ref));
+                oldASnap.forEach(d => deleteRefs.push(d.ref));
+                for (let i = 0; i < deleteRefs.length; i += 400) {
+                    const delBatch = writeBatch(db);
+                    deleteRefs.slice(i, i + 400).forEach(ref => delBatch.delete(ref));
+                    await delBatch.commit();
+                }
+
+                const batch = writeBatch(db);
+                const roundOrder = [];
+                deck.forEach((item, idx) => {
+                    const qid = `who_${idx}`;
+                    roundOrder.push(qid);
+                    batch.set(questionDocRef(state.roomCode, qid), {
+                        mode: 'who',
+                        poolId: item.poolId,
+                        category: item.category,
+                        categoryLabel: item.categoryLabel,
+                        categoryEmoji: item.categoryEmoji,
+                        text: item.text,
+                        ownerId: 'system',
+                        orderIndex: idx,
+                        scored: false,
+                        swapCount: 0,
+                        resultsSummary: null,
+                        createdAt: now
+                    });
+                });
+
+                batch.update(roomDocRef(state.roomCode), {
+                    mode: 'who',
+                    whoSettings,
+                    status: 'playing',
+                    roundOrder,
+                    currentIndex: 0,
+                    questionPhase: 'answering',
+                    questionStartedAt: now,
+                    questionEndsAt: now + whoSettings.timeLimit * 1000,
+                    updatedAt: now
+                });
+
+                await batch.commit();
+                SFX.join();
+            } catch (e) {
+                console.error(e);
+                showErrorModal('Başlatılamadı', e.message || String(e));
+            } finally {
+                btn.disabled = false;
             }
         });
 
@@ -1658,6 +2422,7 @@
             const now = Date.now();
             try {
                 await updateDoc(roomDocRef(state.roomCode), {
+                    mode: 'classic',
                     status: 'playing',
                     roundOrder,
                     currentIndex: 0,
@@ -1672,15 +2437,37 @@
             }
         });
 
-        // --- OYUN EKRANI RENDER ---
+        // --- OYUN EKRANI YÖNLENDİRİCİ ---
         function renderPlaying() {
+            const isWho = getRoomMode() === 'who';
+            document.getElementById('classic-play-card').classList.toggle('hidden', isWho);
+            document.getElementById('who-play-card').classList.toggle('hidden', !isWho);
+            document.getElementById('game-owner-badge').classList.toggle('hidden', isWho);
+            document.getElementById('who-header-badge').classList.toggle('hidden', !isWho);
+            document.getElementById('who-header-badge').classList.toggle('flex', isWho);
+
+            const classicKbd = document.getElementById('classic-kbd-hint');
+            const whoKbd = document.getElementById('who-kbd-hint');
+            if (isWho) {
+                classicKbd.classList.remove('xl:inline-flex');
+                whoKbd.classList.add('xl:inline-flex');
+                renderWhoPlaying();
+            } else {
+                whoKbd.classList.remove('xl:inline-flex');
+                classicKbd.classList.add('xl:inline-flex');
+                renderClassicPlaying();
+            }
+        }
+
+        // --- KLASİK MOD: OYUN EKRANI RENDER ---
+        function renderClassicPlaying() {
             const q = getCurrentQuestion();
             if (!q) return;
 
             const phase = state.room.questionPhase || 'answering';
             const totalQs = state.room.roundOrder.length;
             const isOwner = q.ownerId === currentUid;
-            const phaseKey = `${state.room.currentIndex}_${phase}`;
+            const phaseKey = `classic_${state.room.currentIndex}_${phase}`;
 
             // Faz değişimlerinde yerel seçimleri sıfırla, ses/uyarı tetikle
             if (state.lastPhaseKey !== phaseKey) {
@@ -1797,7 +2584,7 @@
                     btn.onclick = () => {
                         state.selectedOption = idx;
                         SFX.select();
-                        renderPlaying();
+                        renderClassicPlaying();
                     };
                 }
 
@@ -1919,6 +2706,480 @@
             startTimerLoop();
         }
 
+
+        // --- KİM DAHA ÇOK?: OYUN EKRANI RENDER ---
+        function renderWhoPlaying() {
+            const q = getCurrentQuestion();
+            if (!q) return;
+
+            const phase = state.room.questionPhase || 'answering';
+            const totalRounds = state.room.roundOrder.length;
+            const host = isHost();
+            const qAnswers = getCurrentWhoAnswers(q);
+            const myVote = qAnswers.find(a => a.playerId === currentUid);
+
+            const swapKey = `${state.room.currentIndex}_${q.swapCount || 0}_${q.poolId || ''}`;
+            const phaseKey = `who_${swapKey}_${phase}`;
+
+            if (state.lastWhoSwapKey && state.lastWhoSwapKey.startsWith(`${state.room.currentIndex}_`) && state.lastWhoSwapKey !== swapKey && phase === 'answering') {
+                state.whoSelectedTarget = null;
+                state.lastTimerSecond = null;
+                showToast('Kurucu soruyu değiştirdi!', 'info');
+            }
+            state.lastWhoSwapKey = swapKey;
+
+            if (state.lastPhaseKey !== phaseKey) {
+                state.lastPhaseKey = phaseKey;
+                if (phase === 'answering') {
+                    state.whoSelectedTarget = null;
+                    state.lastTimerSecond = null;
+                    startTitleAlert('(!) Yeni Oylama — Bizim Ekip');
+                } else if (phase === 'revealed') {
+                    SFX.reveal();
+                    startTitleAlert('(!) Sonuçlar Açıldı — Bizim Ekip');
+                }
+            }
+
+            document.getElementById('game-q-counter').textContent = `Tur ${state.room.currentIndex + 1} / ${totalRounds}`;
+            document.getElementById('who-category-pill').textContent = `${q.categoryEmoji || '🎲'} ${q.categoryLabel || 'Genel'}`;
+            document.getElementById('who-question-text').textContent = q.text;
+
+            const phaseBadge = document.getElementById('who-phase-badge');
+            if (phase === 'answering') {
+                phaseBadge.textContent = 'Gizli Oylama';
+                phaseBadge.className = 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+            } else {
+                phaseBadge.textContent = 'Tam İfşa — Sonuçlar!';
+                phaseBadge.className = 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/45';
+            }
+
+            const swapBtn = document.getElementById('btn-who-swap');
+            swapBtn.classList.toggle('hidden', !(host && phase === 'answering'));
+            swapBtn.disabled = state.swappingWho;
+
+            // Sol Canlı Skor Tablosu (Gizli: oy verilen kişi asla görünmez)
+            const sb = document.getElementById('game-scoreboard');
+            sb.innerHTML = '';
+            const sortedScores = [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+            sortedScores.forEach((p, idx) => {
+                const pVoted = qAnswers.some(a => a.playerId === p.id);
+                let statusHtml = '';
+                if (pVoted) {
+                    statusHtml = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Oy Verdi ✓</span>';
+                } else if (phase === 'answering') {
+                    statusHtml = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Düşünüyor...</span>';
+                } else {
+                    statusHtml = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300">Oy Vermedi</span>';
+                }
+
+                const row = document.createElement('div');
+                row.className = `bg-[#111827] border rounded-2xl p-3 flex items-center justify-between gap-2 ${p.id === currentUid ? 'border-rose-500/50' : 'border-slate-800'}`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xs font-extrabold text-slate-500 w-4">${idx + 1}</span>
+                        <span class="text-xl shrink-0">${escapeHtml(p.avatarEmoji || '😎')}</span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</p>
+                            <div class="mt-0.5">${statusHtml}</div>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-base text-cyan-300 tabular-nums shrink-0">${p.score || 0}</span>
+                `;
+                sb.appendChild(row);
+            });
+
+            const voteCounts = {};
+            qAnswers.forEach(a => {
+                voteCounts[a.targetPlayerId] = (voteCounts[a.targetPlayerId] || 0) + 1;
+            });
+            const maxVotes = qAnswers.length > 0 ? Math.max(...Object.values(voteCounts), 0) : 0;
+            const summary = q.resultsSummary || null;
+            const winners = summary?.winners ?? Object.keys(voteCounts).filter(uid => voteCounts[uid] === maxVotes && maxVotes > 0);
+            const totalVotes = summary?.totalVotes ?? qAnswers.length;
+
+            const hint = document.getElementById('who-hint-text');
+            if (phase === 'answering') {
+                hint.textContent = 'Kendine de oy verebilirsin. Seçimler gizlidir, sonuçlar aynı anda açılır.';
+                hint.className = 'text-xs sm:text-sm text-slate-400 mb-6';
+            } else if (totalVotes === 0) {
+                hint.textContent = 'Bu tur kimse oy vermedi — puan dağıtılmadı.';
+                hint.className = 'text-sm font-bold text-amber-300 mb-6';
+            } else {
+                const winnerNames = winners
+                    .map(wid => {
+                        const wp = state.players.find(pl => pl.id === wid);
+                        return wp ? `${wp.avatarEmoji} ${wp.name}` : '';
+                    })
+                    .filter(Boolean)
+                    .join(', ');
+                if (winners.length > 1) {
+                    hint.textContent = `Beraberlik! En çok oyu (${maxVotes}) paylaşanlar: ${winnerNames} — Çoğunluğa +100, liderlere +50 kurban bonusu!`;
+                } else {
+                    hint.textContent = `En çok oy (${maxVotes}): ${winnerNames} — Çoğunluğu bilenlere +100, kurban bonusu +50!`;
+                }
+                hint.className = 'text-sm font-bold text-rose-200 mb-6';
+            }
+
+            const grid = document.getElementById('who-players-grid');
+            grid.innerHTML = '';
+            const displayPlayers = phase === 'revealed'
+                ? [...state.players].sort((a, b) => (voteCounts[b.id] || 0) - (voteCounts[a.id] || 0))
+                : [...state.players];
+
+            displayPlayers.forEach((p, idx) => {
+                const voters = qAnswers.filter(a => a.targetPlayerId === p.id);
+                const count = voters.length;
+                const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                const isWinner = phase === 'revealed' && maxVotes > 0 && winners.includes(p.id);
+                const isSelected = phase === 'answering' && (myVote ? myVote.targetPlayerId === p.id : state.whoSelectedTarget === p.id);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = phase !== 'answering' || !!myVote;
+
+                let cls = 'who-card relative overflow-hidden text-left p-4 rounded-2xl border-2 flex flex-col gap-3 min-h-[100px] justify-between ';
+                if (phase === 'revealed') {
+                    cls += isWinner
+                        ? 'who-card-winner'
+                        : (count === 0 ? 'who-card-dim bg-[#111827]' : 'bg-[#111827] border-slate-700');
+                } else if (isSelected) {
+                    cls += 'option-selected';
+                } else {
+                    cls += 'bg-[#111827] border-slate-700/90';
+                }
+                btn.className = cls;
+
+                if (!btn.disabled) {
+                    btn.onclick = () => {
+                        state.whoSelectedTarget = p.id;
+                        SFX.select();
+                        renderWhoPlaying();
+                    };
+                }
+
+                const barHtml = phase === 'revealed'
+                    ? `<div class="absolute inset-y-0 left-0 ${isWinner ? 'bg-rose-500/20' : 'bg-violet-500/15'} pointer-events-none transition-all duration-500" style="width:${pct}%"></div>`
+                    : '';
+
+                let rightBadgeHtml = '';
+                if (phase === 'revealed') {
+                    rightBadgeHtml = `<span class="text-xs font-extrabold ${isWinner ? 'text-rose-200' : 'text-slate-300'} shrink-0">${count} oy · %${pct}</span>`;
+                } else if (myVote && myVote.targetPlayerId === p.id) {
+                    rightBadgeHtml = `<span class="text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full shrink-0">Seçimin ✓</span>`;
+                } else if (!myVote && idx < 9) {
+                    rightBadgeHtml = `<span class="text-[11px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700 w-6 h-6 rounded-lg flex items-center justify-center shrink-0">${idx + 1}</span>`;
+                }
+
+                let footerHtml = '';
+                if (phase === 'revealed') {
+                    if (voters.length > 0) {
+                        const chips = voters.map(a => {
+                            const vp = state.players.find(pl => pl.id === a.playerId);
+                            const vName = vp ? vp.name : 'Oyuncu';
+                            const vEmoji = vp ? vp.avatarEmoji : '👤';
+                            const selfNote = a.playerId === p.id ? ' <span class="text-amber-300">(kendine)</span>' : '';
+                            return `<span class="inline-flex items-center gap-1 bg-slate-900/90 border border-slate-600/80 text-[11px] font-bold px-2.5 py-0.5 rounded-full text-slate-100">${escapeHtml(vEmoji)} ${escapeHtml(vName)}${selfNote}</span>`;
+                        }).join('');
+                        footerHtml = `<div class="relative z-10 flex flex-wrap items-center gap-1.5">${chips}</div>`;
+                    } else {
+                        footerHtml = `<div class="relative z-10 text-[11px] text-slate-500 font-medium">Oy almadı</div>`;
+                    }
+                }
+
+                const winnerRibbon = isWinner
+                    ? `<div class="relative z-10 inline-flex items-center gap-1.5 self-start bg-rose-500/30 border border-rose-300/60 text-rose-100 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">🎯 En Çok Oy · +50 Kurban</div>`
+                    : '';
+
+                btn.innerHTML = `
+                    ${barHtml}
+                    <div class="relative z-10 flex items-center justify-between gap-2.5 w-full">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl border-2 shrink-0" style="background:${escapeHtml(p.color || '#8b5cf6')}25; border-color:${escapeHtml(p.color || '#8b5cf6')}">
+                                ${escapeHtml(p.avatarEmoji || '😎')}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-extrabold text-sm sm:text-base text-white truncate">${escapeHtml(p.name)}${p.id === currentUid ? ' <span class="text-cyan-400 text-xs font-bold">(Sen)</span>' : ''}</p>
+                            </div>
+                        </div>
+                        ${rightBadgeHtml}
+                    </div>
+                    ${winnerRibbon}
+                    ${footerHtml}
+                `;
+                grid.appendChild(btn);
+            });
+
+            const showVoteCtrls = phase === 'answering' && !myVote;
+            document.getElementById('who-answering-controls').classList.toggle('hidden', !showVoteCtrls);
+            document.getElementById('who-locked-banner').classList.toggle('hidden', !(phase === 'answering' && myVote));
+
+            const progressText = `${qAnswers.length} / ${state.players.length} kişi oy verdi`;
+            document.getElementById('who-vote-progress').textContent = progressText;
+            document.getElementById('who-locked-text').textContent = `Oyun gizlice kilitlendi! (${progressText})`;
+
+            document.getElementById('btn-who-force-reveal').classList.toggle('hidden', !(showVoteCtrls && host));
+            document.getElementById('btn-who-force-reveal-locked').classList.toggle('hidden', !(phase === 'answering' && myVote && host));
+            document.getElementById('btn-who-lock').disabled = !state.whoSelectedTarget;
+
+            document.getElementById('who-revealed-panel').classList.toggle('hidden', phase !== 'revealed');
+            if (phase === 'revealed') {
+                const pList = document.getElementById('who-round-points-list');
+                pList.innerHTML = '';
+
+                if (totalVotes === 0) {
+                    const emptyBadge = document.createElement('div');
+                    emptyBadge.className = 'bg-slate-800/80 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold';
+                    emptyBadge.textContent = 'Bu tur puan kazanılmadı.';
+                    pList.appendChild(emptyBadge);
+                } else {
+                    const roundPtsMap = summary?.playerRoundPoints || {};
+                    const displayOrder = [...state.players].sort((a, b) => {
+                        const ta = roundPtsMap[a.id]?.total ?? 0;
+                        const tb = roundPtsMap[b.id]?.total ?? 0;
+                        return tb - ta;
+                    });
+
+                    displayOrder.forEach(pl => {
+                        const entry = roundPtsMap[pl.id];
+                        const matchPts = entry?.matchPts ?? (qAnswers.some(a => a.playerId === pl.id && winners.includes(a.targetPlayerId)) ? 100 : 0);
+                        const victimPts = entry?.victimPts ?? (winners.includes(pl.id) ? 50 : 0);
+                        const total = entry?.total ?? (matchPts + victimPts);
+
+                        const badge = document.createElement('div');
+                        if (matchPts > 0 && victimPts > 0) {
+                            badge.className = 'bg-amber-500/20 border border-amber-400/50 text-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-extrabold';
+                            badge.textContent = `${pl.avatarEmoji} ${pl.name}: +${total} (Çoğunluk +100 · Kurban +50)`;
+                        } else if (matchPts > 0) {
+                            badge.className = 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 px-3.5 py-1.5 rounded-xl text-xs font-bold';
+                            badge.textContent = `${pl.avatarEmoji} ${pl.name}: +${total} (Çoğunluk)`;
+                        } else if (victimPts > 0) {
+                            badge.className = 'bg-rose-500/15 border border-rose-400/40 text-rose-200 px-3.5 py-1.5 rounded-xl text-xs font-bold';
+                            badge.textContent = `${pl.avatarEmoji} ${pl.name}: +${total} (Kurban)`;
+                        } else {
+                            badge.className = 'bg-slate-800/70 border border-slate-700 text-slate-400 px-3.5 py-1.5 rounded-xl text-xs font-semibold';
+                            badge.textContent = `${pl.avatarEmoji} ${pl.name}: +0`;
+                        }
+                        pList.appendChild(badge);
+                    });
+                }
+
+                const isLast = state.room.currentIndex >= totalRounds - 1;
+                document.getElementById('btn-who-next-label').textContent = isLast ? 'Final ve Podyumu Gör (Boşluk)' : 'Sonraki Tur (Boşluk)';
+                document.getElementById('btn-who-next').classList.toggle('hidden', !host);
+                document.getElementById('who-next-waiting-note').classList.toggle('hidden', host);
+            }
+
+            startTimerLoop();
+        }
+
+        async function lockWhoVote() {
+            const q = getCurrentQuestion();
+            if (!q || getRoomMode() !== 'who' || state.room.questionPhase !== 'answering') return;
+            if (!state.whoSelectedTarget) return;
+
+            const aid = `${q.id}_${currentUid}`;
+            const now = Date.now();
+            const responseMs = Math.max(0, now - (state.room.questionStartedAt || now));
+
+            try {
+                await setDoc(answerDocRef(state.roomCode, aid), {
+                    mode: 'who',
+                    questionId: q.id,
+                    poolId: q.poolId || '',
+                    playerId: currentUid,
+                    targetPlayerId: state.whoSelectedTarget,
+                    responseMs,
+                    answeredAt: now,
+                    pointsEarned: 0,
+                    isMajorityMatch: false
+                });
+                SFX.lock();
+                showToast('Oyun gizlice kilitlendi!', 'success');
+                setTimeout(checkAutoWhoReveal, 150);
+            } catch (err) {
+                console.error(err);
+                showToast('Oy kaydedilemedi!', 'error');
+            }
+        }
+
+        document.getElementById('btn-who-lock').addEventListener('click', lockWhoVote);
+
+        function checkAutoWhoReveal() {
+            if (!state.room || state.room.status !== 'playing' || getRoomMode() !== 'who') return;
+            if (state.room.questionPhase !== 'answering' || state.swappingWho || state.scoringInProgress) return;
+            const q = getCurrentQuestion();
+            if (!q || state.players.length === 0) return;
+
+            const qAnswers = getCurrentWhoAnswers(q);
+            const votedIds = new Set(qAnswers.map(a => a.playerId));
+            const allVoted = state.players.every(p => votedIds.has(p.id));
+            if (allVoted && isHost()) {
+                revealWhoRound();
+            }
+        }
+
+        async function swapCurrentWhoQuestion() {
+            if (!isHost() || state.swappingWho || getRoomMode() !== 'who') return;
+            const q = getCurrentQuestion();
+            if (!q || state.room.questionPhase !== 'answering') return;
+
+            state.swappingWho = true;
+            const swapBtn = document.getElementById('btn-who-swap');
+            if (swapBtn) swapBtn.disabled = true;
+
+            try {
+                const whoSettings = getActiveWhoSettings();
+                const usedPoolIds = new Set(state.questions.map(item => item.poolId).filter(Boolean));
+                const nextItem = pickReplacementWhoQuestion(whoSettings.categories, q.poolId, usedPoolIds);
+                if (!nextItem) return;
+
+                const now = Date.now();
+                const batch = writeBatch(db);
+                const ansSnap = await getDocs(answersColRef(state.roomCode));
+                ansSnap.forEach(d => {
+                    if (d.data().questionId === q.id) {
+                        batch.delete(d.ref);
+                    }
+                });
+
+                batch.update(questionDocRef(state.roomCode, q.id), {
+                    poolId: nextItem.poolId,
+                    category: nextItem.category,
+                    categoryLabel: nextItem.categoryLabel,
+                    categoryEmoji: nextItem.categoryEmoji,
+                    text: nextItem.text,
+                    scored: false,
+                    resultsSummary: null,
+                    swapCount: (q.swapCount || 0) + 1
+                });
+
+                batch.update(roomDocRef(state.roomCode), {
+                    questionPhase: 'answering',
+                    questionStartedAt: now,
+                    questionEndsAt: now + whoSettings.timeLimit * 1000,
+                    updatedAt: now
+                });
+
+                await batch.commit();
+                state.whoSelectedTarget = null;
+                state.lastTimerSecond = null;
+                SFX.select();
+            } catch (err) {
+                console.error('Swap error:', err);
+                showToast('Soru değiştirilemedi: ' + (err.message || err), 'error');
+            } finally {
+                state.swappingWho = false;
+                if (swapBtn) swapBtn.disabled = false;
+            }
+        }
+
+        document.getElementById('btn-who-swap').addEventListener('click', swapCurrentWhoQuestion);
+
+        async function revealWhoRound() {
+            if (state.scoringInProgress || state.swappingWho) return;
+            const q = getCurrentQuestion();
+            if (!q || getRoomMode() !== 'who' || state.room.questionPhase !== 'answering') return;
+            state.scoringInProgress = true;
+
+            try {
+                const freshAnsSnap = await getDocs(answersColRef(state.roomCode));
+                const qAnswers = freshAnsSnap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter(a => a.questionId === q.id && (!a.poolId || a.poolId === q.poolId));
+
+                const qRef = questionDocRef(state.roomCode, q.id);
+                const rRef = roomDocRef(state.roomCode);
+
+                await runTransaction(db, async (tx) => {
+                    const qSnap = await tx.get(qRef);
+                    if (!qSnap.exists()) return;
+                    const qData = qSnap.data();
+                    if (qData.scored) {
+                        tx.update(rRef, { questionPhase: 'revealed', updatedAt: Date.now() });
+                        return;
+                    }
+
+                    const voteCounts = {};
+                    qAnswers.forEach(a => {
+                        if (a.targetPlayerId) {
+                            voteCounts[a.targetPlayerId] = (voteCounts[a.targetPlayerId] || 0) + 1;
+                        }
+                    });
+                    const maxVotes = Object.values(voteCounts).length > 0 ? Math.max(...Object.values(voteCounts)) : 0;
+                    const winners = maxVotes > 0
+                        ? Object.keys(voteCounts).filter(pid => voteCounts[pid] === maxVotes)
+                        : [];
+
+                    const involvedPlayerIds = new Set([
+                        ...state.players.map(p => p.id),
+                        ...qAnswers.map(a => a.playerId),
+                        ...winners
+                    ]);
+                    const playerSnaps = {};
+                    for (const pid of involvedPlayerIds) {
+                        const ps = await tx.get(playerDocRef(state.roomCode, pid));
+                        if (ps.exists()) playerSnaps[pid] = ps.data();
+                    }
+
+                    const playerRoundPoints = {};
+                    Object.keys(playerSnaps).forEach(pid => {
+                        playerRoundPoints[pid] = { matchPts: 0, victimPts: 0, total: 0 };
+                    });
+
+                    qAnswers.forEach(a => {
+                        const isMatch = winners.includes(a.targetPlayerId);
+                        const matchPts = isMatch ? 100 : 0;
+                        tx.update(answerDocRef(state.roomCode, a.id), {
+                            isMajorityMatch: isMatch,
+                            pointsEarned: matchPts
+                        });
+                        if (playerRoundPoints[a.playerId]) {
+                            playerRoundPoints[a.playerId].matchPts = matchPts;
+                        }
+                    });
+
+                    winners.forEach(wid => {
+                        if (playerRoundPoints[wid]) {
+                            playerRoundPoints[wid].victimPts = 50;
+                        }
+                    });
+
+                    Object.keys(playerSnaps).forEach(pid => {
+                        const pts = playerRoundPoints[pid];
+                        pts.total = pts.matchPts + pts.victimPts;
+                        if (pts.total > 0) {
+                            tx.update(playerDocRef(state.roomCode, pid), {
+                                score: (playerSnaps[pid].score || 0) + pts.total
+                            });
+                        }
+                    });
+
+                    tx.update(qRef, {
+                        scored: true,
+                        resultsSummary: {
+                            winners,
+                            maxVotes,
+                            totalVotes: qAnswers.length,
+                            voteCounts,
+                            playerRoundPoints
+                        }
+                    });
+                    tx.update(rRef, {
+                        questionPhase: 'revealed',
+                        updatedAt: Date.now()
+                    });
+                });
+            } catch (err) {
+                console.error('Who scoring failed:', err);
+                showToast('Oylama sonucu hesaplanamadı: ' + (err.message || err), 'error');
+            } finally {
+                state.scoringInProgress = false;
+            }
+        }
+
+        document.getElementById('btn-who-force-reveal').addEventListener('click', revealWhoRound);
+        document.getElementById('btn-who-force-reveal-locked').addEventListener('click', revealWhoRound);
+
         // --- SAYAÇ DÖNGÜSÜ ---
         function startTimerLoop() {
             clearInterval(state.timerInterval);
@@ -1926,7 +3187,7 @@
             const timerText = document.getElementById('timer-text');
             const timerBar = document.getElementById('timer-bar');
 
-            const timeLimit = state.room?.settings?.timeLimit || 0;
+            const timeLimit = getActiveTimeLimit();
             if (timeLimit === 0 || state.room?.questionPhase !== 'answering') {
                 timerText.textContent = timeLimit === 0 ? '∞' : '0';
                 timerText.classList.remove('urgent-timer');
@@ -1939,7 +3200,8 @@
                     clearInterval(state.timerInterval);
                     return;
                 }
-                const remMs = Math.max(0, (state.room.questionEndsAt || 0) - Date.now());
+                const rawRemMs = (state.room.questionEndsAt || 0) - Date.now();
+                const remMs = Math.max(0, rawRemMs);
                 const remSec = Math.ceil(remMs / 1000);
                 const pct = Math.max(0, Math.min(100, (remMs / (timeLimit * 1000)) * 100));
 
@@ -1956,11 +3218,20 @@
                     timerText.classList.remove('urgent-timer');
                 }
 
-                if (remMs <= 0 && !state.advancingPhase) {
-                    clearInterval(state.timerInterval);
-                    const q = getCurrentQuestion();
-                    if (isHost() || (q && q.ownerId === currentUid)) {
-                        moveToDistribution();
+                if (rawRemMs <= 0) {
+                    if (getRoomMode() === 'who') {
+                        if (!state.scoringInProgress && !state.swappingWho) {
+                            if (isHost() || rawRemMs <= -2500) {
+                                clearInterval(state.timerInterval);
+                                revealWhoRound();
+                            }
+                        }
+                    } else if (!state.advancingPhase) {
+                        clearInterval(state.timerInterval);
+                        const q = getCurrentQuestion();
+                        if (isHost() || (q && q.ownerId === currentUid)) {
+                            moveToDistribution();
+                        }
                     }
                 }
             };
@@ -2035,7 +3306,7 @@
         document.getElementById('btn-lock-answer').addEventListener('click', lockCurrentAnswer);
 
         function checkAutoDistribution() {
-            if (!state.room || state.room.status !== 'playing' || state.room.questionPhase !== 'answering') return;
+            if (!state.room || state.room.status !== 'playing' || getRoomMode() !== 'classic' || state.room.questionPhase !== 'answering') return;
             const q = getCurrentQuestion();
             if (!q) return;
             const responders = state.players.filter(p => p.id !== q.ownerId);
@@ -2183,7 +3454,7 @@
                 });
                 return;
             }
-            const timeLimit = state.room.settings?.timeLimit || 0;
+            const timeLimit = getActiveTimeLimit();
             const now = Date.now();
             await updateDoc(roomDocRef(state.roomCode), {
                 currentIndex: nextIdx,
@@ -2195,6 +3466,7 @@
         }
 
         document.getElementById('btn-next-question').addEventListener('click', goToNextQuestion);
+        document.getElementById('btn-who-next').addEventListener('click', goToNextQuestion);
 
         // --- FİNAL VE KOMİK UNVANLAR ---
         function computeTitles(players) {
@@ -2264,10 +3536,16 @@
 
         function renderFinal() {
             const sorted = [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
-            const winner = sorted[0];
-            document.getElementById('final-winner-subtitle').textContent = winner
-                ? `Şampiyon: ${winner.avatarEmoji} ${winner.name} (${winner.score || 0} Puan)`
-                : 'Harika bir oyundu!';
+            const topScore = sorted[0]?.score || 0;
+            const champs = sorted.filter(p => (p.score || 0) === topScore);
+            const subtitle = document.getElementById('final-winner-subtitle');
+            if (sorted.length === 0) {
+                subtitle.textContent = 'Harika bir oyundu!';
+            } else if (champs.length > 1) {
+                subtitle.textContent = `Ortak Şampiyonlar: ${champs.map(c => `${c.avatarEmoji} ${c.name}`).join(' & ')} (${topScore} Puan)`;
+            } else {
+                subtitle.textContent = `Şampiyon: ${champs[0].avatarEmoji} ${champs[0].name} (${topScore} Puan)`;
+            }
 
             // Podyum
             const podium = document.getElementById('final-podium');
@@ -2292,23 +3570,27 @@
                 podium.appendChild(col);
             });
 
-            // Unvanlar
-            const titlesGrid = document.getElementById('final-titles-grid');
-            titlesGrid.innerHTML = '';
-            const titles = computeTitles(sorted);
-            titles.forEach(t => {
-                const card = document.createElement('div');
-                card.className = 'bg-[#111827] border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3';
-                card.innerHTML = `
-                    <span class="text-3xl shrink-0">${t.icon}</span>
-                    <div class="min-w-0">
-                        <p class="text-xs font-extrabold text-violet-300 uppercase tracking-wider">${escapeHtml(t.title)}</p>
-                        <p class="text-sm font-bold text-white truncate">${escapeHtml(t.player.avatarEmoji)} ${escapeHtml(t.player.name)}</p>
-                        <p class="text-[11px] text-slate-400 truncate">${escapeHtml(t.desc)}</p>
-                    </div>
-                `;
-                titlesGrid.appendChild(card);
-            });
+            // Unvanlar sadece Klasik modda görünür (Kim Daha Çok'ta sadece sıralama & podyum)
+            const isWhoFinal = getRoomMode() === 'who';
+            document.getElementById('final-titles-section').classList.toggle('hidden', isWhoFinal);
+            if (!isWhoFinal) {
+                const titlesGrid = document.getElementById('final-titles-grid');
+                titlesGrid.innerHTML = '';
+                const titles = computeTitles(sorted);
+                titles.forEach(t => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-[#111827] border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3';
+                    card.innerHTML = `
+                        <span class="text-3xl shrink-0">${t.icon}</span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-violet-300 uppercase tracking-wider">${escapeHtml(t.title)}</p>
+                            <p class="text-sm font-bold text-white truncate">${escapeHtml(t.player.avatarEmoji)} ${escapeHtml(t.player.name)}</p>
+                            <p class="text-[11px] text-slate-400 truncate">${escapeHtml(t.desc)}</p>
+                        </div>
+                    `;
+                    titlesGrid.appendChild(card);
+                });
+            }
 
             // Tam Sıralama
             const fullList = document.getElementById('final-full-list');
@@ -2341,12 +3623,20 @@
         document.getElementById('btn-play-again').addEventListener('click', async () => {
             if (!isHost()) return;
             try {
-                const batch = writeBatch(db);
-                const qSnap = await getDocs(questionsColRef(state.roomCode));
-                qSnap.forEach(d => batch.delete(d.ref));
+                const [qSnap, aSnap] = await Promise.all([
+                    getDocs(questionsColRef(state.roomCode)),
+                    getDocs(answersColRef(state.roomCode))
+                ]);
+                const deleteRefs = [];
+                qSnap.forEach(d => deleteRefs.push(d.ref));
+                aSnap.forEach(d => deleteRefs.push(d.ref));
+                for (let i = 0; i < deleteRefs.length; i += 400) {
+                    const delBatch = writeBatch(db);
+                    deleteRefs.slice(i, i + 400).forEach(ref => delBatch.delete(ref));
+                    await delBatch.commit();
+                }
 
-                const aSnap = await getDocs(answersColRef(state.roomCode));
-                aSnap.forEach(d => batch.delete(d.ref));
+                const batch = writeBatch(db);
 
                 state.players.forEach(p => {
                     batch.update(playerDocRef(state.roomCode, p.id), {
@@ -2381,6 +3671,8 @@
 
                 await batch.commit();
                 state.writingSlot = 0;
+                state.whoSelectedTarget = null;
+                state.lastWhoSwapKey = null;
                 state.lastFinalCelebrated = false;
                 SFX.join();
             } catch (err) {
@@ -2397,8 +3689,28 @@
 
             const q = getCurrentQuestion();
             if (!q) return;
-            const isOwner = q.ownerId === currentUid;
             const phase = state.room.questionPhase;
+
+            if (getRoomMode() === 'who') {
+                const myVote = getCurrentWhoAnswers(q).find(a => a.playerId === currentUid);
+                if (phase === 'answering' && !myVote) {
+                    const num = Number(e.key);
+                    if (num >= 1 && num <= 9 && state.players[num - 1]) {
+                        state.whoSelectedTarget = state.players[num - 1].id;
+                        SFX.select();
+                        renderWhoPlaying();
+                    } else if (e.key === 'Enter' && state.whoSelectedTarget) {
+                        e.preventDefault();
+                        lockWhoVote();
+                    }
+                } else if (e.code === 'Space' && phase === 'revealed' && isHost()) {
+                    e.preventDefault();
+                    goToNextQuestion();
+                }
+                return;
+            }
+
+            const isOwner = q.ownerId === currentUid;
             const myAnswer = state.answers.find(a => a.questionId === q.id && a.playerId === currentUid);
 
             if (phase === 'answering' && !isOwner && !myAnswer) {
