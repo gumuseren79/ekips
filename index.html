@@ -859,11 +859,7 @@ git push</pre>
       }
       renderAll();
     };
-let activeRoom = parseRoomFromUrl() || 'EKIP38';
-    let currentMode = 'trivia';
-    let timerInterval = null;
-    let heartbeatInterval = null;
-    let channel = null;
+
 
     function parseRoomFromUrl() {
       const params = new URLSearchParams(window.location.search);
