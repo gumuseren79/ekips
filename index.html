@@ -18,9 +18,9 @@
       overflow-x: hidden;
     }
     .glass {
-      background: rgba(17, 23, 39, 0.86);
+      background: rgba(17, 23, 39, 0.88);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.2);
     }
     .mono-board {
       display: grid;
@@ -63,8 +63,8 @@
       grid-column: 2 / 10;
       grid-row: 2 / 10;
       border-radius: 16px;
-      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.92), rgba(9, 13, 24, 0.98));
-      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.94), rgba(9, 13, 24, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.32);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -101,7 +101,37 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-2xl border border-amber-400/40 bg-slate-900/95 px-4 py-3 text-sm text-amber-100 shadow-2xl"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-[70] hidden max-w-sm rounded-2xl border border-amber-400/40 bg-slate-900/95 px-4 py-3 text-sm text-amber-100 shadow-2xl"></div>
+
+  <!-- BÜYÜK OKUNABİLİR KART MODALI (Kader / Nasip Kısmet / Komagene / Uzun Boylu Adam / Havuz) -->
+  <div id="cardModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div id="cardModalBox" class="w-full max-w-md rounded-3xl border-2 border-amber-400 bg-slate-900 p-6 text-center shadow-2xl">
+      <div id="cardModalType" class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-black uppercase tracking-widest text-amber-300">KADER KARTI</div>
+      <h3 id="cardModalTitle" class="mt-3 text-2xl font-black text-white">Kart Başlığı</h3>
+      <p id="cardModalText" class="mt-3 text-sm leading-relaxed text-slate-200">Kart açıklaması</p>
+      <div id="cardModalAmount" class="mt-4 rounded-2xl border border-slate-700 bg-slate-950/90 py-3 text-2xl font-black text-emerald-300">+0₺</div>
+      <div id="cardModalSub" class="mt-2 text-xs text-slate-400"></div>
+      <button onclick="confirmCardModal()" class="mt-5 w-full rounded-2xl bg-amber-400 py-3.5 text-sm font-black text-slate-950 hover:bg-amber-300">Anladım / Devam Et</button>
+    </div>
+  </div>
+
+  <!-- YETERSİZ BAKİYE → DEĞERİNİN ALTINA MÜLK SATIŞ MODALI -->
+  <div id="debtModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-md rounded-3xl border-2 border-rose-500/70 p-6 shadow-2xl">
+      <span class="inline-block rounded-full bg-rose-500/20 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-rose-300">Ödeme İçin Nakit Yetersiz</span>
+      <h3 id="debtTitle" class="mt-2 text-xl font-black text-white">Borç: 0₺</h3>
+      <p id="debtDesc" class="mt-1 text-xs text-slate-300"></p>
+      <div class="mt-3 flex items-center justify-between rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-bold">
+        <span>Kasan: <strong id="debtCash" class="text-emerald-300">0₺</strong></span>
+        <span>Gereken: <strong id="debtNeed" class="text-rose-300">0₺</strong></span>
+      </div>
+      <div id="debtPropsList" class="mt-4 max-h-56 space-y-2 overflow-y-auto custom-scroll pr-1"></div>
+      <div class="mt-4 grid grid-cols-1 gap-2">
+        <button id="debtPayBtn" onclick="payPendingDebt()" class="rounded-2xl bg-emerald-500 py-3 text-xs font-black text-slate-950 hover:bg-emerald-400 disabled:opacity-35 disabled:cursor-not-allowed">Ödemeyi Yap ve Devam Et</button>
+        <button id="debtBankruptBtn" onclick="declareBankruptcy()" class="hidden rounded-2xl border border-rose-400/50 bg-rose-500/20 py-2.5 text-xs font-black text-rose-200 hover:bg-rose-500/30">Mülk Kalmadı (Borcu Sıfırla / Geç)</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Ekran Ortası Kare Aksiyon Modalı -->
   <div id="tileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
@@ -191,6 +221,15 @@
       </div>
 
       <div class="xl:col-span-4 space-y-3">
+        <!-- Addis Ababa Havuzu (Üstte Sabit & Net) -->
+        <div class="rounded-2xl border-2 border-emerald-400/60 bg-gradient-to-r from-emerald-950/90 to-slate-950/90 px-4 py-3 flex items-center justify-between shadow-lg">
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300">Addis Ababa Havuzu</div>
+            <div class="text-[11px] text-slate-300">Vergi ve cezalar burada birikir</div>
+          </div>
+          <div id="addisPotSidebar" class="text-2xl font-black text-emerald-300">200₺</div>
+        </div>
+
         <div class="glass rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -214,12 +253,12 @@
             <h2 class="text-xs font-black uppercase tracking-wider text-white">Kasalar & Mülkler (<span id="roomPlayerCount">0</span>)</h2>
             <span class="text-[10px] text-slate-400">1E-4E • OTEL • İPT</span>
           </div>
-          <div id="rosterGrid" class="mt-2.5 space-y-2 max-h-[38vh] overflow-y-auto custom-scroll pr-1"></div>
+          <div id="rosterGrid" class="mt-2.5 space-y-2 max-h-[30vh] overflow-y-auto custom-scroll pr-1"></div>
         </div>
 
         <div class="glass rounded-2xl p-3.5">
           <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-300">Oyun Günlüğü</h3>
-          <div id="monoLog" class="mt-2 space-y-1 max-h-[21vh] overflow-y-auto custom-scroll text-[11px] text-slate-300"></div>
+          <div id="monoLog" class="mt-2 space-y-1 max-h-[18vh] overflow-y-auto custom-scroll text-[11px] text-slate-300"></div>
         </div>
       </div>
     </main>
@@ -395,13 +434,13 @@
     const MONO_TILES = [
       { name: 'Başlangıç', type: 'start', price: 0, rent: 0, group: 'special', tag: 'BAŞ' },
       { name: 'Eskişehir Bağları', type: 'prop', price: 140, rent: 24, group: 'amber', tag: 'MÜLK' },
-      { name: 'Kader', type: 'chance', price: 0, rent: 0, group: 'special', tag: 'KDR' },
+      { name: 'Kader', type: 'kader', price: 0, rent: 0, group: 'special', tag: 'KDR' },
       { name: 'Battalgazi', type: 'prop', price: 150, rent: 26, group: 'amber', tag: 'MÜLK' },
-      { name: 'Uzun Boylu Adamı Ziyaret', type: 'event', price: 0, rent: 0, group: 'special', tag: 'OLAY' },
+      { name: 'Uzun Boylu Adamı Ziyaret', type: 'uzunboylu', price: 0, rent: 150, group: 'special', tag: 'VRG' },
       { name: 'Tren Garı', type: 'station', price: 200, rent: 45, group: 'slate', tag: 'GAR' },
       { name: 'İldem', type: 'prop', price: 170, rent: 30, group: 'sky', tag: 'MÜLK' },
       { name: 'Beyazşehir', type: 'prop', price: 180, rent: 32, group: 'sky', tag: 'MÜLK' },
-      { name: 'Nasip Kısmet', type: 'chance', price: 0, rent: 0, group: 'special', tag: 'NSP' },
+      { name: 'Nasip Kısmet', type: 'nasip', price: 0, rent: 0, group: 'special', tag: 'NSP' },
       { name: 'Mimsin', type: 'prop', price: 200, rent: 36, group: 'sky', tag: 'MÜLK' },
       { name: 'Komagene', type: 'jail', price: 0, rent: 0, group: 'special', tag: 'KOM' },
       { name: 'Hacılar', type: 'prop', price: 220, rent: 40, group: 'emerald', tag: 'MÜLK' },
@@ -422,7 +461,7 @@
       { name: 'Yeşil Mahalle', type: 'prop', price: 350, rent: 72, group: 'indigo', tag: 'MÜLK' },
       { name: 'Kayseri Park', type: 'prop', price: 370, rent: 80, group: 'indigo', tag: 'MÜLK' },
       { name: 'Mithat Paşa', type: 'prop', price: 380, rent: 82, group: 'indigo', tag: 'MÜLK' },
-      { name: 'Canın Çiğköfte Çekti', type: 'event', price: 0, rent: 0, group: 'special', tag: 'OLAY' },
+      { name: 'Canın Çiğköfte Çekti', type: 'cigkofte', price: 0, rent: 0, group: 'special', tag: 'CEZA' },
       { name: 'Anayurt', type: 'prop', price: 400, rent: 90, group: 'gold', tag: 'MÜLK' },
       { name: 'Bahçelievler', type: 'prop', price: 410, rent: 92, group: 'gold', tag: 'MÜLK' },
       { name: 'Mevlana', type: 'prop', price: 420, rent: 96, group: 'gold', tag: 'MÜLK' },
@@ -434,18 +473,20 @@
       amber: '#f59e0b', sky: '#38bdf8', emerald: '#10b981', violet: '#a855f7',
       rose: '#f43f5e', cyan: '#06b6d4', indigo: '#6366f1', gold: '#eab308', slate: '#64748b', special: '#334155'
     };
-    const CHANCE_DECK = [
-      { text: 'Kader: Eren gruba çiğköfte ısmarladı, Addis Ababa havuzuna +120₺.', deltaCash: 0, deltaPot: 120 },
-      { text: 'Nasip Kısmet: Doğukan zarları üfledi, kasana +200₺.', deltaCash: 200, deltaPot: 0 },
-      { text: 'Kader: Hamdi Koparan kira indirimi kopardı, kasana +150₺.', deltaCash: 150, deltaPot: 0 },
-      { text: 'Nasip Kısmet: Batuhan Gümüş havuzdan 100₺ düştü, havuza +100₺.', deltaCash: -100, deltaPot: 100 },
-      { text: 'Kader: BatuhanMR şanslı geldi, kasana +180₺.', deltaCash: 180, deltaPot: 0 }
+
+    // Ekip içi özel Kader & Nasip Kısmet kartları
+    const KADER_DECK = [
+      { title: 'Eren\'in Çay Ismarlaması', text: 'Eren hesabı üstlendi, cebin rahatladı.', delta: 150, toPot: false },
+      { title: 'Doğukan\'ın Acil İsteği', text: 'Doğukan gruba yemek söyledi, payını Addis Ababa havuzuna yatırdın.', delta: -120, toPot: true },
+      { title: 'Hamdi Koparan İndirimi', text: 'Hamdi esnafla anlaştı, kasana nakit geldi.', delta: 200, toPot: false },
+      { title: 'Batuhan Gümüş Cezası', text: 'Maç muhabbetinde iddiayı kaybettin, havuza ödeme yapıyorsun.', delta: -100, toPot: true },
+      { title: 'BatuhanMR Şansı', text: 'BatuhanMR zarları senin için attı, ödül kazandın!', delta: 180, toPot: false }
     ];
-    const EVENT_DECK = [
-      { text: 'Uzun Boylu Adamı Ziyaret: Protokol ikramı, kasana +150₺.', deltaCash: 150, deltaPot: 0, toJail: false },
-      { text: 'Uzun Boylu Adamı Ziyaret: Bekleme masrafı, havuza +100₺.', deltaCash: -100, deltaPot: 100, toJail: false },
-      { text: 'Canın Çiğköfte Çekti: Dürüm + ayran hesabı (-120₺ -> Addis Ababa).', deltaCash: -120, deltaPot: 120, toJail: false },
-      { text: 'Canın Çiğköfte Çekti: Komagene sırasında olay çıktı, Komagene\'ye düştün!', deltaCash: 0, deltaPot: 0, toJail: true }
+    const NASIP_DECK = [
+      { title: 'Nasip Kısmet: Kısmetin Açıldı', text: 'Eren sana borcunu erken ödedi.', delta: 200, toPot: false },
+      { title: 'Nasip Kısmet: Talihsiz Gün', text: 'Doğukan\'ın şakasına takıldın, Addis Ababa havuzuna ceza öde.', delta: -150, toPot: true },
+      { title: 'Nasip Kısmet: Ekip Destek', text: 'Hamdi Koparan ve BatuhanMR sana sponsor oldu.', delta: 120, toPot: false },
+      { title: 'Nasip Kısmet: Sürpriz Masraf', text: 'Batuhan Gümüş\'ün araba lastiği patladı, ortak masraf havuza.', delta: -100, toPot: true }
     ];
 
     const myId = typeof window.getSessionToken === 'function' ? window.getSessionToken() : 'OYN_LOCAL';
@@ -453,6 +494,7 @@
     let currentMode = 'monopoly';
     let timerInterval = null, channel = null, inspectedTileIdx = 0;
     let pendingTurnDecision = false, isAnimatingMove = false, lastCardNote = '';
+    let pendingDebt = null; // { amount, reason, recipientId, toPot }
 
     const savedProfile = (() => {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (_) { return null; }
@@ -492,6 +534,105 @@
           ${isMe ? `<circle cx="18" cy="13" r="3" fill="#ffffff" />` : ''}
         </svg>
       </span>`;
+    }
+
+    function showCardModal({ type, title, text, amountText, amountColor, sub }) {
+      document.getElementById('cardModalType').textContent = type;
+      document.getElementById('cardModalTitle').textContent = title;
+      document.getElementById('cardModalText').textContent = text;
+      const amtEl = document.getElementById('cardModalAmount');
+      amtEl.textContent = amountText;
+      amtEl.className = `mt-4 rounded-2xl border border-slate-700 bg-slate-950/90 py-3 text-2xl font-black ${amountColor || 'text-emerald-300'}`;
+      document.getElementById('cardModalSub').textContent = sub || '';
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function confirmCardModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      if (pendingDebt) { openDebtModal(); return; }
+      if (pendingTurnDecision) advanceTurnNow();
+    }
+
+    function requestPayment(amount, reason, recipientId = null, toPot = false) {
+      const m = roomState.monopoly;
+      const myCash = m.cash[myId] || 0;
+      if (myCash >= amount) {
+        m.cash[myId] = myCash - amount;
+        if (toPot) m.addisPot = (m.addisPot || 0) + amount;
+        if (recipientId && roomState.players[recipientId]) m.cash[recipientId] = (m.cash[recipientId] || 0) + amount;
+        return true;
+      }
+      pendingDebt = { amount, reason, recipientId, toPot };
+      return false;
+    }
+
+    function openDebtModal() {
+      if (!pendingDebt) return;
+      const m = roomState.monopoly;
+      const myCash = m.cash[myId] || 0;
+      const owned = Object.entries(m.owners || {}).filter(([, oid]) => oid === myId).map(([tid]) => Number(tid));
+
+      document.getElementById('debtTitle').textContent = `Ödenecek: ${pendingDebt.amount}₺`;
+      document.getElementById('debtDesc').textContent = pendingDebt.reason;
+      document.getElementById('debtCash').textContent = `${myCash}₺`;
+      document.getElementById('debtNeed').textContent = `${pendingDebt.amount}₺`;
+
+      document.getElementById('debtPropsList').innerHTML = owned.length ? owned.map(tid => {
+        const t = MONO_TILES[tid];
+        const salePrice = Math.round(t.price * 0.6); // Değerinin altına acil satış (%60)
+        return `<div class="flex items-center justify-between rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs">
+          <div>
+            <div class="font-bold text-white">${t.name}</div>
+            <div class="text-[10px] text-slate-400">Değer: ${t.price}₺ → Acil Satış: ${salePrice}₺</div>
+          </div>
+          <button onclick="sellPropertyForDebt(${tid})" class="rounded-lg bg-amber-400 px-3 py-1.5 text-[11px] font-black text-slate-950 hover:bg-amber-300">Sat (+${salePrice}₺)</button>
+        </div>`;
+      }).join('') : `<div class="rounded-xl bg-slate-950/80 p-3 text-xs text-rose-300">Satabileceğin mülk kalmadı.</div>`;
+
+      document.getElementById('debtPayBtn').disabled = myCash < pendingDebt.amount;
+      document.getElementById('debtBankruptBtn').classList.toggle('hidden', owned.length > 0 || myCash >= pendingDebt.amount);
+
+      const modal = document.getElementById('debtModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function sellPropertyForDebt(tid) {
+      const m = roomState.monopoly;
+      if (m.owners[tid] !== myId || !pendingDebt) return;
+      const t = MONO_TILES[tid];
+      const salePrice = Math.round(t.price * 0.6);
+      m.cash[myId] = (m.cash[myId] || 0) + salePrice;
+      delete m.owners[tid]; delete m.houses[tid]; delete m.mortgaged[tid];
+      pushMonoLog(`🏷️ ${profile.name}, borç için ${t.name} mülkünü ${salePrice}₺'ye sattı.`);
+      broadcastState();
+      openDebtModal();
+    }
+    function payPendingDebt() {
+      if (!pendingDebt) return;
+      const m = roomState.monopoly;
+      if ((m.cash[myId] || 0) < pendingDebt.amount) return;
+      m.cash[myId] -= pendingDebt.amount;
+      if (pendingDebt.toPot) m.addisPot = (m.addisPot || 0) + pendingDebt.amount;
+      if (pendingDebt.recipientId && roomState.players[pendingDebt.recipientId]) {
+        m.cash[pendingDebt.recipientId] = (m.cash[pendingDebt.recipientId] || 0) + pendingDebt.amount;
+      }
+      pushMonoLog(`✅ ${profile.name}, ${pendingDebt.amount}₺ borcunu ödedi.`);
+      pendingDebt = null;
+      document.getElementById('debtModal').classList.add('hidden');
+      document.getElementById('debtModal').classList.remove('flex');
+      advanceTurnNow();
+    }
+    function declareBankruptcy() {
+      if (!pendingDebt) return;
+      const m = roomState.monopoly;
+      const paid = Math.max(0, m.cash[myId] || 0);
+      m.cash[myId] = 0;
+      if (pendingDebt.toPot) m.addisPot = (m.addisPot || 0) + paid;
+      pushMonoLog(`💥 ${profile.name} nakit tükendiği için kalan ${paid}₺ ile borcu kapattı.`);
+      pendingDebt = null;
+      document.getElementById('debtModal').classList.add('hidden');
+      document.getElementById('debtModal').classList.remove('flex');
+      advanceTurnNow();
     }
 
     window.applyRemoteCloudState = (remote) => {
@@ -681,7 +822,7 @@
     }
 
     async function rollMonopolyDice() {
-      if (isAnimatingMove || pendingTurnDecision) return;
+      if (isAnimatingMove || pendingTurnDecision || pendingDebt) return;
       const order = getPlayerOrder();
       if (!order.length || order[roomState.monopoly.turnIdx % order.length] !== myId) return showToast('Sıra sende değil.');
 
@@ -694,26 +835,44 @@
       if (m.inJail[myId]) {
         if (isDouble) {
           m.inJail[myId] = false; m.jailTurns[myId] = 0;
-          lastCardNote = 'Çift zar attın, Komagene\'den çıktın!';
           pushMonoLog(`${profile.name} Komagene'den çiftle çıktı.`);
         } else {
           m.jailTurns[myId] = (m.jailTurns[myId] || 0) + 1;
+          pendingTurnDecision = true;
           if (m.jailTurns[myId] >= 3) {
-            m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0;
-            lastCardNote = '3. tur sonunda 100₺ ceza ödenip Komagene\'den çıkıldı.';
+            m.inJail[myId] = false; m.jailTurns[myId] = 0;
+            const paid = requestPayment(100, 'Komagene 3. tur çıkış cezası', null, true);
+            broadcastState();
+            showCardModal({
+              type: 'KOMAGENE CEZASI', title: '3. Tur Çıkışı',
+              text: paid ? '100₺ ceza ödendi ve Komagene\'den çıktın.' : '100₺ ödemen gerekiyor; paran yetmiyor, mülk satmalısın.',
+              amountText: '-100₺', amountColor: 'text-rose-300', sub: 'Ceza Addis Ababa havuzuna gider'
+            });
           } else {
-            lastCardNote = `Komagene'desin (${m.jailTurns[myId]}/3). Çift at veya 100₺ öde.`;
+            broadcastState();
+            showCardModal({
+              type: 'KOMAGENE', title: `Cezalısın (${m.jailTurns[myId]}/3)`,
+              text: 'Çift atamadın. Sonraki tur çift atmayı dene veya kare menüsünden 100₺ ödeyerek çık.',
+              amountText: 'BEKLE', amountColor: 'text-amber-300', sub: ''
+            });
           }
-          pendingTurnDecision = true; broadcastState(); openTileModal(10, true); return;
+          return;
         }
       }
+
       if (isDouble) {
         m.doublesCount[myId] = (m.doublesCount[myId] || 0) + 1;
         if (m.doublesCount[myId] >= 3) {
-          m.positions[myId] = 10; m.inJail[myId] = true; m.doublesCount[myId] = 0;
-          lastCardNote = '3 çift zar! Komagene\'ye gönderildin.';
-          pendingTurnDecision = true; pushMonoLog(`${profile.name} 3 çift -> Komagene!`);
-          broadcastState(); openTileModal(10, true); return;
+          m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; m.doublesCount[myId] = 0;
+          pendingTurnDecision = true;
+          pushMonoLog(`🚨 ${profile.name} 3 çift -> Komagene!`);
+          broadcastState();
+          showCardModal({
+            type: 'CEZA', title: '3 Çift Zar!',
+            text: 'Üst üste 3 kez çift attığın için doğrudan Komagene\'ye gönderildin.',
+            amountText: 'KOMAGENE', amountColor: 'text-rose-300', sub: 'Çıkmak için çift at veya 100₺ öde'
+          });
+          return;
         }
       } else m.doublesCount[myId] = 0;
 
@@ -736,38 +895,101 @@
 
       const tile = MONO_TILES[finalPos];
       pushMonoLog(`${profile.name} [${d1}+${d2}${isDouble ? ' ÇİFT' : ''}] → ${tile.name}`);
+      pendingTurnDecision = true;
 
-      if (tile.type === 'chance') {
-        const card = CHANCE_DECK[Math.floor(Math.random() * CHANCE_DECK.length)];
-        m.cash[myId] += card.deltaCash; m.addisPot += card.deltaPot;
-        lastCardNote = card.text; pushMonoLog('🎲 ' + card.text);
-      } else if (tile.type === 'event') {
-        const card = EVENT_DECK[Math.floor(Math.random() * EVENT_DECK.length)];
-        m.cash[myId] += card.deltaCash; m.addisPot += card.deltaPot;
-        if (card.toJail) { m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; finalPos = 10; }
-        lastCardNote = card.text; pushMonoLog('⚡ ' + card.text);
-      } else if (tile.type === 'jail') {
+      if (tile.type === 'kader' || tile.type === 'nasip') {
+        const deck = tile.type === 'kader' ? KADER_DECK : NASIP_DECK;
+        const card = deck[Math.floor(Math.random() * deck.length)];
+        if (card.delta > 0) m.cash[myId] += card.delta;
+        else requestPayment(Math.abs(card.delta), card.title, null, card.toPot);
+        pushMonoLog(`🎲 ${card.title} (${card.delta > 0 ? '+' : ''}${card.delta}₺)`);
+        broadcastState();
+        showCardModal({
+          type: tile.type === 'kader' ? 'KADER KARTI' : 'NASİP KISMET',
+          title: card.title, text: card.text,
+          amountText: `${card.delta > 0 ? '+' : ''}${card.delta}₺`,
+          amountColor: card.delta > 0 ? 'text-emerald-300' : 'text-rose-300',
+          sub: card.toPot ? 'Ödeme Addis Ababa havuzuna aktarılır' : ''
+        });
+        return;
+      }
+
+      if (tile.type === 'cigkofte') {
+        m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0;
+        pushMonoLog(`🚨 ${profile.name} Canın Çiğköfte Çekti → Komagene'ye atıldı!`);
+        broadcastState();
+        showCardModal({
+          type: 'CANIN ÇİĞKÖFTE ÇEKTİ', title: 'Doğru Komagene\'ye!',
+          text: 'Gece krizi tuttu. Doğrudan Komagene\'ye atıldın ve cezalı duruma düştün.',
+          amountText: 'CEZALI', amountColor: 'text-rose-300', sub: 'Çıkmak için çift at veya 100₺ öde'
+        });
+        return;
+      }
+
+      if (tile.type === 'uzunboylu') {
+        const tax = 150;
+        const paid = requestPayment(tax, 'Uzun Boylu Adamı Ziyaret vergisi', null, true);
+        pushMonoLog(`🧾 ${profile.name} Uzun Boylu Adam vergisi: ${tax}₺ → Addis Ababa.`);
+        broadcastState();
+        showCardModal({
+          type: 'ZORUNLU VERGİ', title: 'Uzun Boylu Adamı Ziyaret',
+          text: paid ? '150₺ vergi ödendi ve Addis Ababa havuzuna aktarıldı.' : '150₺ vergi ödemen gerekiyor; paran yetmiyor, mülk satmalısın.',
+          amountText: '-150₺', amountColor: 'text-rose-300', sub: 'Addis Ababa havuzuna gider'
+        });
+        return;
+      }
+
+      if (tile.type === 'jail') {
         m.inJail[myId] = true; m.jailTurns[myId] = 0;
-        lastCardNote = 'Komagene karesine girdin! Sonraki tur çift at veya 100₺ öde.';
         pushMonoLog(`🚨 ${profile.name} Komagene'ye girdi.`);
-      } else if (tile.type === 'tax') {
-        m.cash[myId] -= tile.rent; m.addisPot += tile.rent;
-        lastCardNote = `${tile.rent}₺ vergi Addis Ababa havuzuna aktarıldı.`;
-      } else if (tile.type === 'pot') {
+        broadcastState();
+        showCardModal({
+          type: 'KOMAGENE', title: 'Komagene\'ye Düştün',
+          text: 'Sonraki tur çift zar atmalı veya 100₺ ceza ödemelisin.',
+          amountText: 'CEZALI', amountColor: 'text-rose-300', sub: ''
+        });
+        return;
+      }
+
+      if (tile.type === 'tax') {
+        const paid = requestPayment(tile.rent, `${tile.name} vergisi`, null, true);
+        broadcastState();
+        showCardModal({
+          type: 'VERGİ', title: tile.name,
+          text: paid ? `${tile.rent}₺ vergi ödendi.` : `${tile.rent}₺ ödemen için mülk satmalısın.`,
+          amountText: `-${tile.rent}₺`, amountColor: 'text-rose-300', sub: 'Addis Ababa havuzuna gider'
+        });
+        return;
+      }
+
+      if (tile.type === 'pot') {
         const pot = m.addisPot || 0; m.cash[myId] += pot; m.addisPot = 0;
-        lastCardNote = `Addis Ababa havuzundaki ${pot}₺ senin oldu!`;
-        pushMonoLog(`${profile.name} havuzdan ${pot}₺ aldı.`);
-      } else if (['prop', 'station'].includes(tile.type)) {
+        pushMonoLog(`💰 ${profile.name} Addis Ababa havuzundan ${pot}₺ aldı!`);
+        broadcastState();
+        showCardModal({
+          type: 'ADDIS ABABA', title: 'Havuz Senin!',
+          text: 'Havuzda biriken tüm para kasana eklendi.',
+          amountText: `+${pot}₺`, amountColor: 'text-emerald-300', sub: ''
+        });
+        return;
+      }
+
+      if (['prop', 'station'].includes(tile.type)) {
         const owner = m.owners[finalPos];
         if (owner && owner !== myId && !m.mortgaged?.[finalPos] && !m.inJail[owner]) {
           const rent = tile.rent + (m.houses[finalPos] || 0) * Math.round(tile.rent * 0.65);
-          m.cash[myId] -= rent; m.cash[owner] = (m.cash[owner] || 0) + rent;
-          lastCardNote = `${roomState.players[owner]?.name || 'Rakip'} mülküne ${rent}₺ kira ödendi.`;
+          const paid = requestPayment(rent, `${roomState.players[owner]?.name || 'Rakip'} kira ödemesi`, owner, false);
           pushMonoLog(`💸 ${profile.name} → ${roomState.players[owner]?.name || 'Rakip'}: ${rent}₺ kira.`);
+          broadcastState();
+          showCardModal({
+            type: 'KİRA ÖDEMESİ', title: tile.name,
+            text: paid ? `${roomState.players[owner]?.name || 'Rakip'} mülküne kira ödendi.` : `Kira için ${rent}₺ gerekiyor; mülk satmalısın.`,
+            amountText: `-${rent}₺`, amountColor: 'text-rose-300', sub: ''
+          });
+          return;
         }
       }
 
-      pendingTurnDecision = true;
       broadcastState();
       openTileModal(finalPos, true);
     }
@@ -811,7 +1033,9 @@
     function payKomageneFee() {
       const m = roomState.monopoly;
       if (!m.inJail[myId]) return;
-      m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0;
+      const paid = requestPayment(100, 'Komagene 100₺ çıkış ücreti', null, true);
+      if (!paid) { openDebtModal(); return; }
+      m.inJail[myId] = false; m.jailTurns[myId] = 0;
       pushMonoLog(`🔓 ${profile.name} Komagene'den 100₺ ödeyerek çıktı.`);
       advanceTurnNow();
     }
@@ -820,7 +1044,7 @@
     function inspectMyTile() { openTileModal(roomState.monopoly.positions[myId] || 0, pendingTurnDecision); }
 
     function resetMonopoly() {
-      closeTileModal(); pendingTurnDecision = false; lastCardNote = '';
+      closeTileModal(); pendingTurnDecision = false; pendingDebt = null; lastCardNote = '';
       const freshCash = {}, freshPos = {}, freshJail = {}, freshTurns = {}, freshDoubles = {};
       Object.keys(roomState.players).forEach(id => { freshCash[id] = 1500; freshPos[id] = 0; freshJail[id] = false; freshTurns[id] = 0; freshDoubles[id] = 0; });
       roomState.monopoly = {
@@ -852,7 +1076,6 @@
         <div><strong>Yapı:</strong> ${houses >= 5 ? '🏨 OTEL' : houses > 0 ? `🏠 ${houses} Ev` : 'Yok'}</div>
         <div><strong>Durum:</strong> ${isMort ? '🔒 İpotekli' : 'Açık'}</div>
         ${['prop', 'station'].includes(tile.type) ? `<div><strong>Güncel Kira:</strong> ${isMort ? '0₺' : rent + '₺'}</div>` : ''}
-        ${isMine && tile.type === 'prop' && !canBuild && houses < 5 ? `<div class="text-amber-300">Not: Bina için ${buildCost}₺ gerekir (Kasan: ${m.cash[myId] || 0}₺).</div>` : ''}
       `;
       document.getElementById('modalBuyBtn').disabled = !canBuy;
       document.getElementById('modalBuildBtn').disabled = !canBuild;
@@ -886,8 +1109,11 @@
       let html = `<div class="board-center text-center">
         <span class="text-[11px] font-black uppercase tracking-[0.22em] text-amber-300">Kayseri Ekip Monopoly</span>
         <div class="mt-1.5 text-3xl font-black text-white">🎲 ${m.lastDice[0]} &nbsp; 🎲 ${m.lastDice[1]}</div>
-        <div class="mt-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-extrabold text-emerald-300">Addis Ababa: ${m.addisPot}₺</div>
-        <div class="mt-2 flex flex-wrap justify-center gap-2">${order.map((pid) => {
+        <div class="mt-3 rounded-2xl border-2 border-emerald-400/70 bg-emerald-950/80 px-5 py-2 shadow-xl">
+          <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300">Addis Ababa Havuzu</div>
+          <div class="text-2xl font-black text-white">${m.addisPot || 0}₺</div>
+        </div>
+        <div class="mt-3 flex flex-wrap justify-center gap-2">${order.map((pid) => {
           const p = roomState.players[pid];
           return `<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-900/90 px-2.5 py-1 text-[11px] font-bold text-white border border-slate-700">
             <span class="color-dot" style="background:${p?.color || '#fbbf24'}"></span>
@@ -931,6 +1157,7 @@
       document.getElementById('hostBonusBtn').classList.toggle('hidden', !amIHost);
 
       const m = roomState.monopoly;
+      document.getElementById('addisPotSidebar').textContent = `${m.addisPot || 0}₺`;
       document.getElementById('rosterGrid').innerHTML = players.map((p) => {
         const ownedTiles = Object.entries(m.owners || {}).filter(([, oid]) => oid === p.id).map(([tid]) => {
           const t = MONO_TILES[Number(tid)], h = m.houses?.[tid] || 0, mort = m.mortgaged?.[tid];
@@ -988,7 +1215,7 @@
       renderBoard();
       const activeId = order[m.turnIdx % Math.max(1, order.length)];
       document.getElementById('monoTurnName').textContent = roomState.players[activeId]?.name || '-';
-      document.getElementById('rollDiceBtn').disabled = activeId !== myId || pendingTurnDecision || isAnimatingMove || window.isKickedFromRoom();
+      document.getElementById('rollDiceBtn').disabled = activeId !== myId || pendingTurnDecision || isAnimatingMove || Boolean(pendingDebt) || window.isKickedFromRoom();
       document.getElementById('monoDiceDisplay').textContent = `🎲 ${m.lastDice[0]}  🎲 ${m.lastDice[1]}`;
       const myPos = m.positions[myId] || 0;
       document.getElementById('monoCurrentTileText').textContent = `#${myPos} ${MONO_TILES[myPos]?.name || 'Başlangıç'}`;
