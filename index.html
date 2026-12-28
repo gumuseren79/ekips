@@ -1527,7 +1527,7 @@ git push</pre>
 
     function renderBoard() {
       const board = document.getElementById('monoBoard');
-      const m = roomState.monopoly;
+      const mono = roomState.monopoly;
       let html = `<div class="board-center text-center">
         <span class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">Kayseri Ekip Monopoly</span>
         <div class="mt-2 text-3xl font-black text-white">🎲 ${m.lastDice[0]} &nbsp; 🎲 ${m.lastDice[1]}</div>
@@ -1608,7 +1608,7 @@ git push</pre>
       const stage = document.getElementById('triviaStage');
       const awards = document.getElementById('triviaAwards');
       // Kadro Kartları (Çevrimiçi / Çevrimdışı kalıcılık)
-      const m = roomState.monopoly;
+      const mono = roomState.monopoly;
       const now = Date.now();
       document.getElementById('rosterGrid').innerHTML = players.map(p => {
         const isOnline = (now - (p.lastSeen || 0)) < 45000;
