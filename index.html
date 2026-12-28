@@ -429,9 +429,13 @@
 
     window.getSessionToken = () => {
       let t = localStorage.getItem(SESSION_KEY);
-      if (!t) { t = 'OYN_' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem(SESSION_KEY, t); }
+      if (!t) {
+        t = 'OYN_' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        localStorage.setItem(SESSION_KEY, t);
+      }
       return t;
     };
+
     window.setConnectionBadge = (state, label) => {
       const b = document.getElementById('connBadge');
       if (!b) return;
@@ -440,48 +444,79 @@
         ? 'rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200'
         : 'rounded-full border border-amber-400/35 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-200';
     };
+
     async function initFirebaseFromConfig(cfg) {
       if (activeRoomRef) { off(activeRoomRef); activeRoomRef = null; }
-      if (!cfg?.databaseURL) { cloudConnected = false; fbDb = null; window.setConnectionBadge('local', 'Yerel Canlı Mod'); return; }
+      if (!cfg?.databaseURL) {
+        cloudConnected = false;
+        fbDb = null;
+        window.setConnectionBadge('local', 'Yerel Canlı Mod');
+        return;
+      }
       try {
         for (const app of getApps()) await deleteApp(app);
-        fbDb = getDatabase(initializeApp(cfg));
+        const cleanCfg = { ...cfg, databaseURL: String(cfg.databaseURL).trim().replace(/\/+$/, '') };
+        fbDb = getDatabase(initializeApp(cleanCfg));
+        await get(ref(fbDb, '.info/connected')).catch(() => {});
         cloudConnected = true;
         window.setConnectionBadge('cloud', 'Bulut Aktif');
         window.attachCloudRoomListener(window.getActiveRoom());
-      } catch (err) { cloudConnected = false; window.showToast('Firebase hatası: ' + (err?.message || '')); }
+      } catch (err) {
+        cloudConnected = false;
+        window.setConnectionBadge('local', 'FB Hata');
+        window.showToast('Firebase hatası: ' + (err?.message || 'bağlanılamadı'));
+      }
     }
+
     window.attachCloudRoomListener = (code) => {
       const cleanCode = String(code || 'EKIP38').trim().toUpperCase();
       if (!cloudConnected || !fbDb) return;
       if (activeRoomRef) off(activeRoomRef);
       const seq = ++listenerSeq;
-      activeRoomRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}`);
-      onValue(activeRoomRef, (snap) => {
+      const roomRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}`);
+      activeRoomRef = roomRef;
+
+      onValue(roomRef, async (snap) => {
         if (seq !== listenerSeq) return;
         if (snap.exists()) {
           window.applyRemoteCloudState(snap.val());
+          const myId = window.getSessionToken();
+          const myPlayer = window.getRoomStateSnapshot().players?.[myId];
+          if (myPlayer && !snap.val().players?.[myId]) {
+            await update(ref(fbDb, `bizimEkip/rooms/${cleanCode}/players/${myId}`), myPlayer).catch(() => {});
+          }
         } else {
-          window.pushRoomStateToCloud();
+          await window.pushRoomStateToCloud(true);
         }
+      }, (err) => {
+        if (seq !== listenerSeq) return;
+        window.showToast('Oda okuma hatası: ' + (err?.message || 'izin kontrol et'));
       });
     };
-    window.pushRoomStateToCloud = async () => {
+
+    window.pushRoomStateToCloud = async (forceCreate = false) => {
       if (window.isKickedFromRoom?.()) return;
-      const code = window.getActiveRoom(), snap = window.getRoomStateSnapshot();
+      const code = String(window.getActiveRoom() || 'EKIP38').trim().toUpperCase();
+      const snap = window.getRoomStateSnapshot();
       try { localStorage.setItem(`bizim_ekip_room_${code}`, JSON.stringify(snap)); } catch (_) {}
       if (!cloudConnected || !fbDb) return;
+
+      const myId = window.getSessionToken();
+      const myPlayer = snap.players?.[myId];
+      const roomRef = ref(fbDb, `bizimEkip/rooms/${code}`);
+
       try {
-        const myId = window.getSessionToken();
-        const myPlayer = snap.players?.[myId];
-        const existing = await get(ref(fbDb, `bizimEkip/rooms/${code}/hostId`));
-        const patch = { updatedAt: Date.now() };
-        if (!existing.exists()) {
-          await set(ref(fbDb, `bizimEkip/rooms/${code}`), { ...snap, updatedAt: Date.now() });
+        const currentSnap = await get(roomRef);
+        if (!currentSnap.exists()) {
+          if (forceCreate || snap.hostId === myId) {
+            await set(roomRef, { ...snap, updatedAt: Date.now() });
+          }
           return;
         }
+        const remote = currentSnap.val() || {};
+        const patch = { updatedAt: Date.now() };
         if (myPlayer) patch[`players/${myId}`] = myPlayer;
-        if (snap.hostId === myId) {
+        if (!remote.hostId || remote.hostId === myId) {
           patch.hostId = snap.hostId;
           patch.selectedGame = snap.selectedGame;
           patch.gameStarted = snap.gameStarted;
@@ -491,9 +526,12 @@
           patch.trivia = snap.trivia;
           patch.monopoly = snap.monopoly;
         }
-        await update(ref(fbDb, `bizimEkip/rooms/${code}`), patch);
-      } catch (_) {}
+        await update(roomRef, patch);
+      } catch (err) {
+        window.showToast('Bulut yazma hatası: ' + (err?.message || 'izin kontrol et'));
+      }
     };
+
     window.saveCloudSlot = async (name, snapshot) => {
       const code = window.getActiveRoom();
       const entry = { id: 'SLOT_' + Date.now(), name: name || new Date().toLocaleString('tr-TR'), savedAt: Date.now(), roomCode: code, snapshot };
@@ -504,6 +542,7 @@
       if (cloudConnected && fbDb) await set(push(ref(fbDb, `bizimEkip/saves/${code}`)), entry);
       return entry;
     };
+
     window.listCloudSlots = async () => {
       const code = window.getActiveRoom();
       const localList = JSON.parse(localStorage.getItem(`bizim_ekip_saves_${code}`) || '[]');
@@ -513,6 +552,7 @@
         return snap.exists() ? Object.values(snap.val()).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)) : localList;
       } catch (_) { return localList; }
     };
+
     window.saveFirebaseConfig = async () => {
       try {
         const cfg = JSON.parse(document.getElementById('firebaseConfigInput').value.trim());
@@ -522,15 +562,20 @@
         window.toggleFirebaseModal(false);
       } catch (_) { window.showToast('Geçerli JSON gir.'); }
     };
+
     window.clearFirebaseConfig = async () => {
       localStorage.removeItem(FB_STORAGE_KEY);
       document.getElementById('firebaseConfigInput').value = '';
       await initFirebaseFromConfig(null);
       window.toggleFirebaseModal(false);
     };
+
     window.addEventListener('DOMContentLoaded', async () => {
       const saved = localStorage.getItem(FB_STORAGE_KEY);
-      if (saved) { document.getElementById('firebaseConfigInput').value = saved; try { await initFirebaseFromConfig(JSON.parse(saved)); } catch (_) {} }
+      if (saved) {
+        document.getElementById('firebaseConfigInput').value = saved;
+        try { await initFirebaseFromConfig(JSON.parse(saved)); } catch (_) {}
+      }
     });
   </script>
 
@@ -538,7 +583,6 @@
     const COLORS = ['#fbbf24', '#38bdf8', '#34d399', '#f472b6', '#c084fc', '#fb923c', '#22d3ee', '#a3e635'];
     const PROFILE_KEY = 'bizim_ekip_profile_v2';
 
-    // 360+ ÇEŞİTLİ & ÖZGÜN SORU HAVUZU (TEKRARLAYAN TEK KALIP YOK)
     const VOTE_QUESTIONS = (() => {
       const base = [
         'Issız adaya düşseniz ilk kimin erzakını çalarsınız?',
@@ -577,20 +621,18 @@
         'Buluşmada masadaki en pahalı tatlıyı seçen kim?',
         'Bir film önerip 10. dakikada uyuyakalan kim?'
       ];
-
       const scenarios = [
-        ['Mahkemede savunmanızı kim yapsın?', 'İfadesi en inandırıcı olan', 'Yalanı en rahat söyleyen', 'Konuyu saptıran', 'Avukat gibi konuşan'],
-        ['Banka soygununda şoför koltuğuna kim oturmalı?', 'Kırmızı ışıkta durmayan', 'Panik yapmayan', 'Harita okumayan', 'Müziği açan'],
-        ['Restoranda mutfağa şikayete kimi yollarsınız?', 'Gözü kara olan', 'En nazik görünen', 'Sesi en yüksek çıkan', 'Pazarlıkçı olan'],
-        ['Kış kampında çadırı kim kuramasın?', 'Elinden iş gelmeyen', 'Üşüyüp şikayet eden', 'İpi düğümleyen', 'Karanlıktan korkan'],
-        ['Ev arkadaşı seçerken kimi en son yazarsınız?', 'Bulaşığı biriktiren', 'Gece ses yapan', 'Kira gününü unutan', 'Misafir getiren'],
-        ['Yurtdışında valizi kim kaybeder?', 'Dalğın olan', 'Son dakika toplayan', 'Uçağa koşan', 'Pasaportu unutan'],
-        ['Kim gizli milyoner çıksa şaşırmazsınız?', 'Tutumlu takılan', 'Sessiz duran', 'Her şeyi bilen', 'Hesap bölmeyen'],
-        ['Kim "ben demiştim" demekten bıkmaz?', 'İddiacı olan', 'Detay hatırlayan', 'Kayıt tutan', 'İnatçı olan'],
-        ['Kriz anında ekibi kim sakinleştirir?', 'Soğukkanlı olan', 'Şaka yapan', 'Plan çıkaran', 'Kahve dağıtan'],
-        ['Kim en iyi stand-up gösterisi yapar?', 'Mimikli anlatan', 'Abartan', 'Kendi anısını satan', 'İroni yapan']
+        'Mahkemede savunmanızı kim yapsın?',
+        'Banka soygununda şoför koltuğuna kim oturmalı?',
+        'Restoranda mutfağa şikayete kimi yollarsınız?',
+        'Kış kampında çadırı kim kuramasın?',
+        'Ev arkadaşı seçerken kimi en son yazarsınız?',
+        'Yurtdışında valizi kim kaybeder?',
+        'Kim gizli milyoner çıksa şaşırmazsınız?',
+        'Kim "ben demiştim" demekten bıkmaz?',
+        'Kriz anında ekibi kim sakinleştirir?',
+        'Kim en iyi stand-up gösterisi yapar?'
       ];
-
       const templates = [
         'Asansörde tanımadığınız biriyle kalınca ortamı {x}?',
         'Restoranda yanlış sipariş gelince garsona {x}?',
@@ -611,7 +653,6 @@
         'Kayseri\'de mantı yerken {x}?',
         'Yılbaşı çekilişinde en kötü hediyeyi {x}?'
       ];
-
       const endings = [
         'en çok geren kim', 'en hızlı şakaya vuran kim', 'en uzun nutku atan kim',
         'en çok bahane üreten kim', 'en çabuk pes eden kim', 'en absürt çözümü bulan kim',
@@ -621,14 +662,8 @@
         'en geç fark eden kim', 'en çok savunmaya geçen kim', 'en çok acıkan kim',
         'en çok uyuklayan kim', 'en çok iddiaya giren kim'
       ];
-
-      const out = [...base];
-      scenarios.forEach(s => out.push(s[0]));
-      templates.forEach(tpl => {
-        endings.forEach(end => {
-          out.push(tpl.replace('{x}', end) + '?');
-        });
-      });
+      const out = [...base, ...scenarios];
+      templates.forEach(tpl => endings.forEach(end => out.push(tpl.replace('{x}', end) + '?')));
       return out;
     })();
 
@@ -756,26 +791,18 @@
       </span>`;
     }
 
-    // LOBİ & HAZIRLIK
-    function toggleMyReady() {
-      profile.ready = !profile.ready;
-      broadcastState();
-    }
+    function toggleMyReady() { profile.ready = !profile.ready; broadcastState(); }
     function hostSelectGame(game) {
       if (roomState.hostId !== myId) return showToast('Oyunu sadece yönetici seçebilir.');
-      roomState.selectedGame = game;
-      broadcastState();
+      roomState.selectedGame = game; broadcastState();
     }
     function hostLaunchSelectedGame() {
       if (roomState.hostId !== myId) return showToast('Oyunu sadece yönetici başlatabilir.');
       const players = Object.values(roomState.players);
       if (!players.length || !players.every(p => p.ready)) return showToast('Herkes hazır olmadan başlanamaz.');
-      roomState.gameStarted = true;
-      currentMode = roomState.selectedGame || 'monopoly';
-      broadcastState();
+      roomState.gameStarted = true; currentMode = roomState.selectedGame || 'monopoly'; broadcastState();
     }
 
-    // RASTGELE OYLAMA
     function nextVoteQuestion() {
       const v = roomState.vote;
       if (!Array.isArray(v.usedIndices)) v.usedIndices = [];
@@ -783,20 +810,14 @@
       for (let i = 0; i < VOTE_QUESTIONS.length; i++) if (!v.usedIndices.includes(i)) available.push(i);
       if (!available.length) { v.usedIndices = []; available = VOTE_QUESTIONS.map((_, i) => i); }
       const picked = available[secureRandInt(0, available.length - 1)];
-      v.currentIndex = picked; v.usedIndices.push(picked); v.votes = {}; v.revealed = false;
-      broadcastState();
+      v.currentIndex = picked; v.usedIndices.push(picked); v.votes = {}; v.revealed = false; broadcastState();
     }
     function castVote(targetId) {
       const v = roomState.vote;
       if (v.currentIndex < 0 || v.revealed) return;
-      v.votes = v.votes || {}; v.votes[myId] = targetId;
-      broadcastState();
+      v.votes = v.votes || {}; v.votes[myId] = targetId; broadcastState();
     }
-    function revealVoteResults() {
-      if (roomState.vote.currentIndex < 0) return;
-      roomState.vote.revealed = true;
-      broadcastState();
-    }
+    function revealVoteResults() { if (roomState.vote.currentIndex < 0) return; roomState.vote.revealed = true; broadcastState(); }
 
     function showCardModal({ type, title, text, amountText, amountColor, sub }) {
       document.getElementById('cardModalType').textContent = type;
@@ -806,12 +827,10 @@
       amtEl.textContent = amountText;
       amtEl.className = `mt-4 rounded-2xl border border-slate-700 bg-slate-950/90 py-3 text-2xl font-black ${amountColor || 'text-emerald-300'}`;
       document.getElementById('cardModalSub').textContent = sub || '';
-      const modal = document.getElementById('cardModal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
+      const modal = document.getElementById('cardModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
     function confirmCardModal() {
-      const modal = document.getElementById('cardModal');
-      modal.classList.add('hidden'); modal.classList.remove('flex');
+      const modal = document.getElementById('cardModal'); modal.classList.add('hidden'); modal.classList.remove('flex');
       if (pendingDebt) { openDebtModal(); return; }
       if (pendingTurnDecision) advanceTurnNow();
     }
@@ -824,8 +843,7 @@
         if (recipientId && roomState.players[recipientId]) m.cash[recipientId] = (m.cash[recipientId] || 0) + amount;
         return true;
       }
-      pendingDebt = { amount, reason, recipientId, toPot };
-      return false;
+      pendingDebt = { amount, reason, recipientId, toPot }; return false;
     }
 
     function openDebtModal() {
@@ -845,8 +863,7 @@
       }).join('') : `<div class="rounded-xl bg-slate-950/80 p-3 text-xs text-rose-300">Satabileceğin mülk kalmadı.</div>`;
       document.getElementById('debtPayBtn').disabled = myCash < pendingDebt.amount;
       document.getElementById('debtBankruptBtn').classList.toggle('hidden', owned.length > 0 || myCash >= pendingDebt.amount);
-      const modal = document.getElementById('debtModal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
+      const modal = document.getElementById('debtModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
     function sellPropertyForDebt(tid) {
       const m = roomState.monopoly;
@@ -872,8 +889,7 @@
     function declareBankruptcy() {
       if (!pendingDebt) return;
       const m = roomState.monopoly, paid = Math.max(0, m.cash[myId] || 0);
-      m.cash[myId] = 0;
-      if (pendingDebt.toPot) m.addisPot = (m.addisPot || 0) + paid;
+      m.cash[myId] = 0; if (pendingDebt.toPot) m.addisPot = (m.addisPot || 0) + paid;
       pushMonoLog(`💥 ${profile.name} nakit tükendiği için kalan ${paid}₺ ile borcu kapattı.`);
       pendingDebt = null;
       document.getElementById('debtModal').classList.add('hidden'); document.getElementById('debtModal').classList.remove('flex');
@@ -900,7 +916,6 @@
       roomState.players = cleaned;
 
       if (!roomState.players[roomState.hostId]) roomState.hostId = myId;
-
       if (remote.vote) roomState.vote = { currentIndex: -1, votes: {}, revealed: false, usedIndices: [], ...remote.vote };
       if (remote.trivia) roomState.trivia = { ...roomState.trivia, ...remote.trivia };
       if (remote.monopoly && !isAnimatingMove) {
@@ -941,33 +956,23 @@
     }
     function broadcastState() {
       if (window.isKickedFromRoom()) return;
-      profile.lastSeen = Date.now();
-      saveProfileLocal();
-      roomState.players[myId] = { ...profile };
-      ensureMonopolyPlayer(myId);
+      profile.lastSeen = Date.now(); saveProfileLocal();
+      roomState.players[myId] = { ...profile }; ensureMonopolyPlayer(myId);
       if (channel) channel.postMessage({ type: 'state_sync', sender: myId, state: roomState });
       if (typeof window.pushRoomStateToCloud === 'function') window.pushRoomStateToCloud();
       renderAll();
     }
-    function updateNick() {
-      const val = document.getElementById('nickInput').value.trim();
-      if (!val) return;
-      profile.name = val; saveProfileLocal(); broadcastState();
-    }
+    function updateNick() { const val = document.getElementById('nickInput').value.trim(); if (!val) return; profile.name = val; saveProfileLocal(); broadcastState(); }
     function kickPlayer(targetId) {
       if (roomState.hostId !== myId || targetId === myId) return;
       const targetName = roomState.players[targetId]?.name || 'Oyuncu';
       roomState.kickedIds = Array.from(new Set([...(roomState.kickedIds || []), targetId]));
       delete roomState.players[targetId];
       const m = roomState.monopoly;
-      delete m.cash[targetId]; delete m.positions[targetId]; delete m.inJail[targetId];
-      delete m.jailTurns[targetId]; delete m.doublesCount[targetId];
+      delete m.cash[targetId]; delete m.positions[targetId]; delete m.inJail[targetId]; delete m.jailTurns[targetId]; delete m.doublesCount[targetId];
       if (m.recentTiles) delete m.recentTiles[targetId];
-      Object.keys(m.owners || {}).forEach(tileIdx => {
-        if (m.owners[tileIdx] === targetId) { delete m.owners[tileIdx]; delete m.houses[tileIdx]; delete m.mortgaged[tileIdx]; }
-      });
-      const order = getPlayerOrder();
-      m.turnIdx = order.length ? (m.turnIdx % order.length) : 0;
+      Object.keys(m.owners || {}).forEach(tileIdx => { if (m.owners[tileIdx] === targetId) { delete m.owners[tileIdx]; delete m.houses[tileIdx]; delete m.mortgaged[tileIdx]; } });
+      const order = getPlayerOrder(); m.turnIdx = order.length ? (m.turnIdx % order.length) : 0;
       pushMonoLog(`🚫 Yönetici ${targetName} oyuncusunu attı; mülkleri boşa çıktı.`);
       broadcastState(); showToast(`${targetName} odadan atıldı.`);
     }
@@ -982,6 +987,7 @@
       roomState.hostId = myId; roomState.kickedIds = []; roomState.gameStarted = false; currentMode = 'lobby';
       window.history.replaceState(null, '', `?room=${code}`); setupChannel();
       if (typeof window.attachCloudRoomListener === 'function') window.attachCloudRoomListener(code);
+      if (typeof window.pushRoomStateToCloud === 'function') window.pushRoomStateToCloud(true);
       broadcastState();
     }
     function joinRoom() {
@@ -1081,8 +1087,7 @@
       const m = roomState.monopoly; ensureMonopolyPlayer(myId);
       lastCardNote = ''; m.recentTiles = m.recentTiles || {};
       const [d1, d2] = rollSmartDice(m.positions[myId] || 0, m.recentTiles[myId] || []);
-      m.lastDice = [d1, d2];
-      const isDouble = d1 === d2;
+      m.lastDice = [d1, d2]; const isDouble = d1 === d2;
 
       if (m.inJail[myId]) {
         if (isDouble) { m.inJail[myId] = false; m.jailTurns[myId] = 0; pushMonoLog(`${profile.name} Komagene'den çiftle çıktı.`); }
@@ -1090,8 +1095,7 @@
           m.jailTurns[myId] = (m.jailTurns[myId] || 0) + 1; pendingTurnDecision = true;
           if (m.jailTurns[myId] >= 3) {
             m.inJail[myId] = false; m.jailTurns[myId] = 0;
-            const paid = requestPayment(100, 'Komagene 3. tur çıkış cezası', null, true);
-            broadcastState();
+            const paid = requestPayment(100, 'Komagene 3. tur çıkış cezası', null, true); broadcastState();
             showCardModal({ type: 'KOMAGENE CEZASI', title: '3. Tur Çıkışı', text: paid ? '100₺ ceza ödendi.' : '100₺ için mülk satmalısın.', amountText: '-100₺', amountColor: 'text-rose-300', sub: 'Addis Ababa havuzuna gider' });
           } else {
             broadcastState();
@@ -1103,8 +1107,7 @@
       if (isDouble) {
         m.doublesCount[myId] = (m.doublesCount[myId] || 0) + 1;
         if (m.doublesCount[myId] >= 3) {
-          m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; m.doublesCount[myId] = 0; pendingTurnDecision = true;
-          broadcastState();
+          m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; m.doublesCount[myId] = 0; pendingTurnDecision = true; broadcastState();
           showCardModal({ type: 'CEZA', title: '3 Çift Zar!', text: 'Doğrudan Komagene\'ye gönderildin.', amountText: 'KOMAGENE', amountColor: 'text-rose-300', sub: '' });
           return;
         }
@@ -1135,31 +1138,11 @@
         showCardModal({ type: tile.type === 'kader' ? 'KADER KARTI' : 'NASİP KISMET', title: card.title, text: card.text, amountText: `${card.delta > 0 ? '+' : ''}${card.delta}₺`, amountColor: card.delta > 0 ? 'text-emerald-300' : 'text-rose-300', sub: card.toPot ? 'Addis Ababa havuzuna gider' : '' });
         return;
       }
-      if (tile.type === 'cigkofte') {
-        m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; broadcastState();
-        showCardModal({ type: 'CANIN ÇİĞKÖFTE ÇEKTİ', title: 'Doğru Komagene\'ye!', text: 'Cezalı duruma düştün.', amountText: 'CEZALI', amountColor: 'text-rose-300', sub: '' });
-        return;
-      }
-      if (tile.type === 'uzunboylu') {
-        const paid = requestPayment(150, 'Uzun Boylu Adamı Ziyaret vergisi', null, true); broadcastState();
-        showCardModal({ type: 'ZORUNLU VERGİ', title: 'Uzun Boylu Adamı Ziyaret', text: paid ? '150₺ vergi ödendi.' : '150₺ için mülk satmalısın.', amountText: '-150₺', amountColor: 'text-rose-300', sub: 'Addis Ababa havuzuna gider' });
-        return;
-      }
-      if (tile.type === 'jail') {
-        m.inJail[myId] = true; m.jailTurns[myId] = 0; broadcastState();
-        showCardModal({ type: 'KOMAGENE', title: 'Komagene\'ye Düştün', text: 'Sonraki tur çift at veya 100₺ öde.', amountText: 'CEZALI', amountColor: 'text-rose-300', sub: '' });
-        return;
-      }
-      if (tile.type === 'tax') {
-        const paid = requestPayment(tile.rent, `${tile.name} vergisi`, null, true); broadcastState();
-        showCardModal({ type: 'VERGİ', title: tile.name, text: paid ? `${tile.rent}₺ ödendi.` : 'Mülk satmalısın.', amountText: `-${tile.rent}₺`, amountColor: 'text-rose-300', sub: '' });
-        return;
-      }
-      if (tile.type === 'pot') {
-        const pot = m.addisPot || 0; m.cash[myId] += pot; m.addisPot = 0; broadcastState();
-        showCardModal({ type: 'ADDIS ABABA', title: 'Havuz Senin!', text: 'Biriken para kasana eklendi.', amountText: `+${pot}₺`, amountColor: 'text-emerald-300', sub: '' });
-        return;
-      }
+      if (tile.type === 'cigkofte') { m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; broadcastState(); showCardModal({ type: 'CANIN ÇİĞKÖFTE ÇEKTİ', title: 'Doğru Komagene\'ye!', text: 'Cezalı duruma düştün.', amountText: 'CEZALI', amountColor: 'text-rose-300', sub: '' }); return; }
+      if (tile.type === 'uzunboylu') { const paid = requestPayment(150, 'Uzun Boylu Adamı Ziyaret vergisi', null, true); broadcastState(); showCardModal({ type: 'ZORUNLU VERGİ', title: 'Uzun Boylu Adamı Ziyaret', text: paid ? '150₺ vergi ödendi.' : '150₺ için mülk satmalısın.', amountText: '-150₺', amountColor: 'text-rose-300', sub: 'Addis Ababa havuzuna gider' }); return; }
+      if (tile.type === 'jail') { m.inJail[myId] = true; m.jailTurns[myId] = 0; broadcastState(); showCardModal({ type: 'KOMAGENE', title: 'Komagene\'ye Düştün', text: 'Sonraki tur çift at veya 100₺ öde.', amountText: 'CEZALI', amountColor: 'text-rose-300', sub: '' }); return; }
+      if (tile.type === 'tax') { const paid = requestPayment(tile.rent, `${tile.name} vergisi`, null, true); broadcastState(); showCardModal({ type: 'VERGİ', title: tile.name, text: paid ? `${tile.rent}₺ ödendi.` : 'Mülk satmalısın.', amountText: `-${tile.rent}₺`, amountColor: 'text-rose-300', sub: '' }); return; }
+      if (tile.type === 'pot') { const pot = m.addisPot || 0; m.cash[myId] += pot; m.addisPot = 0; broadcastState(); showCardModal({ type: 'ADDIS ABABA', title: 'Havuz Senin!', text: 'Biriken para kasana eklendi.', amountText: `+${pot}₺`, amountColor: 'text-emerald-300', sub: '' }); return; }
       if (['prop', 'station'].includes(tile.type)) {
         const owner = m.owners[finalPos];
         if (owner && owner !== myId && !m.mortgaged?.[finalPos] && !m.inJail[owner]) {
@@ -1250,7 +1233,6 @@
       document.getElementById('monopolyView').classList.toggle('grid', mode === 'monopoly');
       document.getElementById('voteView').classList.toggle('hidden', mode !== 'vote');
       document.getElementById('triviaView').classList.toggle('hidden', mode !== 'trivia');
-
       const map = {
         tabLobby: ['lobby', 'border-cyan-400 bg-cyan-500/20'],
         tabMonopoly: ['monopoly', 'border-amber-400 bg-amber-400/20'],
@@ -1331,7 +1313,6 @@
       document.getElementById('pickMonopolyBtn').className = `w-full rounded-2xl border-2 p-3.5 text-left transition ${sel === 'monopoly' ? 'border-amber-400 bg-amber-400/15' : 'border-slate-700 bg-slate-950/80'}`;
       document.getElementById('pickVoteBtn').className = `w-full rounded-2xl border-2 p-3.5 text-left transition ${sel === 'vote' ? 'border-emerald-400 bg-emerald-500/15' : 'border-slate-700 bg-slate-950/80'}`;
       document.getElementById('pickTriviaBtn').className = `w-full rounded-2xl border-2 p-3.5 text-left transition ${sel === 'trivia' ? 'border-indigo-400 bg-indigo-500/15' : 'border-slate-700 bg-slate-950/80'}`;
-
       document.getElementById('lobbyHostNote').textContent = amIHost ? 'Yönetici sensin: oyunu seç ve herkes hazır olunca başlat.' : `Yönetici: ${roomState.players[roomState.hostId]?.name || '-'}`;
       const startBtn = document.getElementById('lobbyStartBtn');
       startBtn.disabled = !amIHost || !allReady;
