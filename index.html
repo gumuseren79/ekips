@@ -18,57 +18,98 @@
       overflow-x: hidden;
     }
     .glass {
-      background: rgba(17, 23, 39, 0.78);
+      background: rgba(17, 23, 39, 0.84);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
     .mono-board {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
       grid-template-rows: repeat(10, minmax(0, 1fr));
-      gap: 3px;
+      gap: 4px;
       aspect-ratio: 1 / 1;
-      max-height: 760px;
+      max-height: 780px;
       width: 100%;
       margin: 0 auto;
     }
     .board-tile {
       position: relative;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(15, 23, 42, 0.92);
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.96);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 3px;
+      padding: 4px;
       overflow: hidden;
-      font-size: 9px;
-      line-height: 1.05;
+      font-size: 9.5px;
+      line-height: 1.12;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .board-tile:hover {
+      border-color: rgba(251, 191, 36, 0.85);
+      transform: scale(1.03);
+      z-index: 15;
     }
     @media (min-width: 768px) {
-      .board-tile { font-size: 10px; padding: 4px; }
+      .board-tile { font-size: 11px; padding: 5px; }
     }
     .board-center {
       grid-column: 2 / 10;
       grid-row: 2 / 10;
-      border-radius: 16px;
-      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85), rgba(9, 13, 24, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 18px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.9), rgba(9, 13, 24, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
     }
-    .token-dot {
-      box-shadow: 0 0 0 2px #090d18, 0 4px 10px rgba(0, 0, 0, 0.55);
+    .token-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 900;
+      color: #090d18;
+      box-shadow: 0 0 0 1.5px #090d18, 0 2px 6px rgba(0, 0, 0, 0.65);
     }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-amber-400/40 bg-slate-900/95 px-4 py-3 text-sm text-amber-100 shadow-2xl"></div>
+
+  <!-- Ekran Ortası Kare Aksiyon Modalı -->
+  <div id="tileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="tileModalBadge" class="inline-block rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300">MÜLK</span>
+          <h3 id="tileModalTitle" class="mt-2 text-xl font-black text-white">Kare Adı</h3>
+          <p id="tileModalMeta" class="mt-1 text-xs text-slate-300"></p>
+        </div>
+        <button onclick="closeTileModal()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700">Kapat</button>
+      </div>
+
+      <div id="tileModalInfo" class="mt-4 space-y-1.5 rounded-2xl border border-slate-700/80 bg-slate-950/80 p-3.5 text-xs text-slate-200"></div>
+
+      <div id="tileModalActions" class="mt-5 grid grid-cols-2 gap-2.5">
+        <button id="modalBuyBtn" onclick="buyCurrentTile()" class="rounded-2xl bg-emerald-500 py-3 text-xs font-black text-slate-950 hover:bg-emerald-400 disabled:opacity-35 disabled:cursor-not-allowed">Satın Al</button>
+        <button id="modalBuildBtn" onclick="buildOnCurrentTile()" class="rounded-2xl bg-indigo-500 py-3 text-xs font-extrabold text-white hover:bg-indigo-400 disabled:opacity-35 disabled:cursor-not-allowed">Ev / Otel Dik</button>
+        <button id="modalMortgageBtn" onclick="toggleMortgageCurrentTile()" class="rounded-2xl border border-amber-400/40 bg-amber-500/15 py-2.5 text-xs font-extrabold text-amber-200 hover:bg-amber-500/25 disabled:opacity-35 disabled:cursor-not-allowed">İpotek Aç/Kapa</button>
+        <button id="modalJailBtn" onclick="payKomageneFee()" class="rounded-2xl border border-rose-400/40 bg-rose-500/15 py-2.5 text-xs font-extrabold text-rose-200 hover:bg-rose-500/25 disabled:opacity-35 disabled:cursor-not-allowed">Komagene 100₺ Öde</button>
+        <button onclick="endMonopolyTurn()" class="col-span-2 rounded-2xl border border-slate-700 bg-slate-900 py-3 text-xs font-extrabold text-white hover:bg-slate-800">Turu Bitir</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Firebase Bağlantı Modalı -->
   <div id="firebaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
@@ -196,8 +237,8 @@
               <input id="timerRange" type="range" min="10" max="60" step="5" value="25" onchange="updateLobbyTimer(this.value)" class="mt-2 w-full accent-amber-400" />
             </div>
             <div class="mt-4 grid grid-cols-2 gap-2.5">
-              <button id="joker50Btn" onclick="useJoker50()" class="rounded-2xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-3 text-xs font-extrabold text-cyan-200">50/50 Jokeri</button>
-              <button id="joker2xBtn" onclick="useJoker2x()" class="rounded-2xl border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-3 text-xs font-extrabold text-fuchsia-200">2x Puan Jokeri</button>
+              <button id="joker50Btn" onclick="useJoker50()" class="rounded-2xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-3 text-xs font-extrabold text-cyan-200 disabled:opacity-35">50/50 Jokeri</button>
+              <button id="joker2xBtn" onclick="useJoker2x()" class="rounded-2xl border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-3 text-xs font-extrabold text-fuchsia-200 disabled:opacity-35">2x Puan Jokeri</button>
             </div>
           </div>
           <div class="mt-6 space-y-2">
@@ -245,15 +286,19 @@
                 <span id="monoTurnName" class="text-sm font-black text-amber-300">-</span>
               </div>
               <div id="monoDiceDisplay" class="mt-3 text-center text-2xl font-black text-white">🎲 -  🎲 -</div>
+              <p id="monoCurrentTileText" class="mt-2 text-center text-xs text-slate-300">Başlangıç</p>
             </div>
             <div class="mt-4 grid grid-cols-2 gap-2">
-              <button onclick="rollMonopolyDice()" class="rounded-2xl bg-amber-400 py-3 text-xs font-black text-slate-950 hover:bg-amber-300">Zar At</button>
-              <button onclick="buyCurrentTile()" class="rounded-2xl bg-emerald-500 py-3 text-xs font-black text-slate-950 hover:bg-emerald-400">Satın Al</button>
-              <button onclick="buildOnCurrentTile()" class="rounded-2xl bg-indigo-500 py-2.5 text-xs font-extrabold text-white">Ev / Otel</button>
-              <button onclick="toggleMortgageCurrentTile()" class="rounded-2xl border border-amber-400/40 bg-amber-500/15 py-2.5 text-xs font-extrabold text-amber-200">İpotek</button>
-              <button onclick="payKomageneFee()" class="col-span-2 rounded-2xl border border-rose-400/40 bg-rose-500/15 py-2.5 text-xs font-extrabold text-rose-200">Komagene 100₺ Öde</button>
+              <button onclick="rollMonopolyDice()" class="col-span-2 rounded-2xl bg-amber-400 py-3.5 text-sm font-black text-slate-950 hover:bg-amber-300">Zar At ve Kareyi Aç</button>
+              <button onclick="openTileModal(roomState.monopoly.positions[myId] || 0)" class="rounded-2xl bg-indigo-500 py-2.5 text-xs font-extrabold text-white hover:bg-indigo-400">Kare Menüsü</button>
+              <button onclick="endMonopolyTurn()" class="rounded-2xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-extrabold text-slate-200 hover:bg-slate-800">Turu Bitir</button>
             </div>
-            <button onclick="endMonopolyTurn()" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-extrabold text-slate-200">Turu Bitir</button>
+            <div class="mt-4 flex flex-wrap gap-2 text-[11px] text-slate-300">
+              <span class="rounded-lg bg-slate-900 px-2 py-1">🏠 1-2 Ev</span>
+              <span class="rounded-lg bg-slate-900 px-2 py-1">🏨 3+ Otel</span>
+              <span class="rounded-lg bg-slate-900 px-2 py-1">🔒 İpotekli</span>
+              <span class="rounded-lg bg-slate-900 px-2 py-1">KOM Komagene</span>
+            </div>
           </div>
           <div class="glass rounded-3xl p-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Günlük</h3>
@@ -386,42 +431,42 @@
       { q: 'Monopolide en çok "Addis Ababa"ya düşen kim?', opts: ['Batuhan Gümüş', 'Eren', 'BatuhanMR', 'Doğukan'], conf: 'Şanssızlık değil, kader.' }
     ];
     const MONO_TILES = [
-      { name: 'Başlangıç', type: 'start', price: 0, rent: 0, group: 'special' },
-      { name: 'Eskişehir Bağları', type: 'prop', price: 140, rent: 24, group: 'amber' },
-      { name: 'Kader', type: 'chance', price: 0, rent: 0, group: 'special' },
-      { name: 'Battalgazi', type: 'prop', price: 150, rent: 26, group: 'amber' },
-      { name: 'Uzun Boylu Adamı Ziyaret', type: 'event', price: 0, rent: 0, group: 'special' },
-      { name: 'Tren Garı', type: 'station', price: 200, rent: 45, group: 'slate' },
-      { name: 'İldem', type: 'prop', price: 170, rent: 30, group: 'sky' },
-      { name: 'Beyazşehir', type: 'prop', price: 180, rent: 32, group: 'sky' },
-      { name: 'Nasip Kısmet', type: 'chance', price: 0, rent: 0, group: 'special' },
-      { name: 'Mimsin', type: 'prop', price: 200, rent: 36, group: 'sky' },
-      { name: 'Komagene', type: 'jail', price: 0, rent: 0, group: 'special' },
-      { name: 'Hacılar', type: 'prop', price: 220, rent: 40, group: 'emerald' },
-      { name: 'Hisarcık', type: 'prop', price: 230, rent: 42, group: 'emerald' },
-      { name: 'Melikgazi Belediyesi', type: 'tax', price: 0, rent: 120, group: 'special' },
-      { name: 'Kayseri Forum', type: 'prop', price: 250, rent: 48, group: 'emerald' },
-      { name: 'Ağırnas', type: 'prop', price: 260, rent: 50, group: 'violet' },
-      { name: 'Havalimanı', type: 'station', price: 220, rent: 50, group: 'slate' },
-      { name: 'Alparslan', type: 'prop', price: 280, rent: 56, group: 'violet' },
-      { name: 'Tuna', type: 'prop', price: 290, rent: 58, group: 'violet' },
-      { name: 'Fevzi Çakmak', type: 'prop', price: 300, rent: 60, group: 'rose' },
-      { name: 'Addis Ababa', type: 'pot', price: 0, rent: 0, group: 'special' },
-      { name: 'Belsin', type: 'prop', price: 310, rent: 64, group: 'rose' },
-      { name: 'Esentepe', type: 'prop', price: 320, rent: 66, group: 'rose' },
-      { name: 'Anafartalar', type: 'prop', price: 330, rent: 68, group: 'cyan' },
-      { name: 'RHG Enertürk Enerji Stadyumu', type: 'prop', price: 360, rent: 78, group: 'cyan' },
-      { name: 'Erkilet', type: 'prop', price: 340, rent: 70, group: 'cyan' },
-      { name: 'Yeşil Mahalle', type: 'prop', price: 350, rent: 72, group: 'indigo' },
-      { name: 'Kayseri Park', type: 'prop', price: 370, rent: 80, group: 'indigo' },
-      { name: 'Mithat Paşa', type: 'prop', price: 380, rent: 82, group: 'indigo' },
-      { name: 'Canın Çiğköfte Çekti', type: 'event', price: 0, rent: 0, group: 'special' },
-      { name: 'Anayurt', type: 'prop', price: 400, rent: 90, group: 'gold' },
-      { name: 'Bahçelievler', type: 'prop', price: 410, rent: 92, group: 'gold' },
-      { name: 'Mevlana', type: 'prop', price: 420, rent: 96, group: 'gold' },
-      { name: 'Otogar', type: 'station', price: 240, rent: 55, group: 'slate' },
-      { name: 'Eğribucak', type: 'prop', price: 440, rent: 105, group: 'gold' },
-      { name: 'Altınoluk', type: 'prop', price: 480, rent: 120, group: 'gold' }
+      { name: 'Başlangıç', type: 'start', price: 0, rent: 0, group: 'special', tag: 'BAŞ' },
+      { name: 'Eskişehir Bağları', type: 'prop', price: 140, rent: 24, group: 'amber', tag: 'MÜLK' },
+      { name: 'Kader', type: 'chance', price: 0, rent: 0, group: 'special', tag: 'KDR' },
+      { name: 'Battalgazi', type: 'prop', price: 150, rent: 26, group: 'amber', tag: 'MÜLK' },
+      { name: 'Uzun Boylu Adamı Ziyaret', type: 'event', price: 0, rent: 0, group: 'special', tag: 'OLAY' },
+      { name: 'Tren Garı', type: 'station', price: 200, rent: 45, group: 'slate', tag: 'GAR' },
+      { name: 'İldem', type: 'prop', price: 170, rent: 30, group: 'sky', tag: 'MÜLK' },
+      { name: 'Beyazşehir', type: 'prop', price: 180, rent: 32, group: 'sky', tag: 'MÜLK' },
+      { name: 'Nasip Kısmet', type: 'chance', price: 0, rent: 0, group: 'special', tag: 'NSP' },
+      { name: 'Mimsin', type: 'prop', price: 200, rent: 36, group: 'sky', tag: 'MÜLK' },
+      { name: 'Komagene', type: 'jail', price: 0, rent: 0, group: 'special', tag: 'KOM' },
+      { name: 'Hacılar', type: 'prop', price: 220, rent: 40, group: 'emerald', tag: 'MÜLK' },
+      { name: 'Hisarcık', type: 'prop', price: 230, rent: 42, group: 'emerald', tag: 'MÜLK' },
+      { name: 'Melikgazi Belediyesi', type: 'tax', price: 0, rent: 120, group: 'special', tag: 'VRG' },
+      { name: 'Kayseri Forum', type: 'prop', price: 250, rent: 48, group: 'emerald', tag: 'MÜLK' },
+      { name: 'Ağırnas', type: 'prop', price: 260, rent: 50, group: 'violet', tag: 'MÜLK' },
+      { name: 'Havalimanı', type: 'station', price: 220, rent: 50, group: 'slate', tag: 'GAR' },
+      { name: 'Alparslan', type: 'prop', price: 280, rent: 56, group: 'violet', tag: 'MÜLK' },
+      { name: 'Tuna', type: 'prop', price: 290, rent: 58, group: 'violet', tag: 'MÜLK' },
+      { name: 'Fevzi Çakmak', type: 'prop', price: 300, rent: 60, group: 'rose', tag: 'MÜLK' },
+      { name: 'Addis Ababa', type: 'pot', price: 0, rent: 0, group: 'special', tag: 'HAV' },
+      { name: 'Belsin', type: 'prop', price: 310, rent: 64, group: 'rose', tag: 'MÜLK' },
+      { name: 'Esentepe', type: 'prop', price: 320, rent: 66, group: 'rose', tag: 'MÜLK' },
+      { name: 'Anafartalar', type: 'prop', price: 330, rent: 68, group: 'cyan', tag: 'MÜLK' },
+      { name: 'RHG Enertürk Enerji Stadyumu', type: 'prop', price: 360, rent: 78, group: 'cyan', tag: 'STAD' },
+      { name: 'Erkilet', type: 'prop', price: 340, rent: 70, group: 'cyan', tag: 'MÜLK' },
+      { name: 'Yeşil Mahalle', type: 'prop', price: 350, rent: 72, group: 'indigo', tag: 'MÜLK' },
+      { name: 'Kayseri Park', type: 'prop', price: 370, rent: 80, group: 'indigo', tag: 'MÜLK' },
+      { name: 'Mithat Paşa', type: 'prop', price: 380, rent: 82, group: 'indigo', tag: 'MÜLK' },
+      { name: 'Canın Çiğköfte Çekti', type: 'event', price: 0, rent: 0, group: 'special', tag: 'OLAY' },
+      { name: 'Anayurt', type: 'prop', price: 400, rent: 90, group: 'gold', tag: 'MÜLK' },
+      { name: 'Bahçelievler', type: 'prop', price: 410, rent: 92, group: 'gold', tag: 'MÜLK' },
+      { name: 'Mevlana', type: 'prop', price: 420, rent: 96, group: 'gold', tag: 'MÜLK' },
+      { name: 'Otogar', type: 'station', price: 240, rent: 55, group: 'slate', tag: 'GAR' },
+      { name: 'Eğribucak', type: 'prop', price: 440, rent: 105, group: 'gold', tag: 'MÜLK' },
+      { name: 'Altınoluk', type: 'prop', price: 480, rent: 120, group: 'gold', tag: 'MÜLK' }
     ];
     const GROUP_COLORS = {
       amber: '#f59e0b', sky: '#38bdf8', emerald: '#10b981', violet: '#a855f7',
@@ -440,6 +485,7 @@
     let currentMode = 'trivia';
     let timerInterval = null;
     let channel = null;
+    let inspectedTileIdx = 0;
 
     let profile = {
       id: myId,
@@ -473,7 +519,15 @@
       roomState.timerSec = remote.timerSec ?? roomState.timerSec;
       roomState.players = { ...(remote.players || {}) };
       if (remote.trivia) roomState.trivia = { ...roomState.trivia, ...remote.trivia };
-      if (remote.monopoly) roomState.monopoly = { ...roomState.monopoly, ...remote.monopoly, mortgaged: remote.monopoly.mortgaged || {} };
+      if (remote.monopoly) {
+        roomState.monopoly = {
+          ...roomState.monopoly,
+          ...remote.monopoly,
+          owners: remote.monopoly.owners || {},
+          houses: remote.monopoly.houses || {},
+          mortgaged: remote.monopoly.mortgaged || {}
+        };
+      }
       if (roomState.players[myId]) {
         profile.score = roomState.players[myId].score ?? profile.score;
         profile.joker50 = roomState.players[myId].joker50 ?? profile.joker50;
@@ -613,12 +667,12 @@
 
     function nextTriviaQuestion() {
       const tr = roomState.trivia;
-      if (tr.status === 'playing') { tr.status = 'revealed'; broadcastState(); return; }
+      if (tr.status === 'playing') { clearInterval(timerInterval); tr.status = 'revealed'; broadcastState(); return; }
       if (tr.qIndex + 1 < tr.questions.length) {
         tr.qIndex += 1; tr.status = 'playing'; tr.answers = {}; tr.eliminatedOpts = [];
         tr.deadline = Date.now() + roomState.timerSec * 1000;
         broadcastState(); startTimerLoop();
-      } else { tr.status = 'finished'; broadcastState(); }
+      } else { clearInterval(timerInterval); tr.status = 'finished'; broadcastState(); }
     }
 
     function startTimerLoop() {
@@ -628,7 +682,7 @@
         if (tr.status !== 'playing') return;
         const sec = Math.max(0, Math.ceil((tr.deadline - Date.now()) / 1000));
         document.getElementById('qTimerDisplay').textContent = sec + 's';
-        if (sec <= 0) { tr.status = 'revealed'; broadcastState(); }
+        if (sec <= 0) { clearInterval(timerInterval); tr.status = 'revealed'; broadcastState(); }
       }, 250);
     }
 
@@ -648,13 +702,13 @@
         if (isDouble) { m.inJail[myId] = false; m.jailTurns[myId] = 0; pushMonoLog(`${profile.name} Komagene'den çiftle çıktı.`); }
         else {
           m.jailTurns[myId] = (m.jailTurns[myId] || 0) + 1;
-          if (m.jailTurns[myId] >= 3) { m.cash[myId] -= 100; m.inJail[myId] = false; m.jailTurns[myId] = 0; }
-          broadcastState(); return;
+          if (m.jailTurns[myId] >= 3) { m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0; pushMonoLog(`${profile.name} 3. turda 100₺ Komagene ücreti ödedi.`); }
+          broadcastState(); openTileModal(10); return;
         }
       }
       if (isDouble) {
         m.doublesCount[myId] = (m.doublesCount[myId] || 0) + 1;
-        if (m.doublesCount[myId] >= 3) { m.positions[myId] = 10; m.inJail[myId] = true; m.doublesCount[myId] = 0; broadcastState(); return; }
+        if (m.doublesCount[myId] >= 3) { m.positions[myId] = 10; m.inJail[myId] = true; m.doublesCount[myId] = 0; pushMonoLog(`${profile.name} 3 çift attı -> Komagene!`); broadcastState(); openTileModal(10); return; }
       } else m.doublesCount[myId] = 0;
 
       const prev = m.positions[myId];
@@ -666,54 +720,143 @@
 
       const tile = MONO_TILES[next];
       pushMonoLog(`${profile.name} [${d1}+${d2}] → ${tile.name}`);
-      if (tile.type === 'chance') { m.addisPot += 100; pushMonoLog('🎲 ' + GAG_CARDS[Math.floor(Math.random() * GAG_CARDS.length)]); }
-      else if (tile.type === 'tax') { m.cash[myId] -= tile.rent; m.addisPot += tile.rent; }
-      else if (tile.type === 'pot') { m.cash[myId] += m.addisPot; m.addisPot = 0; }
-      else if (['prop', 'station'].includes(tile.type)) {
+
+      if (tile.type === 'chance') {
+        m.addisPot += 100;
+        pushMonoLog('🎲 ' + GAG_CARDS[Math.floor(Math.random() * GAG_CARDS.length)]);
+      } else if (tile.type === 'tax') {
+        m.cash[myId] -= tile.rent; m.addisPot += tile.rent;
+        pushMonoLog(`${profile.name} ${tile.rent}₺ vergi ödedi.`);
+      } else if (tile.type === 'pot') {
+        m.cash[myId] += m.addisPot;
+        pushMonoLog(`${profile.name} Addis Ababa havuzundan ${m.addisPot}₺ aldı.`);
+        m.addisPot = 0;
+      } else if (['prop', 'station'].includes(tile.type)) {
         const owner = m.owners[next];
-        if (owner && owner !== myId && !m.inJail[owner] && !m.mortgaged?.[next]) {
-          const rent = tile.rent + (m.houses[next] || 0) * Math.round(tile.rent * 0.65);
-          m.cash[myId] -= rent; m.cash[owner] = (m.cash[owner] || 0) + rent;
+        if (owner && owner !== myId) {
+          if (m.mortgaged?.[next]) {
+            pushMonoLog(`${tile.name} ipotekli, kira alınmadı.`);
+          } else if (m.inJail[owner]) {
+            pushMonoLog(`${roomState.players[owner]?.name || 'Sahibi'} Komagene'de, kira alınmadı.`);
+          } else {
+            const rent = tile.rent + (m.houses[next] || 0) * Math.round(tile.rent * 0.65);
+            m.cash[myId] -= rent;
+            m.cash[owner] = (m.cash[owner] || 0) + rent;
+            pushMonoLog(`💸 ${profile.name}, ${roomState.players[owner]?.name || 'Rakip'}'e ${rent}₺ kira ödedi.`);
+          }
         }
       }
+
+      if ((m.cash[myId] || 0) < 0) pushMonoLog(`💀 ${profile.name} iflas etti!`);
       broadcastState();
+      openTileModal(next);
     }
 
     function buyCurrentTile() {
-      const m = roomState.monopoly, pos = m.positions[myId] || 0, tile = MONO_TILES[pos];
-      if (!['prop', 'station'].includes(tile.type) || m.owners[pos] || (m.cash[myId] || 0) < tile.price) return showToast('Alınamıyor.');
-      m.cash[myId] -= tile.price; m.owners[pos] = myId; pushMonoLog(`${profile.name}, ${tile.name} aldı.`); broadcastState();
+      const m = roomState.monopoly, pos = inspectedTileIdx, tile = MONO_TILES[pos];
+      if (pos !== (m.positions[myId] || 0)) return showToast('Sadece bulunduğun kareyi alabilirsin.');
+      if (!['prop', 'station'].includes(tile.type) || m.owners[pos] || (m.cash[myId] || 0) < tile.price) return showToast('Satın alınamıyor.');
+      m.cash[myId] -= tile.price; m.owners[pos] = myId;
+      pushMonoLog(`🏠 ${profile.name}, ${tile.name} karesini ${tile.price}₺'ye aldı.`);
+      broadcastState(); openTileModal(pos);
     }
+
     function buildOnCurrentTile() {
-      const m = roomState.monopoly, pos = m.positions[myId] || 0, tile = MONO_TILES[pos];
-      if (tile.type !== 'prop' || m.owners[pos] !== myId) return;
+      const m = roomState.monopoly, pos = inspectedTileIdx, tile = MONO_TILES[pos];
+      if (tile.type !== 'prop') return showToast('İstasyona ev/otel dikilemez.');
+      if (m.owners[pos] !== myId) return showToast('Başkasının arsasına ev/otel dikemezsin!');
+      if (m.mortgaged?.[pos]) return showToast('İpotekli mülke yapı dikilemez.');
+      const level = m.houses[pos] || 0;
+      if (level >= 5) return showToast('Maksimum otel seviyesinde.');
       const cost = Math.round(tile.price * 0.5);
-      if ((m.cash[myId] || 0) < cost) return;
-      m.cash[myId] -= cost; m.houses[pos] = (m.houses[pos] || 0) + 1; broadcastState();
+      if ((m.cash[myId] || 0) < cost) return showToast('Yetersiz bakiye.');
+      m.cash[myId] -= cost; m.houses[pos] = level + 1;
+      pushMonoLog(`🏨 ${profile.name}, ${tile.name} üzerine yapı dikti (Seviye ${m.houses[pos]}).`);
+      broadcastState(); openTileModal(pos);
     }
+
     function toggleMortgageCurrentTile() {
-      const m = roomState.monopoly, pos = m.positions[myId] || 0, tile = MONO_TILES[pos];
-      if (!['prop', 'station'].includes(tile.type) || m.owners[pos] !== myId) return;
+      const m = roomState.monopoly, pos = inspectedTileIdx, tile = MONO_TILES[pos];
+      if (!['prop', 'station'].includes(tile.type)) return;
+      if (m.owners[pos] !== myId) return showToast('Başkasının mülküne ipotek işlemi yapamazsın!');
       m.mortgaged = m.mortgaged || {};
       const val = Math.round(tile.price * 0.45);
-      if (m.mortgaged[pos]) { m.cash[myId] -= Math.round(val * 1.1); m.mortgaged[pos] = false; }
-      else { m.cash[myId] += val; m.mortgaged[pos] = true; }
-      broadcastState();
+      if (m.mortgaged[pos]) {
+        const repay = Math.round(val * 1.1);
+        if ((m.cash[myId] || 0) < repay) return showToast('İpotek kaldırmak için bakiye yetersiz.');
+        m.cash[myId] -= repay; m.mortgaged[pos] = false;
+        pushMonoLog(`🔓 ${profile.name}, ${tile.name} ipoteğini kaldırdı.`);
+      } else {
+        if ((m.houses[pos] || 0) > 0) return showToast('Önce ev/otelleri kaldır.');
+        m.cash[myId] += val; m.mortgaged[pos] = true;
+        pushMonoLog(`🔒 ${profile.name}, ${tile.name} karesini ipotekledi (+${val}₺).`);
+      }
+      broadcastState(); openTileModal(pos);
     }
+
     function payKomageneFee() {
       const m = roomState.monopoly;
-      if (!m.inJail[myId]) return;
-      m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0; broadcastState();
+      if (!m.inJail[myId]) return showToast('Komagene içinde değilsin.');
+      m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0;
+      pushMonoLog(`${profile.name} 100₺ ödeyip Komagene'den çıktı.`);
+      broadcastState(); openTileModal(m.positions[myId] || 10);
     }
+
     function endMonopolyTurn() {
+      closeTileModal();
       const order = getPlayerOrder();
       if (order.length) roomState.monopoly.turnIdx = (roomState.monopoly.turnIdx + 1) % order.length;
       broadcastState();
     }
+
     function resetMonopoly() {
       roomState.monopoly = { turnIdx: 0, positions: {}, cash: {}, inJail: {}, jailTurns: {}, doublesCount: {}, owners: {}, houses: {}, mortgaged: {}, addisPot: 200, lastDice: [1, 1], logs: ['Sıfırlandı.'] };
       Object.keys(roomState.players).forEach(ensureMonopolyPlayer);
       broadcastState();
+    }
+
+    function openTileModal(index) {
+      inspectedTileIdx = index;
+      const m = roomState.monopoly;
+      const tile = MONO_TILES[index];
+      const ownerId = m.owners[index];
+      const isMine = ownerId === myId;
+      const isOnTile = (m.positions[myId] || 0) === index;
+      const isBuyable = ['prop', 'station'].includes(tile.type) && !ownerId && isOnTile;
+      const houses = m.houses[index] || 0;
+      const isMortgaged = Boolean(m.mortgaged?.[index]);
+      const rent = tile.rent + houses * Math.round(tile.rent * 0.65);
+
+      document.getElementById('tileModalBadge').textContent = tile.tag;
+      document.getElementById('tileModalTitle').textContent = tile.name;
+      document.getElementById('tileModalMeta').textContent = tile.price ? `Fiyat: ${tile.price}₺ • Temel Kira: ${tile.rent}₺` : 'Özel Kare';
+
+      document.getElementById('tileModalInfo').innerHTML = `
+        <div><strong>Sahip:</strong> ${ownerId ? (roomState.players[ownerId]?.name || 'Oyuncu') + (isMine ? ' (Sen)' : '') : 'Sahipsiz'}</div>
+        <div><strong>Yapı:</strong> ${houses >= 5 ? '🏨 Otel' : houses > 0 ? '🏠'.repeat(houses) + ` (${houses} Ev)` : 'Yok'}</div>
+        <div><strong>Durum:</strong> ${isMortgaged ? '🔒 İpotekli' : 'Açık'}</div>
+        ${['prop', 'station'].includes(tile.type) ? `<div><strong>Güncel Kira:</strong> ${isMortgaged ? '0₺ (İpotekli)' : rent + '₺'}</div>` : ''}
+      `;
+
+      const buyBtn = document.getElementById('modalBuyBtn');
+      const buildBtn = document.getElementById('modalBuildBtn');
+      const mortBtn = document.getElementById('modalMortgageBtn');
+      const jailBtn = document.getElementById('modalJailBtn');
+
+      buyBtn.disabled = !isBuyable || (m.cash[myId] || 0) < tile.price;
+      buildBtn.disabled = !(tile.type === 'prop' && isMine && !isMortgaged && houses < 5 && (m.cash[myId] || 0) >= Math.round(tile.price * 0.5));
+      mortBtn.disabled = !(['prop', 'station'].includes(tile.type) && isMine);
+      jailBtn.disabled = !m.inJail[myId];
+
+      const modal = document.getElementById('tileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTileModal() {
+      const modal = document.getElementById('tileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function switchMode(mode) {
@@ -736,19 +879,35 @@
       const board = document.getElementById('monoBoard');
       const m = roomState.monopoly;
       let html = `<div class="board-center text-center">
-        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">Kayseri Ekip Monopoly</span>
+        <span class="text-xs font-black uppercase tracking-[0.22em] text-amber-300">Kayseri Ekip Monopoly</span>
         <div class="mt-2 text-3xl font-black text-white">🎲 ${m.lastDice[0]} &nbsp; 🎲 ${m.lastDice[1]}</div>
-        <div class="mt-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">Addis Ababa: ${m.addisPot}₺</div>
+        <div class="mt-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-4 py-1 text-xs font-extrabold text-emerald-300">Addis Ababa Havuzu: ${m.addisPot}₺</div>
+        <p class="mt-2 text-[11px] text-slate-400">Detay ve satın alma için herhangi bir kareye tıkla.</p>
       </div>`;
+
       MONO_TILES.forEach((tile, idx) => {
         const [r, c] = getGridCoord(idx);
         const ownerId = m.owners[idx];
-        const ownerColor = ownerId ? roomState.players[ownerId]?.color : null;
+        const owner = ownerId ? roomState.players[ownerId] : null;
+        const houses = m.houses[idx] || 0;
+        const isMort = Boolean(m.mortgaged?.[idx]);
         const tokens = Object.keys(roomState.players).filter(pid => (m.positions[pid] || 0) === idx);
-        html += `<div class="board-tile" style="grid-row:${r};grid-column:${c};${ownerColor ? `box-shadow:inset 0 0 0 2px ${ownerColor}` : ''}">
-          <div class="h-1.5 w-full rounded-sm" style="background:${GROUP_COLORS[tile.group]}"></div>
-          <div class="font-bold text-slate-100 truncate">${tile.name}</div>
-          <div class="flex flex-wrap gap-0.5">${tokens.map(pid => `<span class="token-dot inline-block h-3 w-3 rounded-full" style="background:${roomState.players[pid]?.color || '#fbbf24'}"></span>`).join('')}</div>
+        const structIcon = isMort ? '🔒' : houses >= 5 ? '🏨' : houses > 0 ? '🏠'.repeat(Math.min(houses, 2)) : '';
+
+        html += `<div onclick="openTileModal(${idx})" class="board-tile" style="grid-row:${r};grid-column:${c};${owner ? `box-shadow:inset 0 0 0 2px ${owner.color}` : ''}">
+          <div class="flex items-center justify-between gap-1 rounded px-1 py-0.5 text-[8px] font-black text-slate-950" style="background:${GROUP_COLORS[tile.group]}">
+            <span>${tile.tag}</span>
+            <span>${structIcon}</span>
+          </div>
+          <div class="font-extrabold text-white break-words">${tile.name}</div>
+          <div class="flex items-center justify-between text-[8px] text-slate-300">
+            <span>${tile.price ? tile.price + '₺' : ''}</span>
+            ${owner ? `<span class="truncate font-bold" style="color:${owner.color}">${(owner.name || '').slice(0, 4)}</span>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-0.5">${tokens.map(pid => {
+            const p = roomState.players[pid];
+            return `<span class="token-badge" style="background:${p?.color || '#fbbf24'}" title="${p?.name || ''}">${(p?.name || '?').slice(0, 2).toUpperCase()}</span>`;
+          }).join('')}</div>
         </div>`;
       });
       board.innerHTML = html;
@@ -764,7 +923,7 @@
       document.getElementById('rosterGrid').innerHTML = players.map(p => `
         <div class="flex items-center justify-between rounded-2xl border border-slate-700/70 bg-slate-950/75 p-3">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="h-3.5 w-3.5 shrink-0 rounded-full" style="background:${p.color || '#fbbf24'}"></span>
+            <span class="token-badge shrink-0" style="background:${p.color || '#fbbf24'}">${(p.name || '?').slice(0, 2).toUpperCase()}</span>
             <span class="truncate text-sm font-extrabold text-white">${p.name}</span>
           </div>
           <div class="text-xs font-bold">
@@ -821,6 +980,8 @@
       const activeId = order[m.turnIdx % Math.max(1, order.length)];
       document.getElementById('monoTurnName').textContent = roomState.players[activeId]?.name || '-';
       document.getElementById('monoDiceDisplay').textContent = `🎲 ${m.lastDice[0]}  🎲 ${m.lastDice[1]}`;
+      const myPos = m.positions[myId] || 0;
+      document.getElementById('monoCurrentTileText').textContent = `Konumun: ${MONO_TILES[myPos]?.name || 'Başlangıç'}`;
       document.getElementById('monoLog').innerHTML = (m.logs || []).map(l => `<div class="rounded-lg bg-slate-950/70 px-2.5 py-1.5">${l}</div>`).join('');
     }
 
