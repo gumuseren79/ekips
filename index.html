@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizim Ekip — Parti Yarışması & Kayseri Monopoly</title>
+  <title>Bizim Ekip — Monopoly, Parti Yarışması & Rastgele Oylama</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -212,15 +212,19 @@
       </div>
     </header>
 
-    <!-- NET, AYRI OYUN SEKMELERİ -->
-    <nav class="mb-3 grid grid-cols-2 gap-2.5">
+    <!-- 3 BAĞIMSIZ OYUN SEKMESİ -->
+    <nav class="mb-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <button id="tabMonopoly" onclick="switchMode('monopoly')" class="rounded-2xl border-2 border-amber-400 bg-amber-400/20 px-4 py-3 text-left transition">
         <div class="text-xs sm:text-sm font-black text-amber-300">🎲 Kayseri Monopoly</div>
-        <div class="text-[10px] sm:text-xs text-slate-300">36 kareli masa oyunu, dengeli zar, Addis Ababa havuzu</div>
+        <div class="text-[10px] sm:text-xs text-slate-300">36 kare, dengeli zar, Addis Ababa havuzu</div>
+      </button>
+      <button id="tabVote" onclick="switchMode('vote')" class="rounded-2xl border-2 border-slate-700 bg-slate-900/80 px-4 py-3 text-left transition hover:border-slate-500">
+        <div class="text-xs sm:text-sm font-black text-white">🗳️ Rastgele Oylama (<span id="votePoolCountTab">350+</span> Soru)</div>
+        <div class="text-[10px] sm:text-xs text-slate-400">Rastgele ekip sorusu gelsin, canlı oylayın</div>
       </button>
       <button id="tabTrivia" onclick="switchMode('trivia')" class="rounded-2xl border-2 border-slate-700 bg-slate-900/80 px-4 py-3 text-left transition hover:border-slate-500">
         <div class="text-xs sm:text-sm font-black text-white">🎤 Parti Yarışması</div>
-        <div class="text-[10px] sm:text-xs text-slate-400">Kendi sorularını yaz, itiraf notları ve final ödülleri</div>
+        <div class="text-[10px] sm:text-xs text-slate-400">Kendi 4 şıklı sorularını yaz, itiraf notları</div>
       </button>
     </nav>
 
@@ -231,7 +235,6 @@
       </div>
 
       <div class="xl:col-span-4 space-y-3">
-        <!-- Addis Ababa Havuzu -->
         <div class="rounded-2xl border-2 border-emerald-400/60 bg-gradient-to-r from-emerald-950/90 to-slate-950/90 px-4 py-3 flex items-center justify-between shadow-lg">
           <div>
             <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300">Addis Ababa Havuzu</div>
@@ -273,13 +276,37 @@
       </div>
     </main>
 
-    <!-- SEKME 2: PARTİ YARIŞMASI (Tamamen Bağımsız) -->
+    <!-- SEKME 2: RASTGELE OYLAMA (350+ SORU) -->
+    <main id="voteView" class="hidden space-y-4">
+      <div class="glass rounded-3xl p-6 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="voteMetaBadge" class="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-black text-emerald-300 uppercase tracking-wider">Rastgele Oylama • 0 / 350+</span>
+            <h2 class="mt-2 text-2xl font-black text-white">Ekipten Birini Oyla!</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="nextVoteQuestion()" class="rounded-2xl bg-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 hover:bg-amber-300">Yeni Rastgele Soru</button>
+            <button onclick="revealVoteResults()" class="rounded-2xl bg-indigo-500 px-4 py-2.5 text-xs font-black text-white hover:bg-indigo-400">Oyları Açıkla</button>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-3xl border-2 border-emerald-400/40 bg-slate-950/90 p-6 text-center shadow-inner">
+          <div id="voteQuestionText" class="text-xl sm:text-2xl font-black text-white leading-snug">Başlamak için "Yeni Rastgele Soru" butonuna bas!</div>
+          <div id="voteStatusText" class="mt-2 text-xs font-semibold text-slate-400">Herkes gizlice odadan bir kişiye oy verir.</div>
+        </div>
+
+        <div id="voteOptionsGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="voteWinnerBanner" class="mt-5 hidden rounded-2xl border-2 border-amber-400 bg-amber-400/15 p-4 text-center"></div>
+      </div>
+    </main>
+
+    <!-- SEKME 3: PARTİ YARIŞMASI -->
     <main id="triviaView" class="hidden space-y-5">
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div class="glass lg:col-span-7 rounded-3xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-black text-white">Kendi Sorularını Yaz (5–6 Soru)</h2>
-            <button onclick="insertQuestionIdea()" class="rounded-2xl border border-amber-400/40 bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-300">Soru Fikri</button>
+            <button onclick="insertQuestionIdea()" class="rounded-2xl border border-amber-400/40 bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-300">Rastgele Soru Öner (350+)</button>
           </div>
           <div class="mt-4 space-y-2.5">
             <input id="qTextInput" placeholder="Soru" class="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-2.5 text-sm text-white" />
@@ -438,11 +465,86 @@
   <script>
     const COLORS = ['#fbbf24', '#38bdf8', '#34d399', '#f472b6', '#c084fc', '#fb923c', '#22d3ee', '#a3e635'];
     const PROFILE_KEY = 'bizim_ekip_profile_v2';
-    const QUESTION_IDEAS = [
-      { q: 'Ekipte ıssız adaya düşse ilk kimi satar?', opts: ['Eren', 'Doğukan', 'Hamdi Koparan', 'Batuhan Gümüş'], conf: 'Açıkçası ben de satardım.' },
-      { q: 'Gece 03:00 çiğköfte krizine en hızlı kim düşer?', opts: ['BatuhanMR', 'Eren', 'Doğukan', 'Hamdi'], conf: 'Komagene kapısı gözümde canlandı.' },
-      { q: 'Monopolide en çok "Addis Ababa"ya düşen kim?', opts: ['Batuhan Gümüş', 'Eren', 'BatuhanMR', 'Doğukan'], conf: 'Şanssızlık değil, kader.' }
-    ];
+
+    // 350+ ÖZGÜN EKİP OYLAMA & PARTİ SORUSU HAVUZU
+    const VOTE_QUESTIONS = (() => {
+      const list = [
+        'Ekipte ıssız adaya düşse ilk kimi satar?',
+        'Gece 03:00 çiğköfte krizine en hızlı kim düşer?',
+        'Monopolide en çok Addis Ababa\'ya düşen kim?',
+        'Buluşmalara her zaman en geç kim gelir?',
+        'Hesap gelince cüzdanını en yavaş çıkaran kim?',
+        'Telefonu sessizde olup aramalara asla dönmeyen kim?',
+        'Grupta en çok boş yapıp en çok güldüren kim?',
+        'Zombi istilasında ilk 10 dakikada elenen kim olur?',
+        'Maç izlerken televizyona en çok bağıran kim?',
+        'Tatil planı yapıp son gün iptal eden kim?',
+        'Kendi şakasına en çok kendi gülen kim?',
+        'WhatsApp grubunu sessize alıp 3 gün bakmayan kim?',
+        'Gece yarısı exine mesaj atma ihtimali en yüksek kim?',
+        'Bir sırrı 24 saat bile tutamayan kim?',
+        'Sinemada filmin sonunu daha başlamadan tahmin eden kim?',
+        'Yemek siparişi verirken en çok kararsız kalan kim?',
+        'En iyi yalan söyleyen ama yakalanmayan kim?',
+        'Sabah alarmını 15 kez erteleyen kim?',
+        'En çok "5 dakikaya oradayım" deyip evden çıkmayan kim?',
+        'Oyun kaybedince kolu/mouse\'u suçlayan kim?',
+        'Bir anda zengin olsa ilk saçma harcamayı kim yapar?',
+        'Polis çevirmesinde en çok panikleyen kim?',
+        'En kötü esprileri yapıp ciddi durabilen kim?',
+        'Hava soğuk olsa bile mont giymeyen kim?',
+        'Ekipte en güvenilir şoför kim?',
+        'Ekipte arabaya asla binilmeyecek kişi kim?',
+        'Yolda kaybolup yine de navigasyon açmayan kim?',
+        'Kahve ısmarlama sözü verip unutan kim?',
+        'Sosyal medyada en çok stalk yapan kim?',
+        'Eski sevgilisini hâlâ en çok düşünen kim?',
+        'İlk buluşmada en çok saçmalayan kim?',
+        'Kızgınken en korkutucu olan kim?',
+        'Kıskançlıkta seviye atlayan kim?',
+        'Düğünde en çok oynayan kim olur?',
+        'Düğünde köşede oturup yemek bekleyen kim olur?',
+        'En hızlı aşık olup en hızlı soğuyan kim?',
+        'Bir tartışmada asla geri adım atmayan kim?',
+        'Haksız olsa bile haklı çıkan kim?',
+        'Sabah kahvesiz insan içine çıkamayan kim?',
+        'Her fotoğrafta aynı pozu veren kim?',
+        'Fotoğraf çekerken en çok uğraştıran kim?',
+        'En kötü müzik zevkine sahip olan kim?',
+        'Arabada aux kablosu verilmemesi gereken kim?',
+        'En iyi dans eden kim?',
+        'Stadyumda sesi ilk kısılan kim?',
+        'Kayseri\'de pastırma yerine sucuk tercih eden kim?',
+        'Komagene\'de acıyı fazla kaçırıp pişman olan kim?',
+        'En çok uykuyu seven kim?',
+        'Gece kuşu olup sabahları ölü gibi gezen kim?',
+        'En çabuk hastalanıp en çok nazlanan kim?'
+      ];
+      const prefixes = [
+        'Ekipte', 'Arkadaş grubunda', 'Buluşmalarda', 'Gece yarısı', 'Tatil dönüşü',
+        'Oyun gecesinde', 'Maç izlerken', 'Yolculuk sırasında', 'Kahve masasında', 'Düğünde'
+      ];
+      const actions = [
+        'en çok geç kalan kim?', 'en erken uyuyakalan kim?', 'ilk trip atan kim?',
+        'en çok dedikodu getiren kim?', 'en çok para harcayan kim?', 'en çok pazarlık yapan kim?',
+        'en çabuk gaza gelen kim?', 'en sakin kalabilen kim?', 'en komik anıyı anlatan kim?',
+        'en çok soru soran kim?', 'en çok şikayet eden kim?', 'en çok fotoğraf çeken kim?',
+        'telefonunun şarjı ilk biten kim?', 'en çok su içen kim?', 'en hızlı yemek yiyen kim?',
+        'en yavaş yemek yiyen kim?', 'en çok unutkanlık yaşayan kim?', 'her şeye itiraz eden kim?',
+        'ilk kavgayı başlatan kim?', 'ortamı en hızlı toparlayan kim?', 'en çok gülen kim?',
+        'en gizemli takılan kim?', 'en çok plan değiştiren kim?', 'en yüksek sesle konuşan kim?',
+        'en çok "ben demiştim" diyen kim?', 'en çok bahaneler üreten kim?', 'en cesur davranan kim?',
+        'en çok şaşıran kim?', 'en çok abartan kim?', 'en erken gitmek isteyen kim?',
+        'sonuna kadar kalan kim?', 'hesabı bölerken kafa karıştıran kim?', 'en çok şaka kurbanı olan kim?'
+      ];
+      for (const p of prefixes) {
+        for (const a of actions) {
+          list.push(`${p} ${a}`);
+        }
+      }
+      return list;
+    })();
+
     const MONO_TILES = [
       { name: 'Başlangıç', type: 'start', price: 0, rent: 0, group: 'special', tag: 'BAŞ' },
       { name: 'Eskişehir Bağları', type: 'prop', price: 140, rent: 24, group: 'amber', tag: 'MÜLK' },
@@ -520,6 +622,7 @@
 
     let roomState = {
       hostId: myId, timerSec: 25, players: {}, kickedIds: [],
+      vote: { currentIndex: -1, votes: {}, revealed: false, usedIndices: [] },
       trivia: { status: 'lobby', qIndex: 0, questions: [], answers: {}, deadline: 0, eliminatedOpts: [] },
       monopoly: {
         turnIdx: 0, positions: {}, cash: {}, inJail: {}, jailTurns: {}, doublesCount: {}, recentTiles: {},
@@ -538,7 +641,6 @@
       else arr[0] = Math.floor(Math.random() * 0xffffffff);
       return min + (arr[0] % (max - min + 1));
     }
-
     function rollSmartDice(currentPos, recentList = []) {
       const recentSet = new Set(recentList.slice(-6));
       let best = [secureRandInt(1, 6), secureRandInt(1, 6)];
@@ -560,7 +662,6 @@
     function saveProfileLocal() {
       try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: profile.name, color: profile.color, myQuestions: profile.myQuestions })); } catch (_) {}
     }
-
     function renderPawnSVG(color, isMe, hopping) {
       return `<span class="pawn-piece ${isMe ? 'is-me' : ''} ${hopping ? 'hopping' : ''}">
         <svg viewBox="0 0 36 44" class="h-full w-full">
@@ -570,6 +671,38 @@
           ${isMe ? `<circle cx="18" cy="13" r="3" fill="#ffffff" />` : ''}
         </svg>
       </span>`;
+    }
+
+    // RASTGELE OYLAMA FONKSİYONLARI
+    function nextVoteQuestion() {
+      const v = roomState.vote;
+      if (!Array.isArray(v.usedIndices)) v.usedIndices = [];
+      let available = [];
+      for (let i = 0; i < VOTE_QUESTIONS.length; i++) {
+        if (!v.usedIndices.includes(i)) available.push(i);
+      }
+      if (!available.length) {
+        v.usedIndices = [];
+        available = VOTE_QUESTIONS.map((_, i) => i);
+      }
+      const picked = available[secureRandInt(0, available.length - 1)];
+      v.currentIndex = picked;
+      v.usedIndices.push(picked);
+      v.votes = {};
+      v.revealed = false;
+      broadcastState();
+    }
+    function castVote(targetId) {
+      const v = roomState.vote;
+      if (v.currentIndex < 0 || v.revealed) return;
+      v.votes = v.votes || {};
+      v.votes[myId] = targetId;
+      broadcastState();
+    }
+    function revealVoteResults() {
+      if (roomState.vote.currentIndex < 0) return;
+      roomState.vote.revealed = true;
+      broadcastState();
     }
 
     function showCardModal({ type, title, text, amountText, amountColor, sub }) {
@@ -690,6 +823,7 @@
       });
       roomState.players = cleaned;
 
+      if (remote.vote) roomState.vote = { currentIndex: -1, votes: {}, revealed: false, usedIndices: [], ...remote.vote };
       if (remote.trivia) roomState.trivia = { ...roomState.trivia, ...remote.trivia };
       if (remote.monopoly && !isAnimatingMove) {
         roomState.monopoly = {
@@ -786,10 +920,12 @@
     }
 
     function insertQuestionIdea() {
-      const idea = QUESTION_IDEAS[Math.floor(Math.random() * QUESTION_IDEAS.length)];
-      document.getElementById('qTextInput').value = idea.q;
-      idea.opts.forEach((o, i) => { document.getElementById('qOpt' + i).value = o; });
-      document.getElementById('qConfession').value = idea.conf;
+      const q = VOTE_QUESTIONS[secureRandInt(0, VOTE_QUESTIONS.length - 1)];
+      document.getElementById('qTextInput').value = q;
+      const names = Object.values(roomState.players).map(p => p.name);
+      const fallback = ['Eren', 'Doğukan', 'Hamdi Koparan', 'Batuhan Gümüş'];
+      [0, 1, 2, 3].forEach(i => { document.getElementById('qOpt' + i).value = names[i] || fallback[i]; });
+      document.getElementById('qConfession').value = '';
     }
     function addMyQuestion() {
       if (profile.myQuestions.length >= 6) return showToast('En fazla 6 soru.');
@@ -811,7 +947,10 @@
     function startTriviaGame() {
       const pool = [];
       Object.values(roomState.players).forEach(p => (p.myQuestions || []).forEach(q => pool.push(q)));
-      if (!pool.length) pool.push({ authorName: 'Sistem', ...QUESTION_IDEAS[0], correct: 0 });
+      if (!pool.length) {
+        const sample = VOTE_QUESTIONS[secureRandInt(0, VOTE_QUESTIONS.length - 1)];
+        pool.push({ authorName: 'Sistem', text: sample, opts: ['Eren', 'Doğukan', 'Hamdi Koparan', 'Batuhan Gümüş'], correct: 0, confession: '' });
+      }
       roomState.trivia = { status: 'playing', qIndex: 0, questions: pool, answers: {}, deadline: Date.now() + roomState.timerSec * 1000, eliminatedOpts: [] };
       broadcastState(); startTimerLoop();
     }
@@ -1129,13 +1268,17 @@
 
     function switchMode(mode) {
       currentMode = mode;
-      const isMono = mode === 'monopoly';
-      document.getElementById('monopolyView').classList.toggle('hidden', !isMono);
-      document.getElementById('triviaView').classList.toggle('hidden', isMono);
-      document.getElementById('tabMonopoly').className = isMono
+      document.getElementById('monopolyView').classList.toggle('hidden', mode !== 'monopoly');
+      document.getElementById('voteView').classList.toggle('hidden', mode !== 'vote');
+      document.getElementById('triviaView').classList.toggle('hidden', mode !== 'trivia');
+
+      document.getElementById('tabMonopoly').className = mode === 'monopoly'
         ? 'rounded-2xl border-2 border-amber-400 bg-amber-400/20 px-4 py-3 text-left transition'
         : 'rounded-2xl border-2 border-slate-700 bg-slate-900/80 px-4 py-3 text-left transition hover:border-slate-500';
-      document.getElementById('tabTrivia').className = !isMono
+      document.getElementById('tabVote').className = mode === 'vote'
+        ? 'rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 px-4 py-3 text-left transition'
+        : 'rounded-2xl border-2 border-slate-700 bg-slate-900/80 px-4 py-3 text-left transition hover:border-slate-500';
+      document.getElementById('tabTrivia').className = mode === 'trivia'
         ? 'rounded-2xl border-2 border-indigo-400 bg-indigo-500/20 px-4 py-3 text-left transition'
         : 'rounded-2xl border-2 border-slate-700 bg-slate-900/80 px-4 py-3 text-left transition hover:border-slate-500';
       renderAll();
@@ -1193,6 +1336,56 @@
       board.innerHTML = html;
     }
 
+    function renderVoteView(players) {
+      const v = roomState.vote;
+      document.getElementById('votePoolCountTab').textContent = `${VOTE_QUESTIONS.length}`;
+      const usedCount = Array.isArray(v.usedIndices) ? v.usedIndices.length : 0;
+      document.getElementById('voteMetaBadge').textContent = `Rastgele Oylama • ${usedCount} / ${VOTE_QUESTIONS.length}`;
+      const qText = v.currentIndex >= 0 ? VOTE_QUESTIONS[v.currentIndex] : 'Başlamak için "Yeni Rastgele Soru" butonuna bas!';
+      document.getElementById('voteQuestionText').textContent = qText;
+
+      const votes = v.votes || {};
+      const totalVotes = Object.keys(votes).length;
+      const myVote = votes[myId];
+      document.getElementById('voteStatusText').textContent = v.currentIndex < 0
+        ? 'Hazır olduğunda soru çek.'
+        : v.revealed
+          ? `Toplam ${totalVotes} oy kullanıldı — sonuçlar açıklandı!`
+          : `Şu ana kadar ${totalVotes}/${players.length} kişi oy verdi.${myVote ? ' (Oyun kaydedildi)' : ''}`;
+
+      const counts = {};
+      players.forEach(p => { counts[p.id] = 0; });
+      Object.values(votes).forEach(tid => { if (tid in counts) counts[tid] += 1; });
+
+      document.getElementById('voteOptionsGrid').innerHTML = players.map(p => {
+        const c = counts[p.id] || 0;
+        const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
+        const isMyPick = myVote === p.id;
+        return `<button onclick="castVote('${p.id}')" ${v.currentIndex < 0 || v.revealed ? 'disabled' : ''}
+          class="relative overflow-hidden rounded-2xl border-2 p-4 text-left transition ${isMyPick ? 'border-emerald-400 bg-emerald-500/20' : 'border-slate-700 bg-slate-950/90 hover:border-amber-400'}">
+          ${v.revealed ? `<div class="absolute inset-y-0 left-0 bg-emerald-500/25" style="width:${pct}%"></div>` : ''}
+          <div class="relative flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2 font-black text-white">
+              <span class="color-dot" style="background:${p.color || '#fbbf24'}"></span>
+              <span>${p.name}${p.id === myId ? ' (Sen)' : ''}</span>
+            </span>
+            <span class="text-xs font-black text-amber-300">${v.revealed ? `${c} oy (%${pct})` : (isMyPick ? 'Seçtin ✓' : 'Oyla')}</span>
+          </div>
+        </button>`;
+      }).join('');
+
+      const banner = document.getElementById('voteWinnerBanner');
+      if (v.revealed && totalVotes > 0) {
+        const sorted = [...players].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
+        const winner = sorted[0];
+        banner.classList.remove('hidden');
+        banner.innerHTML = `<div class="text-xs font-black uppercase tracking-widest text-amber-300">Turun Kazananı</div>
+          <div class="mt-1 text-2xl font-black text-white">🏆 ${winner.name} — ${counts[winner.id] || 0} oy!</div>`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
     function renderAll() {
       document.getElementById('activeRoomDisplay').textContent = activeRoom;
       const order = getPlayerOrder(), players = order.map(id => roomState.players[id]);
@@ -1234,6 +1427,8 @@
         <span class="font-bold text-white">${p.name}${p.id === myId ? ' (Sen)' : ''}</span>
         <span class="font-extrabold text-amber-300">${p.score || 0} puan</span>
       </div>`).join('');
+
+      renderVoteView(players);
 
       document.getElementById('myQCount').textContent = profile.myQuestions.length;
       document.getElementById('myQuestionsList').innerHTML = profile.myQuestions.map((q, i) => `<div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs"><strong>${i + 1}.</strong> ${q.text}</div>`).join('');
