@@ -103,7 +103,7 @@
 <body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-2xl border border-amber-400/40 bg-slate-900/95 px-4 py-3 text-sm text-amber-100 shadow-2xl"></div>
 
-  <!-- Ekran Ortası Kare Aksiyon Modalı (Otomatik Sıra Geçişli) -->
+  <!-- Ekran Ortası Kare Aksiyon Modalı -->
   <div id="tileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -161,7 +161,6 @@
   </div>
 
   <div class="mx-auto max-w-[1440px] px-3 py-3 sm:px-5">
-    <!-- Kompakt Üst Bar + Oda Şeridi -->
     <header class="glass mb-3 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5">
       <div class="flex flex-wrap items-center gap-2.5">
         <h1 class="text-base font-black tracking-tight text-white sm:text-lg">BİZİM EKİP</h1>
@@ -186,14 +185,12 @@
       </div>
     </header>
 
-    <!-- MOD 2: KAYSERİ EKİP MONOPOLY -->
     <main id="monopolyView" class="grid grid-cols-1 gap-3 xl:grid-cols-12 items-start">
       <div class="xl:col-span-8 glass rounded-3xl p-2.5 sm:p-3.5">
         <div id="monoBoard" class="mono-board"></div>
       </div>
 
       <div class="xl:col-span-4 space-y-3">
-        <!-- Zar & Konum -->
         <div class="glass rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -212,7 +209,6 @@
           </div>
         </div>
 
-        <!-- Tek Alanda Oyuncu Kasaları & Mülkleri (Host Atma Yetkisi) -->
         <div class="glass rounded-2xl p-4">
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-black uppercase tracking-wider text-white">Kasalar & Mülkler (<span id="roomPlayerCount">0</span>)</h2>
@@ -221,7 +217,6 @@
           <div id="rosterGrid" class="mt-2.5 space-y-2 max-h-[38vh] overflow-y-auto custom-scroll pr-1"></div>
         </div>
 
-        <!-- Günlük -->
         <div class="glass rounded-2xl p-3.5">
           <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-300">Oyun Günlüğü</h3>
           <div id="monoLog" class="mt-2 space-y-1 max-h-[21vh] overflow-y-auto custom-scroll text-[11px] text-slate-300"></div>
@@ -229,7 +224,6 @@
       </div>
     </main>
 
-    <!-- MOD 1: PARTİ YARIŞMASI -->
     <main id="triviaView" class="hidden space-y-5">
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div class="glass lg:col-span-7 rounded-3xl p-5">
@@ -440,19 +434,25 @@
       amber: '#f59e0b', sky: '#38bdf8', emerald: '#10b981', violet: '#a855f7',
       rose: '#f43f5e', cyan: '#06b6d4', indigo: '#6366f1', gold: '#eab308', slate: '#64748b', special: '#334155'
     };
-    const GAG_CARDS = [
-      'Kader: Eren gruba 100₺ ısmarladı, havuza +100₺.',
-      'Nasip Kısmet: Doğukan zarları üfledi, +200₺.',
-      'Hamdi Koparan: Kira indirimi kopardı, +150₺.',
-      'Batuhan Gümüş: Komagene kuyruğunda sırayı sattı, +120₺.',
-      'BatuhanMR: Addis Ababa havuzuna 100₺ bıraktı.'
+    const CHANCE_DECK = [
+      { text: 'Kader: Eren gruba çiğköfte ısmarladı, Addis Ababa havuzuna +120₺.', deltaCash: 0, deltaPot: 120 },
+      { text: 'Nasip Kısmet: Doğukan zarları üfledi, kasana +200₺.', deltaCash: 200, deltaPot: 0 },
+      { text: 'Kader: Hamdi Koparan kira indirimi kopardı, kasana +150₺.', deltaCash: 150, deltaPot: 0 },
+      { text: 'Nasip Kısmet: Batuhan Gümüş havuzdan 100₺ düştü, havuza +100₺.', deltaCash: -100, deltaPot: 100 },
+      { text: 'Kader: BatuhanMR şanslı geldi, kasana +180₺.', deltaCash: 180, deltaPot: 0 }
+    ];
+    const EVENT_DECK = [
+      { text: 'Uzun Boylu Adamı Ziyaret: Protokol ikramı, kasana +150₺.', deltaCash: 150, deltaPot: 0, toJail: false },
+      { text: 'Uzun Boylu Adamı Ziyaret: Bekleme masrafı, havuza +100₺.', deltaCash: -100, deltaPot: 100, toJail: false },
+      { text: 'Canın Çiğköfte Çekti: Dürüm + ayran hesabı (-120₺ -> Addis Ababa).', deltaCash: -120, deltaPot: 120, toJail: false },
+      { text: 'Canın Çiğköfte Çekti: Komagene sırasında olay çıktı, Komagene\'ye düştün!', deltaCash: 0, deltaPot: 0, toJail: true }
     ];
 
     const myId = typeof window.getSessionToken === 'function' ? window.getSessionToken() : 'OYN_LOCAL';
     let activeRoom = new URLSearchParams(window.location.search).get('room')?.toUpperCase().slice(0, 6) || 'EKIP38';
     let currentMode = 'monopoly';
     let timerInterval = null, channel = null, inspectedTileIdx = 0;
-    let pendingTurnDecision = false, isAnimatingMove = false;
+    let pendingTurnDecision = false, isAnimatingMove = false, lastCardNote = '';
 
     const savedProfile = (() => {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (_) { return null; }
@@ -499,11 +499,7 @@
       roomState.hostId = remote.hostId || roomState.hostId;
       roomState.timerSec = remote.timerSec ?? roomState.timerSec;
       roomState.kickedIds = Array.isArray(remote.kickedIds) ? remote.kickedIds : [];
-
-      if (window.isKickedFromRoom()) {
-        showToast('Yönetici tarafından odadan atıldın.');
-        return;
-      }
+      if (window.isKickedFromRoom()) { showToast('Yönetici tarafından odadan atıldın.'); return; }
 
       const incomingPlayers = { ...(remote.players || {}) };
       const byName = new Map();
@@ -576,25 +572,18 @@
       delete roomState.players[targetId];
       const m = roomState.monopoly;
       delete m.cash[targetId]; delete m.positions[targetId]; delete m.inJail[targetId]; delete m.jailTurns[targetId]; delete m.doublesCount[targetId];
-      // Atılan oyuncunun tüm mülkleri boşa çıkar
       Object.keys(m.owners || {}).forEach(tileIdx => {
-        if (m.owners[tileIdx] === targetId) {
-          delete m.owners[tileIdx];
-          delete m.houses[tileIdx];
-          delete m.mortgaged[tileIdx];
-        }
+        if (m.owners[tileIdx] === targetId) { delete m.owners[tileIdx]; delete m.houses[tileIdx]; delete m.mortgaged[tileIdx]; }
       });
       const order = getPlayerOrder();
       m.turnIdx = order.length ? (m.turnIdx % order.length) : 0;
       pushMonoLog(`🚫 Yönetici ${targetName} oyuncusunu attı; mülkleri boşa çıktı.`);
-      broadcastState();
-      showToast(`${targetName} odadan atıldı.`);
+      broadcastState(); showToast(`${targetName} odadan atıldı.`);
     }
     function pruneGhostPlayers() {
       const now = Date.now(), keep = {};
       Object.entries(roomState.players).forEach(([pid, p]) => { if (pid === myId || (now - (p.lastSeen || 0)) < 120000) keep[pid] = p; });
-      roomState.players = keep; roomState.monopoly.turnIdx = 0; broadcastState();
-      showToast('Eski oturumlar temizlendi.');
+      roomState.players = keep; roomState.monopoly.turnIdx = 0; broadcastState(); showToast('Eski oturumlar temizlendi.');
     }
     function createRoom() {
       const code = Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -685,6 +674,7 @@
     function advanceTurnNow() {
       closeTileModal();
       pendingTurnDecision = false;
+      lastCardNote = '';
       const order = getPlayerOrder();
       if (order.length) roomState.monopoly.turnIdx = (roomState.monopoly.turnIdx + 1) % order.length;
       broadcastState();
@@ -696,15 +686,24 @@
       if (!order.length || order[roomState.monopoly.turnIdx % order.length] !== myId) return showToast('Sıra sende değil.');
 
       const m = roomState.monopoly; ensureMonopolyPlayer(myId);
+      lastCardNote = '';
       const d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
       m.lastDice = [d1, d2];
       const isDouble = d1 === d2;
 
       if (m.inJail[myId]) {
-        if (isDouble) { m.inJail[myId] = false; m.jailTurns[myId] = 0; pushMonoLog(`${profile.name} Komagene'den çiftle çıktı.`); }
-        else {
+        if (isDouble) {
+          m.inJail[myId] = false; m.jailTurns[myId] = 0;
+          lastCardNote = 'Çift zar attın, Komagene\'den çıktın!';
+          pushMonoLog(`${profile.name} Komagene'den çiftle çıktı.`);
+        } else {
           m.jailTurns[myId] = (m.jailTurns[myId] || 0) + 1;
-          if (m.jailTurns[myId] >= 3) { m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0; }
+          if (m.jailTurns[myId] >= 3) {
+            m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0;
+            lastCardNote = '3. tur sonunda 100₺ ceza ödenip Komagene\'den çıkıldı.';
+          } else {
+            lastCardNote = `Komagene'desin (${m.jailTurns[myId]}/3). Çift at veya 100₺ öde.`;
+          }
           pendingTurnDecision = true; broadcastState(); openTileModal(10, true); return;
         }
       }
@@ -712,6 +711,7 @@
         m.doublesCount[myId] = (m.doublesCount[myId] || 0) + 1;
         if (m.doublesCount[myId] >= 3) {
           m.positions[myId] = 10; m.inJail[myId] = true; m.doublesCount[myId] = 0;
+          lastCardNote = '3 çift zar! Komagene\'ye gönderildin.';
           pendingTurnDecision = true; pushMonoLog(`${profile.name} 3 çift -> Komagene!`);
           broadcastState(); openTileModal(10, true); return;
         }
@@ -730,21 +730,39 @@
       }
       isAnimatingMove = false;
 
-      const finalPos = m.positions[myId];
+      let finalPos = m.positions[myId];
       if (finalPos === 0) { m.cash[myId] += 400; pushMonoLog(`${profile.name} Başlangıç (+400₺).`); }
       else if (passed) { m.cash[myId] += 200; pushMonoLog(`${profile.name} Başlangıçtan geçti (+200₺).`); }
 
       const tile = MONO_TILES[finalPos];
       pushMonoLog(`${profile.name} [${d1}+${d2}${isDouble ? ' ÇİFT' : ''}] → ${tile.name}`);
 
-      if (tile.type === 'chance') { m.addisPot += 100; pushMonoLog('🎲 ' + GAG_CARDS[Math.floor(Math.random() * GAG_CARDS.length)]); }
-      else if (tile.type === 'tax') { m.cash[myId] -= tile.rent; m.addisPot += tile.rent; }
-      else if (tile.type === 'pot') { m.cash[myId] += m.addisPot; pushMonoLog(`${profile.name} havuzdan ${m.addisPot}₺ aldı.`); m.addisPot = 0; }
-      else if (['prop', 'station'].includes(tile.type)) {
+      if (tile.type === 'chance') {
+        const card = CHANCE_DECK[Math.floor(Math.random() * CHANCE_DECK.length)];
+        m.cash[myId] += card.deltaCash; m.addisPot += card.deltaPot;
+        lastCardNote = card.text; pushMonoLog('🎲 ' + card.text);
+      } else if (tile.type === 'event') {
+        const card = EVENT_DECK[Math.floor(Math.random() * EVENT_DECK.length)];
+        m.cash[myId] += card.deltaCash; m.addisPot += card.deltaPot;
+        if (card.toJail) { m.positions[myId] = 10; m.inJail[myId] = true; m.jailTurns[myId] = 0; finalPos = 10; }
+        lastCardNote = card.text; pushMonoLog('⚡ ' + card.text);
+      } else if (tile.type === 'jail') {
+        m.inJail[myId] = true; m.jailTurns[myId] = 0;
+        lastCardNote = 'Komagene karesine girdin! Sonraki tur çift at veya 100₺ öde.';
+        pushMonoLog(`🚨 ${profile.name} Komagene'ye girdi.`);
+      } else if (tile.type === 'tax') {
+        m.cash[myId] -= tile.rent; m.addisPot += tile.rent;
+        lastCardNote = `${tile.rent}₺ vergi Addis Ababa havuzuna aktarıldı.`;
+      } else if (tile.type === 'pot') {
+        const pot = m.addisPot || 0; m.cash[myId] += pot; m.addisPot = 0;
+        lastCardNote = `Addis Ababa havuzundaki ${pot}₺ senin oldu!`;
+        pushMonoLog(`${profile.name} havuzdan ${pot}₺ aldı.`);
+      } else if (['prop', 'station'].includes(tile.type)) {
         const owner = m.owners[finalPos];
         if (owner && owner !== myId && !m.mortgaged?.[finalPos] && !m.inJail[owner]) {
           const rent = tile.rent + (m.houses[finalPos] || 0) * Math.round(tile.rent * 0.65);
           m.cash[myId] -= rent; m.cash[owner] = (m.cash[owner] || 0) + rent;
+          lastCardNote = `${roomState.players[owner]?.name || 'Rakip'} mülküne ${rent}₺ kira ödendi.`;
           pushMonoLog(`💸 ${profile.name} → ${roomState.players[owner]?.name || 'Rakip'}: ${rent}₺ kira.`);
         }
       }
@@ -757,17 +775,22 @@
     function buyCurrentTile() {
       const m = roomState.monopoly, pos = inspectedTileIdx, tile = MONO_TILES[pos];
       if (pos !== (m.positions[myId] || 0) || !['prop', 'station'].includes(tile.type) || m.owners[pos] || (m.cash[myId] || 0) < tile.price) return;
-      m.cash[myId] -= tile.price; m.owners[pos] = myId;
+      m.cash[myId] -= tile.price; m.owners[pos] = myId; m.houses[pos] = 0;
       pushMonoLog(`🏠 ${profile.name}, ${tile.name} aldı (-${tile.price}₺).`);
-      advanceTurnNow();
+      lastCardNote = `${tile.name} artık senin! İstersen şimdi Ev/Otel Dik veya Sırayı Geç.`;
+      broadcastState();
+      openTileModal(pos, true);
     }
     function buildOnCurrentTile() {
       const m = roomState.monopoly, pos = inspectedTileIdx, tile = MONO_TILES[pos];
-      if (tile.type !== 'prop' || m.owners[pos] !== myId || m.mortgaged?.[pos]) return showToast('Bu arsaya bina dikilemez.');
+      if (tile.type !== 'prop') return showToast('Garlara ev/otel dikilmez.');
+      if (m.owners[pos] !== myId) return showToast('Bu arsa sana ait değil.');
+      if (m.mortgaged?.[pos]) return showToast('İpotekli arsaya bina dikilemez.');
       const lv = m.houses[pos] || 0, cost = Math.round(tile.price * 0.5);
-      if (lv >= 5 || (m.cash[myId] || 0) < cost) return;
+      if (lv >= 5) return showToast('Bu arsada zaten OTEL var.');
+      if ((m.cash[myId] || 0) < cost) return showToast(`Bina için ${cost}₺ gerekli.`);
       m.cash[myId] -= cost; m.houses[pos] = lv + 1;
-      pushMonoLog(`🏨 ${profile.name}, ${tile.name} → ${lv + 1 >= 5 ? 'OTEL' : (lv + 1) + ' Ev'}.`);
+      pushMonoLog(`🏨 ${profile.name}, ${tile.name} → ${lv + 1 >= 5 ? 'OTEL' : (lv + 1) + ' Ev'} (-${cost}₺).`);
       advanceTurnNow();
     }
     function toggleMortgageCurrentTile() {
@@ -777,7 +800,7 @@
       const val = Math.round(tile.price * 0.45);
       if (m.mortgaged[pos]) {
         const repay = Math.round(val * 1.1);
-        if ((m.cash[myId] || 0) < repay) return;
+        if ((m.cash[myId] || 0) < repay) return showToast(`İpotek açmak için ${repay}₺ gerekli.`);
         m.cash[myId] -= repay; m.mortgaged[pos] = false;
       } else {
         if ((m.houses[pos] || 0) > 0) return showToast('Önce binaları kaldır.');
@@ -789,20 +812,15 @@
       const m = roomState.monopoly;
       if (!m.inJail[myId]) return;
       m.cash[myId] -= 100; m.addisPot += 100; m.inJail[myId] = false; m.jailTurns[myId] = 0;
+      pushMonoLog(`🔓 ${profile.name} Komagene'den 100₺ ödeyerek çıktı.`);
       advanceTurnNow();
     }
-    function passTileDecision() {
-      if (pendingTurnDecision) advanceTurnNow();
-      else closeTileModal();
-    }
-    function dismissTileModal() {
-      if (pendingTurnDecision) advanceTurnNow();
-      else closeTileModal();
-    }
-    function inspectMyTile() { openTileModal(roomState.monopoly.positions[myId] || 0, false); }
+    function passTileDecision() { if (pendingTurnDecision) advanceTurnNow(); else closeTileModal(); }
+    function dismissTileModal() { if (pendingTurnDecision) advanceTurnNow(); else closeTileModal(); }
+    function inspectMyTile() { openTileModal(roomState.monopoly.positions[myId] || 0, pendingTurnDecision); }
 
     function resetMonopoly() {
-      closeTileModal(); pendingTurnDecision = false;
+      closeTileModal(); pendingTurnDecision = false; lastCardNote = '';
       const freshCash = {}, freshPos = {}, freshJail = {}, freshTurns = {}, freshDoubles = {};
       Object.keys(roomState.players).forEach(id => { freshCash[id] = 1500; freshPos[id] = 0; freshJail[id] = false; freshTurns[id] = 0; freshDoubles[id] = 0; });
       roomState.monopoly = {
@@ -810,8 +828,7 @@
         owners: {}, houses: {}, mortgaged: {}, addisPot: 200, lastDice: [1, 1],
         logs: ['Oyun 0\'dan başlatıldı! Herkese 1500₺, mülkler sıfırlandı.']
       };
-      broadcastState();
-      showToast('Oyun 0\'dan başlatıldı.');
+      broadcastState(); showToast('Oyun 0\'dan başlatıldı.');
     }
 
     function openTileModal(index, isTurnDecision = false) {
@@ -819,22 +836,30 @@
       const m = roomState.monopoly, tile = MONO_TILES[index], ownerId = m.owners[index];
       const isMine = ownerId === myId, isOnTile = (m.positions[myId] || 0) === index;
       const houses = m.houses[index] || 0, isMort = Boolean(m.mortgaged?.[index]);
+      const buildCost = Math.round(tile.price * 0.5);
       const rent = tile.rent + houses * Math.round(tile.rent * 0.65);
+
+      const canBuy = ['prop', 'station'].includes(tile.type) && !ownerId && isOnTile && (m.cash[myId] || 0) >= tile.price;
+      const canBuild = tile.type === 'prop' && isMine && !isMort && houses < 5 && (m.cash[myId] || 0) >= buildCost;
+      const canMortgage = ['prop', 'station'].includes(tile.type) && isMine;
 
       document.getElementById('tileModalBadge').textContent = tile.tag;
       document.getElementById('tileModalTitle').textContent = tile.name;
-      document.getElementById('tileModalMeta').textContent = tile.price ? `Fiyat: ${tile.price}₺ • Kira: ${tile.rent}₺` : 'Özel Kare';
+      document.getElementById('tileModalMeta').textContent = tile.price ? `Fiyat: ${tile.price}₺ • Bina: ${tile.type === 'prop' ? buildCost + '₺' : 'Yok'}` : 'Özel Kare';
       document.getElementById('tileModalInfo').innerHTML = `
+        ${lastCardNote ? `<div class="rounded-xl border border-amber-400/40 bg-amber-400/15 p-2.5 font-bold text-amber-200">${lastCardNote}</div>` : ''}
         <div><strong>Sahip:</strong> ${ownerId ? (roomState.players[ownerId]?.name || 'Oyuncu') + (isMine ? ' (Sen)' : '') : 'Sahipsiz'}</div>
         <div><strong>Yapı:</strong> ${houses >= 5 ? '🏨 OTEL' : houses > 0 ? `🏠 ${houses} Ev` : 'Yok'}</div>
         <div><strong>Durum:</strong> ${isMort ? '🔒 İpotekli' : 'Açık'}</div>
         ${['prop', 'station'].includes(tile.type) ? `<div><strong>Güncel Kira:</strong> ${isMort ? '0₺' : rent + '₺'}</div>` : ''}
+        ${isMine && tile.type === 'prop' && !canBuild && houses < 5 ? `<div class="text-amber-300">Not: Bina için ${buildCost}₺ gerekir (Kasan: ${m.cash[myId] || 0}₺).</div>` : ''}
       `;
-      document.getElementById('modalBuyBtn').disabled = !(['prop', 'station'].includes(tile.type) && !ownerId && isOnTile && (m.cash[myId] || 0) >= tile.price);
-      document.getElementById('modalBuildBtn').disabled = !(tile.type === 'prop' && isMine && !isMort && houses < 5 && (m.cash[myId] || 0) >= Math.round(tile.price * 0.5));
-      document.getElementById('modalMortgageBtn').disabled = !(['prop', 'station'].includes(tile.type) && isMine);
+      document.getElementById('modalBuyBtn').disabled = !canBuy;
+      document.getElementById('modalBuildBtn').disabled = !canBuild;
+      document.getElementById('modalBuildBtn').textContent = houses >= 4 ? `Otel Dik (${buildCost}₺)` : `Ev Dik (${buildCost}₺)`;
+      document.getElementById('modalMortgageBtn').disabled = !canMortgage;
       document.getElementById('modalJailBtn').disabled = !m.inJail[myId];
-      document.getElementById('modalPassBtn').textContent = isTurnDecision ? 'Almıyorum / Sırayı Geç' : 'Kapat';
+      document.getElementById('modalPassBtn').textContent = isTurnDecision ? (isMine ? 'Dikmeden / Sırayı Geç' : 'Almıyorum / Sırayı Geç') : 'Kapat';
       const modal = document.getElementById('tileModal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
@@ -919,7 +944,7 @@
               ${renderPawnSVG(p.color || '#fbbf24', p.id === myId, false)}
               <div class="min-w-0">
                 <div class="truncate font-black text-white">${p.name}${p.id === myId ? ' (Sen)' : ''}${p.id === roomState.hostId ? ' • Host' : ''}</div>
-                <div class="truncate text-[10px] text-amber-200/90">#${pos} ${MONO_TILES[pos]?.name || 'Başlangıç'}</div>
+                <div class="truncate text-[10px] text-amber-200/90">#${pos} ${MONO_TILES[pos]?.name || 'Başlangıç'}${m.inJail?.[p.id] ? ' • KOMAGENE' : ''}</div>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
