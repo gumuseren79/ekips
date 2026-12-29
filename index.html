@@ -334,7 +334,7 @@ let db = null, serverOffset = 0, connFailTimer = null, isFirebaseConnected = fal
 const SOLO_PIN_KEY = 'bizim_ekip_solo_pin_hash_v1';
 function serverNow() { return Date.now() + serverOffset; }
 function simpleHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
-function cloneState(obj) { if (typeof structuredClone === 'function') return structuredClone(obj); return JSON.parse(JSON.stringify(obj)); }
+function cloneState(obj) { if (obj == null) return null; if (typeof structuredClone === 'function') return structuredClone(obj); return JSON.parse(JSON.stringify(obj)); }
 
 function setConnDots(state) { ['connDotEntry', 'connDotLobby', 'connDotGame'].forEach(id => { const el = document.getElementById(id); if (el) el.className = 'status-dot' + (state ? ' ' + state : ''); }); }
 function showConnErr(msg) { ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.remove('hidden')); if (document.getElementById('connErrEntryText')) document.getElementById('connErrEntryText').textContent = msg; if (document.getElementById('connErrLobbyText')) document.getElementById('connErrLobbyText').textContent = msg; }
@@ -410,49 +410,49 @@ const BOARD_TILES = [
 ];
 
 const KADER_CARDS = [
-  { text: 'Doğukan Doğan hesabı yine tek başına ödedi. +150 TL.', cash: 150 },
-  { text: 'Batuhan Gümüş buluşmaya geç kaldı, beklerken çay ısmarladın. -100 TL.', cash: -100 },
-  { text: 'Hamdi Koparan ekip buluşmasını organize etti, primin yattı. +100 TL.', cash: 100 },
-  { text: 'BatuhanMR son videosunda seni övdü, izlenme payı geldi. +200 TL.', cash: 200 },
-  { text: 'Canın aniden Komagene çiğköfte çekti, doğruca Komagene’ye.', jail: true },
-  { text: 'Eren Gümüş sınav arası ekip kasasından pay verdi. +120 TL.', cash: 120 },
-  { text: 'Emir Arslantürk bahsi yine ters köşe oldu, masraf sana kaldı. -120 TL.', cash: -120 },
-  { text: 'Addis Ababa kahve kuyruğunda cüzdanın hafifledi. -80 TL.', cash: -80 },
-  { text: 'İzmir gezisinden hatıra bütçesi arttı. +90 TL.', cash: 90 },
-  { text: 'Gece yarısı Komagene’ye düştün, 3 tur bekleyeceksin.', jail: true },
-  { text: 'Age of Tournaments turnuvasında ilk 3’e girdin. +160 TL.', cash: 160 },
-  { text: 'Ashes of Torment sunucu bakımı yüzünden ek mesai çıktı. -90 TL.', cash: -90 },
-  { text: 'Eren Gümüş kova waffle ısmarladı, tatlı masrafı çıkmadı. +75 TL.', cash: 75 },
-  { text: 'Doğukan Doğan “benden” dedi, taksi ücreti cebinde kaldı. +110 TL.', cash: 110 },
-  { text: 'Hamdi Koparan kampanya kodunu paylaştı. +85 TL.', cash: 85 },
-  { text: 'Batuhan Gümüş yavaş yediği için otopark cezası yazıldı. -110 TL.', cash: -110 },
-  { text: 'BatuhanMR yayın bağışından ekip payı düştü. +140 TL.', cash: 140 },
-  { text: 'Emir Arslantürk ile iddiaya girdin ve kaybettin. -130 TL.', cash: -130 },
-  { text: 'Kayseri Forum’da çekilişten hediye çeki çıktı. +125 TL.', cash: 125 },
-  { text: 'Komagene sosu fazla kaçtı, Komagene’ye gönderildin.', jail: true }
+  { id: 1, text: "Doğukan Doğan hesabı tek başına ödedi! +150 TL kazandın.", cash: 150 },
+  { id: 2, text: "Batuhan Gümüş 'yemek yiyip geliyorum' dedi, 2 saat kayboldu. -100 TL.", cash: -100 },
+  { id: 3, text: "Hamdi Koparan planı tam vaktinde organize etti. +100 TL.", cash: 100 },
+  { id: 4, text: "BatuhanMR YouTube kanalına sponsor buldu, sana da bir şeyler düştü! +200 TL.", cash: 200 },
+  { id: 5, text: "Gece yarısı telefonun çaldı, doğru Komagene’ye.", action: "komagene" },
+  { id: 6, text: "Eren Gümüş ilk defa bir şeye 'fark etmez' demedi, kutluyoruz! +120 TL.", cash: 120 },
+  { id: 7, text: "Hamdi Koparan sana Molu’dan kavurma ısmarladı, paran cebinde kaldı.", cash: 0 },
+  { id: 8, text: "Hamdi Koparan 'yeni bir film çıktı' dedi ve gittiniz; bilet + mısır derken cüzdan hafifledi. -80 TL.", cash: -80 },
+  { id: 9, text: "Paulmark’ta puanların birikmiş, kasaya artı yazıldı! +90 TL.", cash: 90 },
+  { id: 10, text: "Geçerken Komagene’ye uğradın.", action: "komagene" },
+  { id: 11, text: "Başlangıç karesine gittin! +200 TL.", goStart: true, cash: 200 },
+  { id: 12, text: "Addis Ababa’da kahve alana tatlı bedava, kasaya +110 TL yazıldı.", cash: 110 },
+  { id: 13, text: "Ekipçe dışarı çıkalım dediniz, masa açılınca hesap şaştı. -140 TL.", cash: -140 },
+  { id: 14, text: "Gittiğin mekânda Emir Arslantürk’ün kuzeniyim dedin, masaya +80 TL yazıldı.", cash: 80 },
+  { id: 15, text: "Aldığın piyango biletinden bir şey çıkmadı, paran boşa gitti. -90 TL.", cash: -90 },
+  { id: 16, text: "Hamdi Koparan’ın son dakika grubu toplaması iş yaptı. +70 TL.", cash: 70 },
+  { id: 17, text: "Batuhan Gümüş oyunu test ederken sunucuyu patlattı, tamir faturası sana yazıldı. -75 TL.", cash: -75 },
+  { id: 18, text: "Doğukan Doğan İzmir’e çağırdı, yol-masraf derken cüzdan hafifledi. -60 TL.", cash: -60 },
+  { id: 19, text: "BatuhanMR’ın YouTube kanalı patladı ve fena para kazandı, ekip payından sana da +130 TL düştü.", cash: 130 },
+  { id: 20, text: "Ucuza aldığın gramofonu Koparantit’te satmayı başardın, kasaya +160 TL girdi.", cash: 160 }
 ];
 
 const NASIP_CARDS = [
-  { id: 1, text: 'Nasip Kısmet 1: Ekip şansın açıldı. +100 TL.', cash: 100 },
-  { id: 2, text: 'Hamdi Koparan’a AGD ödeme yaptı, bereketi vurdu. +150 TL.', cash: 150 },
-  { id: 3, text: 'Başlangıç karesine gittin, ikramiye cebinde. +200 TL.', goStart: true, cash: 200 },
-  { id: 4, text: 'İzmir dönüşü otopark cezası kesildi. -100 TL.', cash: -100 },
-  { id: 5, text: 'Batuhan Gümüş, Ashes of Torment’i Steam’de yayınladı. +130 TL.', cash: 130 },
-  { id: 6, text: 'Komagene’den ikram çiğköfte çıktı. +50 TL.', cash: 50 },
-  { id: 7, text: 'Bayramda harçlık toplandı. +120 TL.', cash: 120 },
-  { id: 8, text: 'Montun cebinde unutulmuş nakit bulundu. +100 TL.', cash: 100 },
-  { id: 9, text: 'Eren Gümüş herkese kova waffle ısmarladı. +75 TL.', cash: 75 },
-  { id: 10, text: 'BatuhanMR YouTube gelir payı. +140 TL.', cash: 140 },
-  { id: 11, text: 'AquaPomo erken erişim ödülü. +90 TL.', cash: 90 },
-  { id: 12, text: 'Batuhan Gümüş ev yemeği ikramı. +60 TL.', cash: 60 },
-  { id: 13, text: 'Koparan’tik’te gramofon satışı. +110 TL.', cash: 110 },
-  { id: 14, text: 'Age of Tournaments final ödülü. +175 TL.', cash: 175 },
-  { id: 15, text: 'Addis Ababa’da kahve kampanyası. +160 TL.', cash: 160 },
-  { id: 16, text: 'Doğukan Doğan kart puanı aktarımı. +120 TL.', cash: 120 },
-  { id: 17, text: 'Emir Arslantürk sürpriz kupon tutturdu, payın geldi. +135 TL.', cash: 135 },
-  { id: 18, text: 'Hamdi Koparan kampanya kodu kazancı. +85 TL.', cash: 85 },
-  { id: 19, text: 'Eren Gümüş kupon payı. +95 TL.', cash: 95 },
-  { id: 20, text: 'Kayseri Forum piyango bileti. +200 TL.', cash: 200 }
+  { id: 1, text: "Onaylanan 1/20 kartı.", cash: 100 },
+  { id: 2, text: "Hamdi Koparan'a AGD ödeme yaptı! +150 TL.", cash: 150 },
+  { id: 3, text: "Başlangıç karesine gittin! +200 TL.", goStart: true, cash: 200 },
+  { id: 4, text: "Otopark cezası yazdılar. -100 TL.", cash: -100 },
+  { id: 5, text: "Batuhan Gümüş, Ashes of Torment'i Steam'de yayınladı! +130 TL.", cash: 130 },
+  { id: 6, text: "Komagene'den ikram çiğköfte çıktı. +50 TL.", cash: 50 },
+  { id: 7, text: "Bayramda el öptüm, harçlık kaptım! +120 TL.", cash: 120 },
+  { id: 8, text: "Kışlık montunun cebinde para buldum! +100 TL.", cash: 100 },
+  { id: 9, text: "Eren Gümüş sınavı iyi geçtiği için herkese kova waffle ısmarladı! +75 TL.", cash: 75 },
+  { id: 10, text: "BatuhanMR YouTube videosundan gelir payı düştü! +140 TL.", cash: 140 },
+  { id: 11, text: "AquaPomo erken erişim testinden ödül kazandın! +90 TL.", cash: 90 },
+  { id: 12, text: "Batuhan Gümüş evde size yemek yaptı! +60 TL.", cash: 60 },
+  { id: 13, text: "Ucuza aldığın gramofonu Koparan'tik'te sattım! +110 TL.", cash: 110 },
+  { id: 14, text: "Komagene'den ikram çiğköfte çıktı, cüzdanın korundu! +50 TL.", cash: 50 },
+  { id: 15, text: "Addis Ababa'da kahve alana tatlı ücretsizmiş, pota dokunmadan kâra geçtin! +160 TL.", cash: 160 },
+  { id: 16, text: "Doğukan Doğan'ın kredi kartı puanları sana aktarıldı! +120 TL.", cash: 120 },
+  { id: 17, text: "Komagene'de özel menü indirimi yakaladın! +70 TL.", cash: 70 },
+  { id: 18, text: "Hamdi Koparan'ın paylaştığı kampanya kodundan kazanç çıktı! +85 TL.", cash: 85 },
+  { id: 19, text: "Eren Gümüş'ün tuttuğu kupon tuttu, sana da pay düştü! +95 TL.", cash: 95 },
+  { id: 20, text: "Kayseri Forum'da piyango bileti sana çıktı, moralin tavan! +200 TL.", cash: 200 }
 ];
 
 const VOTING_BY_CAT = {
@@ -638,7 +638,7 @@ function renderLobby() {
   else if (selected === 'blindRanking') settingsEl.innerHTML = `<span>Her oyuncuya farklı soru &amp; 5 rastgele seçenek</span><span>•</span><span>Puan/joker yok</span>`;
   else settingsEl.innerHTML = `<span>1.500 TL</span><span>•</span><span>Komagene 100 TL / 3 tur</span><span>•</span><span>Devralmada ev/otel yıkılır</span>`;
 
-  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.ready&&p.online!==false?'is-ready':''} ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>`:''}</div></div>`).join('');
+  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.ready&&p.online!==false?'is-ready':''} ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${esc(p.id)}')">At</button>`:''}</div></div>`).join('');
   const me = roomData.players?.[myId], rBtn = document.getElementById('readyToggleBtn');
   rBtn.textContent = me?.ready ? 'Hazırı İptal Et' : 'Hazır'; rBtn.className = me?.ready ? 'btn btn-lg' : 'btn btn-primary btn-lg';
   const allReady = list.length >= 2 && list.every(p => p.ready && p.online !== false), banner = document.getElementById('countdownBanner');
@@ -651,7 +651,7 @@ function renderLobby() {
     if (host) { clearTimeout(hostCountdownTimer); hostCountdownTimer = setTimeout(() => { if (roomData?.phase === 'lobby') startSelectedGame(); }, Math.max(0, roomData.countdownEnd - serverNow())); }
   } else { banner.classList.add('hidden'); clearTimeout(hostCountdownTimer); }
 }
-window.kickPlayer = (pid) => { if (isHost() && roomRef) roomRef.child('players/' + pid).remove(); };
+window.kickPlayer = (pid) => { if (isHost() && roomRef && pid) roomRef.child('players/' + pid).remove().catch(() => {}); };
 
 function startSelectedGame(overrideGame) {
   const game = overrideGame || roomData.selectedGame || 'monopoly', list = sortedPlayers(roomData.players); if (!list.length) return;
@@ -702,7 +702,7 @@ window.brPlaceSlot = (slotNum) => {
   gs.round.slots = slots; gs.round.currentIndex = nextIndex; gs.round.status = nextIndex >= 5 ? 'locked_result' : 'playing';
   saveGameState(gs);
 };
-window.brHostNextPlayer = () => { if (!isHost()) return; const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return; const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players); const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []); gs.activePlayerIndex = ((gs.activePlayerIndex || 0) + 1) % participants.length; gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId]; gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)]; gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category]; gs.round = nextRound; saveGameState(gs); };
+window.brHostNextPlayer = () => { if (!isHost()) return; const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return; const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players); if (!participants.length) return; const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []); gs.activePlayerIndex = ((gs.activePlayerIndex || 0) + 1) % participants.length; gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId]; gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)]; gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category]; gs.round = nextRound; saveGameState(gs); };
 window.brHostReroll = () => { if (!isHost()) return; const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return; const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []); gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId]; gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)]; gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category]; gs.round = nextRound; saveGameState(gs); };
 
 /* MONOPOLY */
@@ -718,7 +718,7 @@ function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id]; if (!own) return 0;
   if (tile.type === 'station') return 50 * BOARD_TILES.filter(t => t.type === 'station' && gs.ownership?.[t.id]?.ownerId === own.ownerId).length;
   if (tile.type === 'utility') return 15 * (diceSum || 7);
-  return Math.round(tileBaseRent(tile) * [1, 2.2, 3.8, 5.5, 8][own.houses || 0]);
+  return Math.round(tileBaseRent(tile) * [1, 2.2, 3.8, 5.5, 8][Math.min(4, Math.max(0, own.houses || 0))]);
 }
 function rollFairDice() {
   const d1 = 1 + Math.floor(Math.random() * 6);
@@ -765,14 +765,15 @@ function observeRemoteStepWalk(gs) {
 }
 
 function renderMonopoly(gs) {
-  const boardEl = document.getElementById('monopolyBoard'), ownMap = gs.ownership || {}, activeP = gs.players[gs.turnIndex];
-  const isMyTurn = activeP && activeP.id === myId && !gs.winnerId, isRolling = !!gs.rolling, isMoving = !!gs.moving;
+  const boardEl = document.getElementById('monopolyBoard'), ownMap = gs.ownership || {}, activeP = gs.players?.[gs.turnIndex];
+  if (!activeP) return;
+  const isMyTurn = activeP.id === myId && !gs.winnerId, isRolling = !!gs.rolling, isMoving = !!gs.moving;
   if (!isMoving) visualPawnOverride = null; let html = '';
   for (const t of BOARD_TILES) {
     const own = ownMap[t.id], ownerP = own ? gs.players.find(p => p.id === own.ownerId) : null;
     const pawnsHere = gs.players.filter(p => !p.bankrupt && ((visualPawnOverride?.playerId === p.id ? visualPawnOverride.pos : p.pos) === t.id));
     const cls = ['tile']; if (t.id === 0 || t.id === 10 || t.id === 20 || t.id === 29) cls.push('corner'); if (t.type === 'jail') cls.push('jail-tile'); if (t.type === 'pot') cls.push('pot-tile'); if (t.type === 'kader' || t.type === 'nasip') cls.push('card-tile'); if (t.type === 'tax') cls.push('tax-tile');
-    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};${ownerP?`box-shadow:inset 0 0 0 2px ${ownerP.color};`:''}">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP?.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
+    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};${ownerP?`box-shadow:inset 0 0 0 2px ${ownerP.color};`:''}">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
   }
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
   html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">Komagene ${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
@@ -788,7 +789,8 @@ function renderMonopoly(gs) {
     }
     const act = gs.awaitingAction;
     if (act?.type === 'buy') {
-      const tile = BOARD_TILES[act.tileId], hCost = tileHouseCost(tile), canHouses = tile.type === 'prop';
+      const tile = BOARD_TILES[act.tileId]; if (!tile) return;
+      const hCost = tileHouseCost(tile), canHouses = tile.type === 'prop';
       const p0 = tile.price, p1 = p0 + hCost, p2 = p0 + 2 * hCost, p3 = p0 + 3 * hCost;
       showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`,
         (canHouses
@@ -804,20 +806,22 @@ function renderMonopoly(gs) {
       return;
     }
     if (act?.type === 'buyout') {
-      const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile.id] || {}, ownerP = gs.players.find(p => p.id === own.ownerId);
+      const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile?.id] || {}, ownerP = gs.players.find(p => p.id === own.ownerId);
+      if (!tile) return;
       const price = act.buyoutPrice || tileBuyoutPrice(tile, own.houses || 0);
       const bText = own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : '');
       showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu kareyi${bText} ${price} TL karşılığında devralabilirsin. Devralırsan üzerindeki ev/oteller yıkılır.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,price,true)}" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
       return;
     }
     if (act?.type === 'upgrade') {
-      const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile);
+      const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile?.id]; if (!tile || !own) return;
+      const hCost = tileHouseCost(tile);
       showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • ${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn ${affordClass(activeP.money,hCost,true)}" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
       return;
     }
     if (act?.type === 'card') {
-      const c = act.card || {}, isKader = act.title === 'Kader';
-      showEventCardModal({ kind: isKader ? 'kader' : 'nasip', badge: isKader ? 'KADER KARTI' : 'NASİP KISMET', title: act.title, text: act.text, chipText: c.jail ? 'KOMAGENE' : (c.cash ? `${c.cash > 0 ? '+' : ''}${c.cash} TL` : ''), chipClass: c.jail ? 'warn' : (c.cash > 0 ? 'pos' : 'neg'), actionsHtml: `<button class="btn btn-primary btn-lg" onclick="dismissCard()">Kartı Uygula</button>` });
+      const c = act.card || {}, isKader = act.title === 'Kader', isKomagene = !!(c.jail || c.action === 'komagene');
+      showEventCardModal({ kind: isKader ? 'kader' : 'nasip', badge: isKader ? 'KADER KARTI' : 'NASİP KISMET', title: act.title, text: act.text, chipText: isKomagene ? 'KOMAGENE' : (c.cash ? `${c.cash > 0 ? '+' : ''}${c.cash} TL` : ''), chipClass: isKomagene ? 'warn' : (c.cash > 0 ? 'pos' : 'neg'), actionsHtml: `<button class="btn btn-primary btn-lg" onclick="dismissCard()">Kartı Uygula</button>` });
       return;
     }
     if (act?.type === 'tax') {
@@ -833,10 +837,10 @@ function renderMonopoly(gs) {
   hideModal();
 }
 
-window.payKomagene = () => { const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek Komagene’den çıktı.`); hideModal(); saveMono(gs); };
-window.waitKomagene = () => { const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; addLog(gs, `${p.name} 3. turunu tamamladı ve Komagene’den çıktı.`); } else { addLog(gs, `${p.name} Komagene’de bekledi (${p.jailTurns}/3).`); } hideModal(); advanceTurn(gs); saveMono(gs); };
+window.payKomagene = () => { const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex]; if (!p || p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek Komagene’den çıktı.`); hideModal(); saveMono(gs); };
+window.waitKomagene = () => { const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex]; if (!p || p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; addLog(gs, `${p.name} 3. turunu tamamladı ve Komagene’den çıktı.`); } else { addLog(gs, `${p.name} Komagene’de bekledi (${p.jailTurns}/3).`); } hideModal(); advanceTurn(gs); saveMono(gs); };
 window.rollDice = () => {
-  const curGs = roomData?.gameState, curP = curGs?.players[curGs.turnIndex];
+  const curGs = roomData?.gameState, curP = curGs?.players?.[curGs.turnIndex];
   if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || curGs.moving || activeMoveRunnerId) return;
   const [d1, d2] = rollFairDice();
   const rollSeq = (curGs.rollSeq || 0) + 1, rollStart = serverNow(), moveId = `${myId}_${rollSeq}_${rollStart}`;
@@ -845,11 +849,11 @@ window.rollDice = () => {
   clearTimeout(rollFinishTimer);
   rollFinishTimer = setTimeout(async () => {
     if (!roomData?.gameState || activeMoveRunnerId !== moveId) { activeMoveRunnerId = null; return; }
-    const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex];
+    const gs = cloneState(roomData.gameState), p = gs.players?.[gs.turnIndex]; if (!p) { activeMoveRunnerId = null; return; }
     gs.rolling = false; gs.rollBy = null; const sum = d1 + d2, isDouble = d1 === d2; gs.dice = [d1, d2]; gs.jailPaidThisTurn = false;
     gs.doublesCount = isDouble ? (gs.doublesCount || 0) + 1 : 0;
     if (gs.doublesCount >= 3) { sendToKomagene(gs, p, '3 çift'); advanceTurn(gs); activeMoveRunnerId = null; return saveMono(gs); }
-    const startPos = p.pos; gs.moving = true; gs.moveToken = { moveId, playerId: p.id, startPos, steps: sum };
+    const startPos = p.pos || 0; gs.moving = true; gs.moveToken = { moveId, playerId: p.id, startPos, steps: sum };
     addLog(gs, `${p.name}: ${d1}+${d2}=${sum}`); await saveMono(gs);
     let passBonus = 0;
     for (let step = 1; step <= sum; step++) {
@@ -862,7 +866,8 @@ window.rollDice = () => {
     }
     if (activeMoveRunnerId !== moveId) return;
     const latestGs = roomData?.gameState ? cloneState(roomData.gameState) : gs;
-    const lp = latestGs.players[latestGs.turnIndex], finalPos = (startPos + sum) % BOARD_TILES.length;
+    const lp = latestGs.players?.[latestGs.turnIndex]; if (!lp) { activeMoveRunnerId = null; return; }
+    const finalPos = (startPos + sum) % BOARD_TILES.length;
     lp.pos = finalPos; if (passBonus > 0) lp.money += passBonus; if (finalPos === 0) lp.money += 400;
     latestGs.rolling = false; latestGs.moving = false; latestGs.moveToken = null; visualPawnOverride = null; activeMoveRunnerId = null;
     resolveLanding(latestGs, lp, BOARD_TILES[finalPos], sum, isDouble); await saveMono(latestGs);
@@ -880,6 +885,7 @@ function chargePlayer(gs, p, amount, creditorId, isDouble, reason) {
   return false;
 }
 function resolveLanding(gs, p, tile, diceSum, isDouble) {
+  if (!tile) { if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'start') { if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'jail') { sendToKomagene(gs, p, 'Komagene karesi'); advanceTurn(gs); return; }
   if (tile.type === 'gotojail') { sendToKomagene(gs, p, 'çiğköfte'); advanceTurn(gs); return; }
@@ -900,7 +906,7 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   }
 }
 window.confirmTax = () => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], act = gs?.awaitingAction;
   if (!p || p.id !== myId || act?.type !== 'tax') return;
   gs.awaitingAction = null; hideModal();
   const paid = chargePlayer(gs, p, act.amount, null, act.isDouble, act.title || 'Vergi');
@@ -908,7 +914,7 @@ window.confirmTax = () => {
   saveMono(gs);
 };
 window.buyProperty = (tileId, houseCount = 0) => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId];
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], tile = BOARD_TILES[tileId];
   if (!p || p.id !== myId || !isPurchasableTile(tile) || gs.ownership?.[tileId]) return;
   const h = tile.type === 'prop' ? Math.max(0, Math.min(3, Number(houseCount) || 0)) : 0;
   const totalCost = tile.price + h * tileHouseCost(tile);
@@ -920,8 +926,8 @@ window.buyProperty = (tileId, houseCount = 0) => {
   gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
 };
 window.buyoutProperty = (tileId) => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
-  if (!p || p.id !== myId || !own || own.ownerId === p.id) return;
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
+  if (!p || p.id !== myId || !tile || !own || own.ownerId === p.id) return;
   const owner = gs.players.find(x => x.id === own.ownerId), price = tileBuyoutPrice(tile, own.houses || 0);
   if (p.money < price) return;
   const isDouble = !!gs.awaitingAction?.isDouble;
@@ -932,34 +938,35 @@ window.buyoutProperty = (tileId) => {
   gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
 };
 window.upgradeProperty = (tileId) => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
-  if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return;
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
+  if (!p || p.id !== myId || !tile || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return;
   const cost = tileHouseCost(tile); if (p.money < cost) return;
   const isDouble = !!gs.awaitingAction?.isDouble;
   p.money -= cost; own.houses = (own.houses || 0) + 1;
   addLog(gs, `${p.name}, ${tile.name} karesine ${own.houses === 4 ? 'otel' : `${own.houses}. ev`} kurdu.`);
   gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
 };
-window.skipAction = (isDouble) => { const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.skipAction = (isDouble) => { const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
 window.dismissCard = () => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], act = gs?.awaitingAction;
   if (!p || p.id !== myId || !act?.card) return;
   const card = act.card; gs.awaitingAction = null; hideModal();
-  if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); }
+  if (card.jail || card.action === 'komagene') { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); }
   else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); }
   else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); }
   else if (card.cash < 0) { const paid = chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart'); if (paid && (!act.isDouble || p.inJail)) advanceTurn(gs); }
+  else if (!act.isDouble) advanceTurn(gs);
   saveMono(gs);
 };
 window.sellPropForDebt = (tileId) => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId];
-  if (!p || p.id !== myId || !act || !own || own.ownerId !== p.id) return;
-  p.money += tileSellValue(BOARD_TILES[tileId], own.houses || 0); delete gs.ownership[tileId];
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId], tile = BOARD_TILES[tileId];
+  if (!p || p.id !== myId || !act || !own || !tile || own.ownerId !== p.id) return;
+  p.money += tileSellValue(tile, own.houses || 0); delete gs.ownership[tileId];
   if (p.money >= act.amount) { gs.awaitingAction = null; const paid = chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); if (paid && (!act.isDouble || p.inJail)) advanceTurn(gs); hideModal(); }
   saveMono(gs);
 };
 window.declareBankruptcy = () => {
-  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return;
+  const gs = cloneState(roomData?.gameState), p = gs?.players?.[gs.turnIndex]; if (!p || p.id !== myId) return;
   p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; });
   gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs);
 };
@@ -996,7 +1003,7 @@ function renderVoting(gs) {
   el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span></div><div class="vote-question" style="font-size:19px;">${esc(qText)}</div>${winners.length?`<div class="chart-winner">👑 ${winners.map(w=>esc(w.name)).join(' & ')} • %${winners[0].pct}</div>`:''}<div class="bar-chart-box"><div class="bar-chart-grid">${ranked.map(r=>`<div class="bar-col"><div class="bar-anchor ${winnerIds.has(r.id)?'winner-col':''}" data-h="${Math.max(4,r.pct)}" style="height:4%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div><div class="bar-labels">${ranked.map(r=>`<div class="bar-name">${esc(r.name)}</div>`).join('')}</div></div><div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr class="${winnerIds.has(r.id)?'winner-row':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" data-w="${r.pct}" style="width:0%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>${host?`<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex+1<questions.length?'Sonraki Soru':'Bitir'}</button>`:''}</div>`;
   requestAnimationFrame(() => { el.querySelectorAll('.bar-anchor').forEach(a => { a.style.height = a.dataset.h + '%'; }); el.querySelectorAll('.h-fill').forEach(f => { f.style.width = f.dataset.w + '%'; }); });
 }
-window.castVote = (targetId) => { if (!roomData?.gameState || isVotingResultState(roomData.gameState)) return; setGameSubpath('votes/' + myId, targetId); };
+window.castVote = (targetId) => { if (roomData?.gameState?.type !== 'voting' || isVotingResultState(roomData.gameState)) return; setGameSubpath('votes/' + myId, targetId); };
 window.nextVoteQuestion = () => { if (!isHost()) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); updateGameState(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
 
 function renderQuiz(gs) {
@@ -1011,7 +1018,8 @@ function renderQuiz(gs) {
   }
   el.dataset.writeForm = '';
   if (gs.phase === 'done') { const ranked = participants.map(p => ({ ...p, score: gs.scores?.[p.id] || 0 })).sort((a, b) => b.score - a.score); el.innerHTML = `<div class="quiz-card"><div class="vote-question">Sıralama</div>${ranked.map((r,i)=>`<div class="p-row"><span>#${i+1} ${esc(r.name)}</span><strong>${r.score}</strong></div>`).join('')}</div>`; return; }
-  const q = gs.questions[gs.qIndex], ans = gs.answers || {}, myAns = typeof ans[myId] === 'object' ? ans[myId]?.idx : ans[myId];
+  const q = gs.questions?.[gs.qIndex]; if (!q) return;
+  const ans = gs.answers || {}, myAns = typeof ans[myId] === 'object' ? ans[myId]?.idx : ans[myId];
   if (gs.phase === 'play') {
     el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex+1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<button class="q-opt ${myAns===idx?'selected':''}" ${q.authorId===myId||myAns!==undefined?'disabled':''} onclick="answerQuiz(${idx})">${['A','B','C','D'][idx]}. ${esc(opt)}</button>`).join('')}</div>${isHost()?`<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>`:''}</div>`;
     clearInterval(quizTickInterval);
@@ -1022,18 +1030,18 @@ function renderQuiz(gs) {
 }
 window.submitQuizQuestions = (perP) => {
   if (!roomData?.gameState) return;
-  const me = roomData.players[myId], arr = [];
+  const me = roomData.players?.[myId], arr = [];
   for (let i = 1; i <= perP; i++) {
     const text = document.getElementById('qq' + i)?.value.trim();
     const opts = [document.getElementById(`q${i}a`)?.value.trim(), document.getElementById(`q${i}b`)?.value.trim(), document.getElementById(`q${i}c`)?.value.trim(), document.getElementById(`q${i}d`)?.value.trim()];
     if (!text || opts.some(x => !x)) return toast('Tüm alanları doldur.', 'err');
-    arr.push({ authorId: myId, authorName: me.name, text, options: opts, correctIndex: Number(document.getElementById(`q${i}correct`)?.value ?? 0) });
+    arr.push({ authorId: myId, authorName: me?.name || 'Oyuncu', text, options: opts, correctIndex: Number(document.getElementById(`q${i}correct`)?.value ?? 0) });
   }
   setGameSubpath('submissions/' + myId, arr);
 };
 window.answerQuiz = (idx) => { if (!roomData?.gameState) return; setGameSubpath('answers/' + myId, { idx }); };
-window.revealQuiz = (gs) => { const q = gs.questions[gs.qIndex], scores = { ...(gs.scores || {}) }; Object.entries(gs.answers || {}).forEach(([pid, val]) => { if ((typeof val === 'object' ? val?.idx : val) === q.correctIndex) scores[pid] = (scores[pid] || 0) + 100; }); updateGameState({ scores, phase: 'reveal' }); };
-window.nextQuizQ = () => { const gs = roomData.gameState; updateGameState(gs.qIndex + 1 < gs.questions.length ? { qIndex: gs.qIndex + 1, answers: {}, phase: 'play', roundStart: serverNow() } : { phase: 'done' }); };
+window.revealQuiz = (gs) => { const q = gs?.questions?.[gs.qIndex]; if (!q) return; const scores = { ...(gs.scores || {}) }; Object.entries(gs.answers || {}).forEach(([pid, val]) => { if ((typeof val === 'object' ? val?.idx : val) === q.correctIndex) scores[pid] = (scores[pid] || 0) + 100; }); updateGameState({ scores, phase: 'reveal' }); };
+window.nextQuizQ = () => { const gs = roomData?.gameState; if (!gs) return; const qs = gs.questions || []; updateGameState(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, answers: {}, phase: 'play', roundStart: serverNow() } : { phase: 'done' }); };
 
 initFirebase();
 tryAutoRejoinOnLoad();
