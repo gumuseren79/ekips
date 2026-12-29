@@ -203,7 +203,7 @@
         <input id="roomCodeInput" maxlength="6" placeholder="ODA" onkeydown="if(event.key==='Enter')joinRoom()" class="w-24 rounded-xl border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 font-black uppercase tracking-widest text-amber-300" />
         <button onclick="joinRoom()" class="rounded-xl bg-indigo-500 px-3 py-1.5 font-extrabold text-white hover:bg-indigo-400">Odaya Gir</button>
         <button onclick="createRoom()" class="rounded-xl border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 font-extrabold text-amber-300">Yeni Oda</button>
-        <span class="rounded-xl bg-slate-900 px-2.5 py-1.5">Oda: <strong id="activeRoomDisplay" class="text-amber-300">EKIP38</strong></span>
+        <span class="rounded-xl bg-slate-900 px-2.5 py-1.5">Oda: <strong id="activeRoomDisplay" class="text-amber-300">-</strong></span>
         <button onclick="copyRoomCode()" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-semibold hover:bg-slate-800">Kopyala</button>
         <button onclick="pruneGhostPlayers()" class="rounded-xl border border-rose-400/35 bg-rose-500/15 px-2.5 py-1.5 font-bold text-rose-200 hover:bg-rose-500/25">Hayalet Temizle</button>
         <button id="hostBonusBtn" onclick="grantHostBonus()" class="hidden rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1.5 font-extrabold text-emerald-300">+50</button>
@@ -232,7 +232,7 @@
       </button>
     </nav>
 
-    <!-- SEKME 0: LOBİ (HERKES HAZIR OLMADAN GEÇİLMEZ) -->
+    <!-- SEKME 0: LOBİ -->
     <main id="lobbyView" class="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
       <section class="glass lg:col-span-7 rounded-3xl p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -421,17 +421,18 @@
 
   <script type="module">
     import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getDatabase, ref, set, get, update, onValue, off, push } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+    import { getDatabase, ref, set, get, update, onValue, off, push, onDisconnect, remove } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
     const FB_STORAGE_KEY = 'bizim_ekip_fb_config_v1';
     const SESSION_KEY = 'bizim_ekip_session_token_v1';
-    let fbDb = null, activeRoomRef = null, cloudConnected = false, listenerSeq = 0;
+    let fbDb = null, activeRoomRef = null, activePresenceRef = null, cloudConnected = false, listenerSeq = 0;
 
+    // Sekme bazlı benzersiz kimlik (aynı PC'de 2 sekmede birbirini ezmez)
     window.getSessionToken = () => {
-      let t = localStorage.getItem(SESSION_KEY);
+      let t = sessionStorage.getItem(SESSION_KEY);
       if (!t) {
         t = 'OYN_' + Math.random().toString(36).slice(2, 8).toUpperCase();
-        localStorage.setItem(SESSION_KEY, t);
+        sessionStorage.setItem(SESSION_KEY, t);
       }
       return t;
     };
@@ -446,6 +447,7 @@
     };
 
     async function initFirebaseFromConfig(cfg) {
+      if (activePresenceRef) { await remove(activePresenceRef).catch(() => {}); activePresenceRef = null; }
       if (activeRoomRef) { off(activeRoomRef); activeRoomRef = null; }
       if (!cfg?.databaseURL) {
         cloudConnected = false;
@@ -460,7 +462,8 @@
         await get(ref(fbDb, '.info/connected')).catch(() => {});
         cloudConnected = true;
         window.setConnectionBadge('cloud', 'Bulut Aktif');
-        window.attachCloudRoomListener(window.getActiveRoom());
+        const code = window.getActiveRoom();
+        if (code) window.attachCloudRoomListener(code);
       } catch (err) {
         cloudConnected = false;
         window.setConnectionBadge('local', 'FB Hata');
@@ -469,34 +472,73 @@
     }
 
     window.attachCloudRoomListener = (code) => {
-      const cleanCode = String(code || 'EKIP38').trim().toUpperCase();
-      if (!cloudConnected || !fbDb) return;
+      const cleanCode = String(code || '').trim().toUpperCase();
+      if (!cleanCode || !cloudConnected || !fbDb) return;
+      if (activePresenceRef) { remove(activePresenceRef).catch(() => {}); activePresenceRef = null; }
       if (activeRoomRef) off(activeRoomRef);
+
       const seq = ++listenerSeq;
       const roomRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}`);
+      const myId = window.getSessionToken();
+      const myPlayerRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}/players/${myId}`);
       activeRoomRef = roomRef;
+      activePresenceRef = myPlayerRef;
 
-      onValue(roomRef, async (snap) => {
+      // Bağlantı kopunca hayalet oyuncu bırakma
+      onDisconnect(myPlayerRef).remove().catch(() => {});
+
+      onValue(roomRef, (snap) => {
         if (seq !== listenerSeq) return;
-        if (snap.exists()) {
-          window.applyRemoteCloudState(snap.val());
-          const myId = window.getSessionToken();
-          const myPlayer = window.getRoomStateSnapshot().players?.[myId];
-          if (myPlayer && !snap.val().players?.[myId]) {
-            await update(ref(fbDb, `bizimEkip/rooms/${cleanCode}/players/${myId}`), myPlayer).catch(() => {});
-          }
-        } else {
-          await window.pushRoomStateToCloud(true);
+        if (!snap.exists()) {
+          window.showToast(`"${cleanCode}" odası bulunamadı veya kapandı.`);
+          return;
         }
+        const remote = snap.val() || {};
+        // Atılmış oyuncuysa geri yazma
+        if (Array.isArray(remote.kickedIds) && remote.kickedIds.includes(myId)) {
+          window.applyRemoteCloudState(remote);
+          return;
+        }
+        window.applyRemoteCloudState(remote);
       }, (err) => {
         if (seq !== listenerSeq) return;
         window.showToast('Oda okuma hatası: ' + (err?.message || 'izin kontrol et'));
       });
     };
 
+    window.createCloudRoom = async (code, initialSnap) => {
+      const cleanCode = String(code || '').trim().toUpperCase();
+      if (!cleanCode) return false;
+      try { localStorage.setItem(`bizim_ekip_room_${cleanCode}`, JSON.stringify(initialSnap)); } catch (_) {}
+      if (!cloudConnected || !fbDb) return true;
+      const roomRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}`);
+      await set(roomRef, { ...initialSnap, updatedAt: Date.now() });
+      return true;
+    };
+
+    window.joinCloudRoom = async (code, playerObj) => {
+      const cleanCode = String(code || '').trim().toUpperCase();
+      if (!cleanCode) return { ok: false, reason: 'empty' };
+      if (!cloudConnected || !fbDb) {
+        const localRaw = localStorage.getItem(`bizim_ekip_room_${cleanCode}`);
+        if (!localRaw) return { ok: false, reason: 'not_found' };
+        return { ok: true, data: JSON.parse(localRaw) };
+      }
+      const roomRef = ref(fbDb, `bizimEkip/rooms/${cleanCode}`);
+      const snap = await get(roomRef);
+      if (!snap.exists()) return { ok: false, reason: 'not_found' };
+      const remote = snap.val() || {};
+      if (Array.isArray(remote.kickedIds) && remote.kickedIds.includes(playerObj.id)) {
+        return { ok: false, reason: 'kicked' };
+      }
+      await update(ref(fbDb, `bizimEkip/rooms/${cleanCode}/players/${playerObj.id}`), playerObj);
+      return { ok: true, data: remote };
+    };
+
     window.pushRoomStateToCloud = async (forceCreate = false) => {
       if (window.isKickedFromRoom?.()) return;
-      const code = String(window.getActiveRoom() || 'EKIP38').trim().toUpperCase();
+      const code = String(window.getActiveRoom() || '').trim().toUpperCase();
+      if (!code) return;
       const snap = window.getRoomStateSnapshot();
       try { localStorage.setItem(`bizim_ekip_room_${code}`, JSON.stringify(snap)); } catch (_) {}
       if (!cloudConnected || !fbDb) return;
@@ -508,15 +550,19 @@
       try {
         const currentSnap = await get(roomRef);
         if (!currentSnap.exists()) {
-          if (forceCreate || snap.hostId === myId) {
+          if (forceCreate) {
             await set(roomRef, { ...snap, updatedAt: Date.now() });
           }
           return;
         }
         const remote = currentSnap.val() || {};
+        if (Array.isArray(remote.kickedIds) && remote.kickedIds.includes(myId)) return;
+
         const patch = { updatedAt: Date.now() };
-        if (myPlayer) patch[`players/${myId}`] = myPlayer;
-        if (!remote.hostId || remote.hostId === myId) {
+        if (myPlayer) patch[`players/${myId}`] = { ...myPlayer, lastSeen: Date.now() };
+
+        // Yalnızca gerçek host oda durumunu günceller
+        if (remote.hostId === myId) {
           patch.hostId = snap.hostId;
           patch.selectedGame = snap.selectedGame;
           patch.gameStarted = snap.gameStarted;
@@ -533,7 +579,7 @@
     };
 
     window.saveCloudSlot = async (name, snapshot) => {
-      const code = window.getActiveRoom();
+      const code = window.getActiveRoom() || 'GENEL';
       const entry = { id: 'SLOT_' + Date.now(), name: name || new Date().toLocaleString('tr-TR'), savedAt: Date.now(), roomCode: code, snapshot };
       const key = `bizim_ekip_saves_${code}`;
       const existing = JSON.parse(localStorage.getItem(key) || '[]');
@@ -544,7 +590,7 @@
     };
 
     window.listCloudSlots = async () => {
-      const code = window.getActiveRoom();
+      const code = window.getActiveRoom() || 'GENEL';
       const localList = JSON.parse(localStorage.getItem(`bizim_ekip_saves_${code}`) || '[]');
       if (!cloudConnected || !fbDb) return localList;
       try {
@@ -560,6 +606,7 @@
         localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(cfg));
         await initFirebaseFromConfig(cfg);
         window.toggleFirebaseModal(false);
+        if (window.getActiveRoom()) await window.pushRoomStateToCloud(false);
       } catch (_) { window.showToast('Geçerli JSON gir.'); }
     };
 
@@ -575,6 +622,12 @@
       if (saved) {
         document.getElementById('firebaseConfigInput').value = saved;
         try { await initFirebaseFromConfig(JSON.parse(saved)); } catch (_) {}
+      }
+      const urlRoom = new URLSearchParams(window.location.search).get('room');
+      if (urlRoom && typeof window.joinRoomFromUrl === 'function') {
+        window.joinRoomFromUrl(urlRoom.trim().toUpperCase().slice(0, 6));
+      } else if (typeof window.createRoom === 'function') {
+        window.createRoom(true);
       }
     });
   </script>
@@ -724,34 +777,56 @@
       { title: 'Nasip Kısmet: Sürpriz Masraf', text: 'Batuhan Gümüş\'ün araba lastiği patladı, ortak masraf havuza.', delta: -100, toPot: true }
     ];
 
-    const myId = typeof window.getSessionToken === 'function' ? window.getSessionToken() : 'OYN_LOCAL';
-    let activeRoom = (new URLSearchParams(window.location.search).get('room') || 'EKIP38').trim().toUpperCase().slice(0, 6);
+    const myId = typeof window.getSessionToken === 'function' ? window.getSessionToken() : ('OYN_' + Math.random().toString(36).slice(2, 8).toUpperCase());
+    let activeRoom = '';
     let currentMode = 'lobby';
     let timerInterval = null, channel = null, inspectedTileIdx = 0;
     let pendingTurnDecision = false, isAnimatingMove = false, lastCardNote = '';
     let pendingDebt = null;
 
     const savedProfile = (() => {
-      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (_) { return null; }
+      try { return JSON.parse(sessionStorage.getItem(PROFILE_KEY) || 'null'); } catch (_) { return null; }
     })();
 
+    function pickColorForId(id) {
+      let hash = 0;
+      for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+      return COLORS[hash % COLORS.length];
+    }
+
     let profile = {
-      id: myId, name: savedProfile?.name || 'Eren',
-      color: savedProfile?.color || COLORS[0],
+      id: myId,
+      name: savedProfile?.name || 'Oyuncu_' + myId.slice(-3),
+      color: savedProfile?.color || pickColorForId(myId),
       ready: false, score: 0, joker50: true, joker2x: true, active2x: false,
       myQuestions: savedProfile?.myQuestions || [], lastSeen: Date.now()
     };
 
-    let roomState = {
-      hostId: myId, selectedGame: 'monopoly', gameStarted: false, timerSec: 25, players: {}, kickedIds: [],
-      vote: { currentIndex: -1, votes: {}, revealed: false, usedIndices: [] },
-      trivia: { status: 'lobby', qIndex: 0, questions: [], answers: {}, deadline: 0, eliminatedOpts: [] },
-      monopoly: {
-        turnIdx: 0, positions: {}, cash: {}, inJail: {}, jailTurns: {}, doublesCount: {}, recentTiles: {},
-        owners: {}, houses: {}, mortgaged: {}, addisPot: 200, lastDice: [1, 1],
-        logs: ['Kayseri Ekip Monopoly başladı! Herkese 1500₺.']
-      }
-    };
+    function createFreshRoomState(hostId) {
+      return {
+        hostId,
+        selectedGame: 'monopoly',
+        gameStarted: false,
+        timerSec: 25,
+        players: { [hostId]: { ...profile, ready: false, score: 0, joker50: true, joker2x: true, active2x: false, lastSeen: Date.now() } },
+        kickedIds: [],
+        vote: { currentIndex: -1, votes: {}, revealed: false, usedIndices: [] },
+        trivia: { status: 'lobby', qIndex: 0, questions: [], answers: {}, deadline: 0, eliminatedOpts: [] },
+        monopoly: {
+          turnIdx: 0,
+          positions: { [hostId]: 0 },
+          cash: { [hostId]: 1500 },
+          inJail: { [hostId]: false },
+          jailTurns: { [hostId]: 0 },
+          doublesCount: { [hostId]: 0 },
+          recentTiles: {},
+          owners: {}, houses: {}, mortgaged: {}, addisPot: 200, lastDice: [1, 1],
+          logs: ['Kayseri Ekip Monopoly başladı! Herkese 1500₺.']
+        }
+      };
+    }
+
+    let roomState = createFreshRoomState(myId);
 
     window.getActiveRoom = () => activeRoom;
     window.getRoomStateSnapshot = () => JSON.parse(JSON.stringify(roomState));
@@ -778,7 +853,7 @@
     }
 
     function saveProfileLocal() {
-      try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: profile.name, color: profile.color, myQuestions: profile.myQuestions })); } catch (_) {}
+      try { sessionStorage.setItem(PROFILE_KEY, JSON.stringify({ name: profile.name, color: profile.color, myQuestions: profile.myQuestions })); } catch (_) {}
     }
     function renderPawnSVG(color, isMe, hopping) {
       return `<span class="pawn-piece ${isMe ? 'is-me' : ''} ${hopping ? 'hopping' : ''}">
@@ -898,31 +973,38 @@
 
     window.applyRemoteCloudState = (remote) => {
       if (!remote || typeof remote !== 'object') return;
-      roomState.hostId = remote.hostId || roomState.hostId;
+      roomState.kickedIds = Array.isArray(remote.kickedIds) ? remote.kickedIds : [];
+      if (window.isKickedFromRoom()) { showToast('Yönetici tarafından odadan atıldın.'); renderAll(); return; }
+
+      if (remote.hostId) roomState.hostId = remote.hostId;
       roomState.selectedGame = remote.selectedGame || roomState.selectedGame || 'monopoly';
       roomState.gameStarted = Boolean(remote.gameStarted);
       roomState.timerSec = remote.timerSec ?? roomState.timerSec;
-      roomState.kickedIds = Array.isArray(remote.kickedIds) ? remote.kickedIds : [];
-      if (window.isKickedFromRoom()) { showToast('Yönetici tarafından odadan atıldın.'); return; }
 
       const incomingPlayers = { ...(remote.players || {}) };
       const cleaned = {};
-      let colorIdx = 0;
       Object.entries(incomingPlayers).forEach(([pid, p]) => {
         if (!p || !p.name || roomState.kickedIds.includes(pid)) return;
-        cleaned[pid] = { ...p, id: pid, color: p.color || COLORS[colorIdx++ % COLORS.length] };
+        cleaned[pid] = { ...p, id: pid, color: p.color || pickColorForId(pid) };
       });
-      if (!cleaned[myId]) cleaned[myId] = { ...profile };
+      if (!cleaned[myId]) cleaned[myId] = { ...profile, lastSeen: Date.now() };
       roomState.players = cleaned;
 
-      if (!roomState.players[roomState.hostId]) roomState.hostId = myId;
+      if (!roomState.players[roomState.hostId]) {
+        const firstId = Object.keys(roomState.players)[0] || myId;
+        roomState.hostId = firstId;
+      }
+
       if (remote.vote) roomState.vote = { currentIndex: -1, votes: {}, revealed: false, usedIndices: [], ...remote.vote };
       if (remote.trivia) roomState.trivia = { ...roomState.trivia, ...remote.trivia };
       if (remote.monopoly && !isAnimatingMove) {
         roomState.monopoly = {
           ...roomState.monopoly, ...remote.monopoly,
           owners: remote.monopoly.owners || {}, houses: remote.monopoly.houses || {},
-          mortgaged: remote.monopoly.mortgaged || {}, recentTiles: remote.monopoly.recentTiles || {}
+          mortgaged: remote.monopoly.mortgaged || {}, recentTiles: remote.monopoly.recentTiles || {},
+          positions: remote.monopoly.positions || {}, cash: remote.monopoly.cash || {},
+          inJail: remote.monopoly.inJail || {}, jailTurns: remote.monopoly.jailTurns || {},
+          doublesCount: remote.monopoly.doublesCount || {}
         };
       }
       if (roomState.players[myId]) {
@@ -934,15 +1016,18 @@
         profile.joker2x = roomState.players[myId].joker2x ?? profile.joker2x;
         document.getElementById('nickInput').value = profile.name;
       }
-      if (roomState.gameStarted && currentMode === 'lobby') currentMode = roomState.selectedGame;
+      if (roomState.gameStarted && currentMode === 'lobby') switchMode(roomState.selectedGame);
       renderAll();
     };
 
     function setupChannel() {
       if (channel) channel.close();
+      if (!activeRoom) return;
       if ('BroadcastChannel' in window) {
         channel = new BroadcastChannel('bizim_ekip_' + activeRoom);
-        channel.onmessage = (ev) => { if (ev.data?.type === 'state_sync' && ev.data.sender !== myId) window.applyRemoteCloudState(ev.data.state); };
+        channel.onmessage = (ev) => {
+          if (ev.data?.type === 'state_sync' && ev.data.sender !== myId) window.applyRemoteCloudState(ev.data.state);
+        };
       }
     }
     function ensureMonopolyPlayer(id) {
@@ -955,7 +1040,7 @@
       if (!m.recentTiles) m.recentTiles = {};
     }
     function broadcastState() {
-      if (window.isKickedFromRoom()) return;
+      if (!activeRoom || window.isKickedFromRoom()) return;
       profile.lastSeen = Date.now(); saveProfileLocal();
       roomState.players[myId] = { ...profile }; ensureMonopolyPlayer(myId);
       if (channel) channel.postMessage({ type: 'state_sync', sender: myId, state: roomState });
@@ -981,25 +1066,57 @@
       Object.entries(roomState.players).forEach(([pid, p]) => { if (pid === myId || (now - (p.lastSeen || 0)) < 120000) keep[pid] = p; });
       roomState.players = keep; roomState.monopoly.turnIdx = 0; broadcastState(); showToast('Eski oturumlar temizlendi.');
     }
-    function createRoom() {
+
+    async function createRoom(silent = false) {
       const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-      document.getElementById('roomCodeInput').value = code; activeRoom = code;
-      roomState.hostId = myId; roomState.kickedIds = []; roomState.gameStarted = false; currentMode = 'lobby';
-      window.history.replaceState(null, '', `?room=${code}`); setupChannel();
-      if (typeof window.attachCloudRoomListener === 'function') window.attachCloudRoomListener(code);
-      if (typeof window.pushRoomStateToCloud === 'function') window.pushRoomStateToCloud(true);
-      broadcastState();
-    }
-    function joinRoom() {
-      const code = (document.getElementById('roomCodeInput').value || 'EKIP38').trim().toUpperCase().slice(0, 6);
-      activeRoom = code; document.getElementById('roomCodeInput').value = code;
+      document.getElementById('roomCodeInput').value = code;
+      activeRoom = code;
+      currentMode = 'lobby';
+      profile.ready = false;
+      roomState = createFreshRoomState(myId);
       window.history.replaceState(null, '', `?room=${code}`);
-      try { const s = JSON.parse(localStorage.getItem(`bizim_ekip_room_${code}`) || 'null'); if (s) window.applyRemoteCloudState(s); } catch (_) {}
-      if (window.isKickedFromRoom()) return showToast('Bu odadan atıldın.');
-      setupChannel(); if (typeof window.attachCloudRoomListener === 'function') window.attachCloudRoomListener(code);
-      broadcastState(); showToast(`${code} odasına bağlandın.`);
+      setupChannel();
+      if (typeof window.createCloudRoom === 'function') await window.createCloudRoom(code, roomState);
+      if (typeof window.attachCloudRoomListener === 'function') window.attachCloudRoomListener(code);
+      switchMode('lobby');
+      if (!silent) showToast(`Yeni oda açıldı: ${code}`);
     }
-    function copyRoomCode() { navigator.clipboard?.writeText(activeRoom).catch(() => {}); showToast('Kod: ' + activeRoom); }
+
+    async function joinRoomFromUrl(code) {
+      document.getElementById('roomCodeInput').value = code;
+      await joinRoom(code);
+    }
+
+    async function joinRoom(explicitCode = null) {
+      const code = String(explicitCode || document.getElementById('roomCodeInput').value || '').trim().toUpperCase().slice(0, 6);
+      if (!code) return showToast('Lütfen bir oda kodu gir.');
+      activeRoom = code;
+      document.getElementById('roomCodeInput').value = code;
+      window.history.replaceState(null, '', `?room=${code}`);
+      setupChannel();
+
+      const meObj = { ...profile, lastSeen: Date.now() };
+      const res = typeof window.joinCloudRoom === 'function'
+        ? await window.joinCloudRoom(code, meObj)
+        : { ok: false, reason: 'not_found' };
+
+      if (!res.ok) {
+        if (res.reason === 'kicked') return showToast('Bu odadan atıldın.');
+        return showToast(`"${code}" odası bulunamadı. Yeni Oda açabilirsin.`);
+      }
+
+      window.applyRemoteCloudState(res.data);
+      if (typeof window.attachCloudRoomListener === 'function') window.attachCloudRoomListener(code);
+      broadcastState();
+      showToast(`${code} odasına bağlandın.`);
+    }
+
+    function copyRoomCode() {
+      if (!activeRoom) return;
+      const url = `${window.location.origin}${window.location.pathname}?room=${activeRoom}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      showToast('Davet linki kopyalandı: ' + activeRoom);
+    }
     function grantHostBonus() {
       if (roomState.hostId !== myId) return;
       Object.keys(roomState.players).forEach(id => { roomState.players[id].score = (roomState.players[id].score || 0) + 50; });
@@ -1349,7 +1466,7 @@
     }
 
     function renderAll() {
-      document.getElementById('activeRoomDisplay').textContent = activeRoom;
+      document.getElementById('activeRoomDisplay').textContent = activeRoom || '-';
       const order = getPlayerOrder(), players = order.map(id => roomState.players[id]);
       document.getElementById('roomPlayerCount').textContent = players.length;
       const amIHost = roomState.hostId === myId;
@@ -1438,13 +1555,10 @@
     }
     function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2600); }
 
-    document.getElementById('roomCodeInput').value = activeRoom;
     document.getElementById('nickInput').value = profile.name;
-    setupChannel();
-    try { const localSnap = JSON.parse(localStorage.getItem(`bizim_ekip_room_${activeRoom}`) || 'null'); if (localSnap) window.applyRemoteCloudState(localSnap); } catch (_) {}
-    if (!window.isKickedFromRoom()) broadcastState();
+    renderAll();
     setInterval(() => {
-      if (window.isKickedFromRoom()) return;
+      if (!activeRoom || window.isKickedFromRoom()) return;
       profile.lastSeen = Date.now(); roomState.players[myId] = { ...profile };
       if (typeof window.pushRoomStateToCloud === 'function') window.pushRoomStateToCloud();
     }, 10000);
