@@ -11,38 +11,16 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
   :root {
-    --bg: #0c0e12;
-    --panel: #13161d;
-    --panel-2: #191d27;
-    --border: #252b38;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    --accent: #e5a93c;
-    --accent-ink: #14110a;
-    --ok: #22c55e;
-    --danger: #ef4444;
+    --bg: #0c0e12; --panel: #13161d; --panel-2: #191d27; --border: #252b38;
+    --text: #f3f4f6; --muted: #9ca3af; --accent: #e5a93c; --accent-ink: #14110a;
+    --ok: #22c55e; --danger: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-variant-numeric: tabular-nums;
-  }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
   body { overflow-x: hidden; }
   button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  input, select, textarea {
-    font-family: inherit;
-    background: var(--panel-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    outline: none;
-    font-size: 13px;
-  }
+  input, select, textarea { font-family: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; outline: none; font-size: 13px; }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
   .hidden { display: none !important; }
@@ -55,10 +33,7 @@
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
   .btn-lg { padding: 12px 18px; font-size: 14.5px; border-radius: 9px; width: 100%; }
 
-  @keyframes screenFade {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes screenFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   section:not(.hidden) { animation: screenFade 0.2s ease; }
 
   #toastContainer { position: fixed; top: 14px; right: 14px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
@@ -116,7 +91,6 @@
   .tag { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--panel); white-space: nowrap; }
   .tag.ready { color: #86efac; border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.08); }
   .tag.host { color: var(--accent); border-color: rgba(229,169,60,.35); background: rgba(229,169,60,.08); }
-
   .countdown-bar { background: rgba(229,169,60,.1); border: 1px solid rgba(229,169,60,.4); color: var(--accent); border-radius: 9px; padding: 10px; text-align: center; font-weight: 700; font-size: 13.5px; margin-bottom: 10px; }
 
   /* 3) Game Shell */
@@ -130,16 +104,8 @@
   #monopolyView { height: 100%; display: grid; grid-template-columns: 1fr 272px; gap: 8px; overflow: hidden; min-height: 0; }
   @media (max-width: 1024px) { #monopolyView { grid-template-columns: 1fr; overflow-y: auto; } }
   .board-wrap { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .board {
-    width: 100%; height: 100%; max-width: 1120px; max-height: 760px;
-    display: grid; grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(9, 1fr);
-    gap: 3px; background: #090b0f; padding: 4px; border-radius: 12px; border: 1px solid var(--border);
-  }
-  .tile {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 2px 3px;
-    display: flex; flex-direction: column; justify-content: space-between; position: relative;
-    overflow: visible; font-size: 9px; text-align: center;
-  }
+  .board { width: 100%; height: 100%; max-width: 1120px; max-height: 760px; display: grid; grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(9, 1fr); gap: 3px; background: #090b0f; padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+  .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 2px 3px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: visible; font-size: 9px; text-align: center; }
   .tile.corner { background: var(--panel-2); border-color: #364054; }
   .tile.jail-tile { border-color: rgba(239,68,68,.55); }
   .tile.pot-tile { border-color: rgba(34,197,94,.45); }
@@ -148,37 +114,21 @@
   .t-bar { height: 4px; width: 100%; border-radius: 2px; flex-shrink: 0; }
   .t-name { font-weight: 600; line-height: 1.12; color: var(--text); font-size: 8.5px; word-break: break-word; padding: 1px 0; }
   .t-price { font-size: 7.8px; color: var(--muted); font-weight: 600; }
-  .t-buildings {
-    position: absolute; top: 6px; right: 2px;
-    display: flex; align-items: center; gap: 1.5px; z-index: 6; pointer-events: none;
-    background: rgba(9,11,15,.92); padding: 1px 3px; border-radius: 3px; border: 1px solid var(--border);
-  }
-  .b-house { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid var(--ok); position: relative; }
+  .t-buildings { position: absolute; top: 6px; right: 2px; display: flex; align-items: center; gap: 1.5px; z-index: 6; pointer-events: none; background: rgba(9,11,15,.92); padding: 1px 3px; border-radius: 3px; border: 1px solid var(--border); }
+  .b-house { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid var(--ok); }
   .b-hotel { padding: 0 3px; height: 10px; line-height: 10px; background: var(--danger); color: #fff; font-size: 6.5px; font-weight: 800; border-radius: 2px; }
   .t-owner { position: absolute; top: 6px; left: 2px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--panel); z-index: 5; }
   .t-pawns { position: absolute; bottom: 2px; left: 2px; right: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 14px; align-items: center; z-index: 12; pointer-events: none; }
   .pawn { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.85); transition: transform 0.15s ease; flex-shrink: 0; }
   .pawn.active-pulse { animation: pawnPulse 1.3s infinite ease-in-out; }
-  @keyframes pawnPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(229,169,60,.85), 0 2px 6px rgba(0,0,0,.85); }
-    50% { box-shadow: 0 0 0 5px rgba(229,169,60,0), 0 2px 6px rgba(0,0,0,.85); }
-  }
-  .board-center {
-    grid-row: 2 / 9; grid-column: 2 / 11;
-    background: radial-gradient(circle at center, #191f2e, var(--panel) 72%); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    gap: 8px; overflow: hidden;
-  }
+  @keyframes pawnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,169,60,.85), 0 2px 6px rgba(0,0,0,.85); } 50% { box-shadow: 0 0 0 5px rgba(229,169,60,0), 0 2px 6px rgba(0,0,0,.85); } }
+  .board-center { grid-row: 2 / 9; grid-column: 2 / 11; background: radial-gradient(circle at center, #191f2e, var(--panel) 72%); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; overflow: hidden; }
   .pot-display { background: var(--panel-2); border: 1px solid rgba(34,197,94,.4); color: #86efac; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
   .turn-banner { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .dice-row { display: flex; gap: 12px; align-items: center; }
   .die { width: 52px; height: 52px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 25px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
   .die.rolling { animation: diceShake 0.22s infinite linear; background: var(--accent); color: var(--accent-ink); }
-  @keyframes diceShake {
-    0% { transform: rotate(-10deg) scale(1.04); }
-    50% { transform: rotate(10deg) scale(0.96); }
-    100% { transform: rotate(-10deg) scale(1.04); }
-  }
+  @keyframes diceShake { 0% { transform: rotate(-10deg) scale(1.04); } 50% { transform: rotate(10deg) scale(0.96); } 100% { transform: rotate(-10deg) scale(1.04); } }
   .mono-log { width: 100%; flex: 1; min-height: 68px; max-height: 165px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
   .log-item { border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 3px; padding-left: 8px; border-left: 2px solid var(--border); }
   .log-item.plus { border-left-color: var(--ok); color: #bbf7d0; }
@@ -248,10 +198,7 @@
   .br-stage { background: linear-gradient(135deg, #1d2538, #13161d); border: 1px solid rgba(229,169,60,.5); border-radius: 12px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 7px; }
   .br-stage-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
   .br-stage-val { font-size: 27px; font-weight: 800; animation: stageReveal 0.28s cubic-bezier(.22,1,.36,1); }
-  @keyframes stageReveal {
-    from { opacity: 0; transform: translateY(8px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  @keyframes stageReveal { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .br-slots { display: flex; flex-direction: column; gap: 8px; }
   .br-slot { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%; text-align: left; color: var(--text); }
   .br-slot:hover:not(:disabled) { border-color: var(--accent); background: rgba(229,169,60,.08); transform: translateX(2px); }
@@ -264,11 +211,9 @@
   .br-locked-card { border-color: rgba(229,169,60,.65) !important; box-shadow: 0 0 0 1px rgba(229,169,60,.25), 0 14px 32px rgba(0,0,0,.35); }
   .br-lock-notice { font-size: 13px; color: #fde68a; background: rgba(245,158,11,.13); border: 1px solid rgba(245,158,11,.42); border-radius: 10px; padding: 11px 13px; font-weight: 600; }
 
-  /* SOLO TEST PANEL */
   #soloBar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: rgba(229,169,60,.1); border-bottom: 1px solid rgba(229,169,60,.35); padding: 6px 14px; font-size: 12px; }
   .solo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-  /* Modal & Kart Sahnesi */
   #modalOverlay { position: fixed; inset: 0; background: rgba(5,7,10,.82); backdrop-filter: blur(3px); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
   .modal-box { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.6); animation: cardPop 0.22s cubic-bezier(.22,1,.36,1); }
   .modal-box.event-card { padding: 0; overflow: hidden; border-color: rgba(229,169,60,.55); }
@@ -283,15 +228,13 @@
   .event-chip.pos { color: #86efac; border-color: rgba(34,197,94,.45); }
   .event-chip.neg { color: #fca5a5; border-color: rgba(239,68,68,.45); }
   .event-chip.warn { color: #fde68a; border-color: rgba(245,158,11,.45); }
-  @keyframes cardPop {
-    from { opacity: 0; transform: scale(0.93) translateY(10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
+  @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
   .modal-title { font-size: 18px; font-weight: 700; }
   .modal-body { font-size: 14px; color: var(--muted); line-height: 1.55; }
   .modal-actions { display: flex; flex-direction: column; gap: 8px; }
   .modal-row { display: flex; gap: 8px; }
   .modal-row .btn { flex: 1; }
+  .buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 </style>
 </head>
 <body>
@@ -301,26 +244,17 @@
 <section id="entryScreen">
   <div class="entry-card">
     <div class="brand">
-      <span class="brand-mark"></span>
-      <span>Bizim Ekip</span>
+      <span class="brand-mark"></span><span>Bizim Ekip</span>
       <span id="connDotEntry" class="status-dot" style="margin-left:auto;"></span>
     </div>
-
     <div id="connErrEntry" class="inline-err hidden">
       <span id="connErrEntryText">Bağlantı kurulamadı.</span>
       <button id="retryConnEntryBtn" class="btn btn-sm">Yenile</button>
     </div>
-
-    <div class="field">
-      <label>Oyuncu Adı</label>
-      <input id="playerNameInput" type="text" maxlength="18" placeholder="Adın" autocomplete="off" />
-    </div>
+    <div class="field"><label>Oyuncu Adı</label><input id="playerNameInput" type="text" maxlength="18" placeholder="Adın" autocomplete="off" /></div>
     <button id="createRoomBtn" class="btn btn-primary btn-lg">Oda Oluştur</button>
     <div class="divider">veya</div>
-    <div class="join-row">
-      <input id="roomCodeInput" type="text" maxlength="6" placeholder="KOD" autocomplete="off" />
-      <button id="joinRoomBtn" class="btn">Katıl</button>
-    </div>
+    <div class="join-row"><input id="roomCodeInput" type="text" maxlength="6" placeholder="KOD" autocomplete="off" /><button id="joinRoomBtn" class="btn">Katıl</button></div>
     <div class="divider">özel</div>
     <button id="openSoloBtn" class="btn btn-sm" style="width:100%;">🔒 Solo Test Alanı (Sadece Ben)</button>
   </div>
@@ -329,66 +263,26 @@
 <section id="lobbyScreen" class="hidden">
   <div class="lobby-wrap">
     <div class="card lobby-head">
-      <div class="brand">
-        <span class="brand-mark"></span>
-        <span>Lobi</span>
-        <span id="connDotLobby" class="status-dot"></span>
-      </div>
+      <div class="brand"><span class="brand-mark"></span><span>Lobi</span><span id="connDotLobby" class="status-dot"></span></div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div id="lobbyRoomCode" class="room-code">----</div>
         <button id="copyInviteBtn" class="btn btn-sm">Linki Kopyala</button>
         <button id="leaveRoomBtn" class="btn btn-sm btn-ghost-danger">Çık</button>
       </div>
     </div>
-
-    <div id="connErrLobby" class="inline-err hidden" style="grid-column:1 / -1;">
-      <span id="connErrLobbyText">Bağlantı koptu.</span>
-      <button id="retryConnLobbyBtn" class="btn btn-sm">Yenile</button>
-    </div>
-
+    <div id="connErrLobby" class="inline-err hidden" style="grid-column:1 / -1;"><span id="connErrLobbyText">Bağlantı koptu.</span><button id="retryConnLobbyBtn" class="btn btn-sm">Yenile</button></div>
     <div class="card">
-      <div class="section-title">
-        <span>Mod</span>
-        <span id="hostSelectHint"></span>
-      </div>
+      <div class="section-title"><span>Mod</span><span id="hostSelectHint"></span></div>
       <div class="game-grid" id="gameSelector">
-        <button class="game-card" data-game="monopoly">
-          <div class="g-head">
-            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
-            <span class="g-name">Monopoly</span>
-          </div>
-          <span class="g-desc">36 kare • Komagene • Havuz</span>
-        </button>
-        <button class="game-card" data-game="voting">
-          <div class="g-head">
-            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11"/><path d="M12 20V5"/><path d="M20 20v-7"/></svg>
-            <span class="g-name">Rastgele Oylama</span>
-          </div>
-          <span class="g-desc">Soru havuzu • Grafik tablosu</span>
-        </button>
-        <button class="game-card" data-game="quiz">
-          <div class="g-head">
-            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/></svg>
-            <span class="g-name">Parti Yarışması</span>
-          </div>
-          <span class="g-desc">Süre bonusu • Jokerler</span>
-        </button>
-        <button class="game-card" data-game="blindRanking">
-          <div class="g-head">
-            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><circle cx="19" cy="18" r="2"/></svg>
-            <span class="g-name">Kör Sıralama</span>
-          </div>
-          <span class="g-desc">22 kategori • Tek seçenek • Canlı ayna</span>
-        </button>
+        <button class="game-card" data-game="monopoly"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span class="g-name">Monopoly</span></div><span class="g-desc">36 kare • Komagene • Devralma</span></button>
+        <button class="game-card" data-game="voting"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11"/><path d="M12 20V5"/><path d="M20 20v-7"/></svg><span class="g-name">Rastgele Oylama</span></div><span class="g-desc">Soru havuzu • Grafik tablosu</span></button>
+        <button class="game-card" data-game="quiz"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/></svg><span class="g-name">Parti Yarışması</span></div><span class="g-desc">Süre bonusu • Jokerler</span></button>
+        <button class="game-card" data-game="blindRanking"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><circle cx="19" cy="18" r="2"/></svg><span class="g-name">Kör Sıralama</span></div><span class="g-desc">22 kategori • Tek seçenek • Canlı ayna</span></button>
       </div>
       <div class="lobby-settings" id="lobbySettings"></div>
     </div>
-
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="section-title">
-        <span>Oyuncular</span>
-        <span id="readyCounter">0/0</span>
-      </div>
+      <div class="section-title"><span>Oyuncular</span><span id="readyCounter">0/0</span></div>
       <div id="lobbyPlayers" class="player-list"></div>
       <div id="countdownBanner" class="countdown-bar hidden"></div>
       <button id="readyToggleBtn" class="btn btn-primary btn-lg">Hazır</button>
@@ -400,50 +294,26 @@
   <div id="soloBar" class="hidden">
     <strong>🔒 SOLO TEST ALANI</strong>
     <div class="solo-controls">
-      <label>Aktif Kimlik:
-        <select id="soloActorSelect"></select>
-      </label>
-      <label>Mod:
-        <select id="soloGameSelect">
-          <option value="blindRanking">Kör Sıralama</option>
-          <option value="monopoly">Monopoly</option>
-          <option value="voting">Rastgele Oylama</option>
-          <option value="quiz">Parti Yarışması</option>
-        </select>
-      </label>
+      <label>Aktif Kimlik: <select id="soloActorSelect"></select></label>
+      <label>Mod: <select id="soloGameSelect"><option value="monopoly">Monopoly</option><option value="blindRanking">Kör Sıralama</option><option value="voting">Rastgele Oylama</option><option value="quiz">Parti Yarışması</option></select></label>
       <button id="soloStartGameBtn" class="btn btn-sm btn-primary">Başlat</button>
       <button id="soloResetPinBtn" class="btn btn-sm">PIN Sıfırla</button>
       <button id="soloExitBtn" class="btn btn-sm btn-ghost-danger">Çıkış</button>
     </div>
   </div>
-
   <header class="topbar">
-    <div class="topbar-left">
-      <span class="brand-mark"></span>
-      <span id="activeGameTitle">Oyun</span>
-      <span style="color:var(--muted);font-weight:500;" id="topRoomCode"></span>
-      <span id="connDotGame" class="status-dot"></span>
-    </div>
-    <div class="topbar-right">
-      <button id="resetGameBtn" class="btn btn-sm hidden">Sıfırla</button>
-      <button id="backToLobbyBtn" class="btn btn-sm hidden">Lobi</button>
-    </div>
+    <div class="topbar-left"><span class="brand-mark"></span><span id="activeGameTitle">Oyun</span><span style="color:var(--muted);font-weight:500;" id="topRoomCode"></span><span id="connDotGame" class="status-dot"></span></div>
+    <div class="topbar-right"><button id="resetGameBtn" class="btn btn-sm hidden">Sıfırla</button><button id="backToLobbyBtn" class="btn btn-sm hidden">Lobi</button></div>
   </header>
-
   <main class="game-area">
-    <div id="monopolyView" class="hidden">
-      <div class="board-wrap"><div id="monopolyBoard" class="board"></div></div>
-      <aside id="monopolySide" class="mono-side"></aside>
-    </div>
+    <div id="monopolyView" class="hidden"><div class="board-wrap"><div id="monopolyBoard" class="board"></div></div><aside id="monopolySide" class="mono-side"></aside></div>
     <div id="votingView" class="hidden"></div>
     <div id="quizView" class="hidden"></div>
     <div id="blindRankingView" class="hidden"></div>
   </main>
 </section>
 
-<div id="modalOverlay" class="hidden">
-  <div class="modal-box" id="modalBox"></div>
-</div>
+<div id="modalOverlay" class="hidden"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
 const firebaseConfig = {
@@ -457,40 +327,17 @@ const firebaseConfig = {
   measurementId: "G-Y62WHC5EC1"
 };
 
-let db = null, serverOffset = 0, connFailTimer = null, isFirebaseConnected = false;
-let isSoloMode = false;
+let db = null, serverOffset = 0, connFailTimer = null, isFirebaseConnected = false, isSoloMode = false;
 const SOLO_PIN_KEY = 'bizim_ekip_solo_pin_hash_v1';
-
 function serverNow() { return Date.now() + serverOffset; }
-function simpleHash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0).toString(16);
-}
+function simpleHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+function cloneState(obj) { if (typeof structuredClone === 'function') return structuredClone(obj); return JSON.parse(JSON.stringify(obj)); }
 
-function setConnDots(state) {
-  ['connDotEntry', 'connDotLobby', 'connDotGame'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.className = 'status-dot' + (state ? ' ' + state : '');
-  });
-}
-function showConnErr(msg) {
-  ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
-  if (document.getElementById('connErrEntryText')) document.getElementById('connErrEntryText').textContent = msg;
-  if (document.getElementById('connErrLobbyText')) document.getElementById('connErrLobbyText').textContent = msg;
-}
-function hideConnErr() {
-  ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
-}
-function withTimeout(promise, ms = 9000, label = 'İşlem zaman aşımına uğradı.') {
-  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error(label)), ms))]);
-}
-function explainFbError(err) {
-  const txt = String(err?.code || err?.message || err || '');
-  if (txt.includes('PERMISSION_DENIED')) return 'Veritabanı izni reddedildi.';
-  if (txt.includes('network') || txt.includes('offline')) return 'Ağ bağlantısı yok.';
-  return 'Bağlantı hatası: ' + txt;
-}
+function setConnDots(state) { ['connDotEntry', 'connDotLobby', 'connDotGame'].forEach(id => { const el = document.getElementById(id); if (el) el.className = 'status-dot' + (state ? ' ' + state : ''); }); }
+function showConnErr(msg) { ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.remove('hidden')); if (document.getElementById('connErrEntryText')) document.getElementById('connErrEntryText').textContent = msg; if (document.getElementById('connErrLobbyText')) document.getElementById('connErrLobbyText').textContent = msg; }
+function hideConnErr() { ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
+function withTimeout(promise, ms = 9000, label = 'İşlem zaman aşımına uğradı.') { return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error(label)), ms))]); }
+function explainFbError(err) { const txt = String(err?.code || err?.message || err || ''); if (txt.includes('PERMISSION_DENIED')) return 'Veritabanı izni reddedildi.'; if (txt.includes('network') || txt.includes('offline')) return 'Ağ bağlantısı yok.'; return 'Bağlantı hatası: ' + txt; }
 
 function initFirebase() {
   if (typeof firebase === 'undefined' || !firebase.database) { setConnDots('err'); showConnErr('Firebase SDK yüklenemedi.'); return; }
@@ -500,34 +347,19 @@ function initFirebase() {
     db.ref('.info/serverTimeOffset').on('value', s => { serverOffset = s.val() || 0; });
     db.ref('.info/connected').on('value', snap => {
       if (snap.val() === true) { isFirebaseConnected = true; clearTimeout(connFailTimer); connFailTimer = null; setConnDots('ok'); hideConnErr(); }
-      else {
-        isFirebaseConnected = false;
-        if (!connFailTimer) { setConnDots(''); connFailTimer = setTimeout(() => { if (!isFirebaseConnected) { setConnDots('err'); showConnErr('Sunucuya ulaşılamıyor.'); } }, 5000); }
-      }
+      else { isFirebaseConnected = false; if (!connFailTimer) { setConnDots(''); connFailTimer = setTimeout(() => { if (!isFirebaseConnected) { setConnDots('err'); showConnErr('Sunucuya ulaşılamıyor.'); } }, 5000); } }
     });
   } catch (err) { setConnDots('err'); showConnErr(explainFbError(err)); }
 }
-
-async function retryConnection() {
-  if (!db) return initFirebase();
-  clearTimeout(connFailTimer); connFailTimer = null; setConnDots('');
-  try { db.goOffline(); setTimeout(() => db.goOnline(), 150); await withTimeout(db.ref('_conn_check').once('value'), 6000); toast('Bağlantı sağlandı.', 'ok'); }
-  catch (err) { setConnDots('err'); showConnErr(explainFbError(err)); }
-}
+async function retryConnection() { if (!db) return initFirebase(); clearTimeout(connFailTimer); connFailTimer = null; setConnDots(''); try { db.goOffline(); setTimeout(() => db.goOnline(), 150); await withTimeout(db.ref('_conn_check').once('value'), 6000); toast('Bağlantı sağlandı.', 'ok'); } catch (err) { setConnDots('err'); showConnErr(explainFbError(err)); } }
 document.getElementById('retryConnEntryBtn').onclick = retryConnection;
 document.getElementById('retryConnLobbyBtn').onclick = retryConnection;
 
 const PAWN_COLORS = ['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#f97316'];
 const OFFLINE_CLEANUP_MS = 30000;
-
-function readPermanentUid() {
-  let uid = localStorage.getItem('bizim_ekip_uid');
-  if (!uid) { uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); localStorage.setItem('bizim_ekip_uid', uid); }
-  return uid;
-}
+function readPermanentUid() { let uid = localStorage.getItem('bizim_ekip_uid'); if (!uid) { uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); localStorage.setItem('bizim_ekip_uid', uid); } return uid; }
 let isTestTab = !!sessionStorage.getItem('bizim_ekip_test_uid');
 let myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid();
-
 function getSavedName() { return isTestTab ? (sessionStorage.getItem('bizim_ekip_test_name') || '') : (localStorage.getItem('bizim_ekip_name') || ''); }
 function saveName(name) { if (isTestTab) sessionStorage.setItem('bizim_ekip_test_name', name); else localStorage.setItem('bizim_ekip_name', name); }
 function saveActiveRoom(code) { sessionStorage.setItem('bizim_ekip_active_room', code); if (!isTestTab) localStorage.setItem('bizim_ekip_last_room', code); }
@@ -536,7 +368,7 @@ function getLastRoom() { return sessionStorage.getItem('bizim_ekip_active_room')
 
 let roomCode = null, roomRef = null, roomData = null, connectedRef = null, connectedHandler = null, hasSeenSelf = false;
 let hostCountdownTimer = null, uiTickInterval = null, quizTickInterval = null, cleanupInterval = null;
-let myLocalVoteLock = false, autoVoteResultKey = null, localVoteResultOverrideKey = null, voteAutoFallbackTimer = null, voteAutoHostTimer = null;
+let myLocalVoteLock = false, autoVoteResultKey = null, localVoteResultOverrideKey = null, voteAutoHostTimer = null;
 let diceAnimInterval = null, lastDiceAnimKey = '', activeMoveRunnerId = null, lastObservedMoveId = null, visualPawnOverride = null, rollFinishTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
@@ -545,74 +377,33 @@ if (urlOda) document.getElementById('roomCodeInput').value = urlOda;
 if (getSavedName()) document.getElementById('playerNameInput').value = getSavedName();
 
 function esc(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function toast(msg, type = '') {
-  const el = document.createElement('div');
-  el.className = 'toast ' + type; el.textContent = msg;
-  document.getElementById('toastContainer').appendChild(el);
-  setTimeout(() => el.remove(), 3800);
-}
+function toast(msg, type = '') { const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg; document.getElementById('toastContainer').appendChild(el); setTimeout(() => el.remove(), 3800); }
 function randCode() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 4 }, () => c[Math.floor(Math.random() * c.length)]).join(''); }
 function sortedPlayers(playersObj) { return Object.values(playersObj || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)); }
 function isHost() { return isSoloMode || !!(roomData && roomData.hostId === myId); }
-function showModal(title, bodyHtml, actionsHtml) {
-  const box = document.getElementById('modalBox');
-  box.className = 'modal-box';
-  box.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`;
-  document.getElementById('modalOverlay').classList.remove('hidden');
-}
-function showEventCardModal({ kind, badge, title, text, chipText, chipClass, actionsHtml }) {
-  const box = document.getElementById('modalBox');
-  box.className = 'modal-box event-card';
-  box.innerHTML = `
-    <div class="event-banner ${kind}"><span>${esc(badge)}</span><span>BİZİM EKİP</span></div>
-    <div class="event-body">
-      <div class="event-title">${esc(title)}</div>
-      <div class="event-text">${esc(text)}</div>
-      ${chipText ? `<div class="event-chip ${chipClass || ''}">${esc(chipText)}</div>` : ''}
-      <div class="modal-actions">${actionsHtml}</div>
-    </div>
-  `;
-  document.getElementById('modalOverlay').classList.remove('hidden');
-}
+function showModal(title, bodyHtml, actionsHtml) { const box = document.getElementById('modalBox'); box.className = 'modal-box'; box.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`; document.getElementById('modalOverlay').classList.remove('hidden'); }
+function showEventCardModal({ kind, badge, title, text, chipText, chipClass, actionsHtml }) { const box = document.getElementById('modalBox'); box.className = 'modal-box event-card'; box.innerHTML = `<div class="event-banner ${kind}"><span>${esc(badge)}</span><span>BİZİM EKİP</span></div><div class="event-body"><div class="event-title">${esc(title)}</div><div class="event-text">${esc(text)}</div>${chipText ? `<div class="event-chip ${chipClass || ''}">${esc(chipText)}</div>` : ''}<div class="modal-actions">${actionsHtml}</div></div>`; document.getElementById('modalOverlay').classList.remove('hidden'); }
 function hideModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
 
 const BOARD_TILES = [
-  { id: 0, name: 'Başlangıç', type: 'start', r: 9, c: 11 },
-  { id: 1, name: 'Eskişehir Bağları', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 10 },
-  { id: 2, name: 'Kader', type: 'kader', r: 9, c: 9 },
-  { id: 3, name: 'Battalgazi', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 8 },
-  { id: 4, name: 'Uzun Boylu Adamı Ziyaret', type: 'tax', amount: 150, r: 9, c: 7 },
-  { id: 5, name: 'Tren Garı', type: 'station', price: 200, color: '#64748b', r: 9, c: 6 },
-  { id: 6, name: 'İldem', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 5 },
-  { id: 7, name: 'Beyazşehir', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 4 },
-  { id: 8, name: 'Nasip Kısmet', type: 'nasip', r: 9, c: 3 },
-  { id: 9, name: 'Mimsin', type: 'prop', price: 120, color: '#38bdf8', r: 9, c: 2 },
-  { id: 10, name: 'Komagene', type: 'jail', r: 9, c: 1 },
-  { id: 11, name: 'Hacılar', type: 'prop', price: 140, color: '#ec4899', r: 8, c: 1 },
-  { id: 12, name: 'Hisarcık', type: 'prop', price: 140, color: '#ec4899', r: 7, c: 1 },
-  { id: 13, name: 'Melikgazi Belediyesi', type: 'utility', price: 150, color: '#94a3b8', r: 6, c: 1 },
-  { id: 14, name: 'Kayseri Forum', type: 'prop', price: 160, color: '#ec4899', r: 5, c: 1 },
-  { id: 15, name: 'Ağırnas', type: 'prop', price: 180, color: '#f97316', r: 4, c: 1 },
-  { id: 16, name: 'Havalimanı', type: 'station', price: 200, color: '#64748b', r: 3, c: 1 },
-  { id: 17, name: 'Alparslan', type: 'prop', price: 180, color: '#f97316', r: 2, c: 1 },
-  { id: 18, name: 'Tuna', type: 'prop', price: 200, color: '#f97316', r: 1, c: 1 },
-  { id: 19, name: 'Fevzi Çakmak', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 2 },
-  { id: 20, name: 'Addis Ababa', type: 'pot', r: 1, c: 3 },
-  { id: 21, name: 'Belsin', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 4 },
-  { id: 22, name: 'Esentepe', type: 'prop', price: 240, color: '#ef4444', r: 1, c: 5 },
-  { id: 23, name: 'Anafartalar', type: 'prop', price: 260, color: '#eab308', r: 1, c: 6 },
-  { id: 24, name: 'RHG Enertürk Enerji Stadyumu', type: 'prop', price: 260, color: '#eab308', r: 1, c: 7 },
-  { id: 25, name: 'Erkilet', type: 'utility', price: 150, color: '#94a3b8', r: 1, c: 8 },
-  { id: 26, name: 'Yeşil Mahalle', type: 'prop', price: 280, color: '#eab308', r: 1, c: 9 },
-  { id: 27, name: 'Kayseri Park', type: 'prop', price: 300, color: '#22c55e', r: 1, c: 10 },
-  { id: 28, name: 'Mithat Paşa', type: 'prop', price: 300, color: '#22c55e', r: 1, c: 11 },
-  { id: 29, name: 'Canın Çiğköfte Çekti', type: 'gotojail', r: 2, c: 11 },
-  { id: 30, name: 'Anayurt', type: 'prop', price: 320, color: '#22c55e', r: 3, c: 11 },
-  { id: 31, name: 'Bahçelievler', type: 'prop', price: 350, color: '#3b82f6', r: 4, c: 11 },
-  { id: 32, name: 'Mevlana', type: 'prop', price: 350, color: '#3b82f6', r: 5, c: 11 },
-  { id: 33, name: 'Otogar', type: 'station', price: 200, color: '#64748b', r: 6, c: 11 },
-  { id: 34, name: 'Eğribucak', type: 'prop', price: 380, color: '#8b5cf6', r: 7, c: 11 },
-  { id: 35, name: 'Altınoluk', type: 'prop', price: 400, color: '#8b5cf6', r: 8, c: 11 }
+  { id: 0, name: 'Başlangıç', type: 'start', r: 9, c: 11 }, { id: 1, name: 'Eskişehir Bağları', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 10 },
+  { id: 2, name: 'Kader', type: 'kader', r: 9, c: 9 }, { id: 3, name: 'Battalgazi', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 8 },
+  { id: 4, name: 'Uzun Boylu Adamı Ziyaret', type: 'tax', amount: 150, r: 9, c: 7 }, { id: 5, name: 'Tren Garı', type: 'station', price: 200, color: '#64748b', r: 9, c: 6 },
+  { id: 6, name: 'İldem', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 5 }, { id: 7, name: 'Beyazşehir', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 4 },
+  { id: 8, name: 'Nasip Kısmet', type: 'nasip', r: 9, c: 3 }, { id: 9, name: 'Mimsin', type: 'prop', price: 120, color: '#38bdf8', r: 9, c: 2 },
+  { id: 10, name: 'Komagene', type: 'jail', r: 9, c: 1 }, { id: 11, name: 'Hacılar', type: 'prop', price: 140, color: '#ec4899', r: 8, c: 1 },
+  { id: 12, name: 'Hisarcık', type: 'prop', price: 140, color: '#ec4899', r: 7, c: 1 }, { id: 13, name: 'Melikgazi Belediyesi', type: 'utility', price: 150, color: '#94a3b8', r: 6, c: 1 },
+  { id: 14, name: 'Kayseri Forum', type: 'prop', price: 160, color: '#ec4899', r: 5, c: 1 }, { id: 15, name: 'Ağırnas', type: 'prop', price: 180, color: '#f97316', r: 4, c: 1 },
+  { id: 16, name: 'Havalimanı', type: 'station', price: 200, color: '#64748b', r: 3, c: 1 }, { id: 17, name: 'Alparslan', type: 'prop', price: 180, color: '#f97316', r: 2, c: 1 },
+  { id: 18, name: 'Tuna', type: 'prop', price: 200, color: '#f97316', r: 1, c: 1 }, { id: 19, name: 'Fevzi Çakmak', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 2 },
+  { id: 20, name: 'Addis Ababa', type: 'pot', r: 1, c: 3 }, { id: 21, name: 'Belsin', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 4 },
+  { id: 22, name: 'Esentepe', type: 'prop', price: 240, color: '#ef4444', r: 1, c: 5 }, { id: 23, name: 'Anafartalar', type: 'prop', price: 260, color: '#eab308', r: 1, c: 6 },
+  { id: 24, name: 'RHG Enertürk Enerji Stadyumu', type: 'prop', price: 260, color: '#eab308', r: 1, c: 7 }, { id: 25, name: 'Erkilet', type: 'utility', price: 150, color: '#94a3b8', r: 1, c: 8 },
+  { id: 26, name: 'Yeşil Mahalle', type: 'prop', price: 280, color: '#eab308', r: 1, c: 9 }, { id: 27, name: 'Kayseri Park', type: 'prop', price: 300, color: '#22c55e', r: 1, c: 10 },
+  { id: 28, name: 'Mithat Paşa', type: 'prop', price: 300, color: '#22c55e', r: 1, c: 11 }, { id: 29, name: 'Canın Çiğköfte Çekti', type: 'gotojail', r: 2, c: 11 },
+  { id: 30, name: 'Anayurt', type: 'prop', price: 320, color: '#22c55e', r: 3, c: 11 }, { id: 31, name: 'Bahçelievler', type: 'prop', price: 350, color: '#3b82f6', r: 4, c: 11 },
+  { id: 32, name: 'Mevlana', type: 'prop', price: 350, color: '#3b82f6', r: 5, c: 11 }, { id: 33, name: 'Otogar', type: 'station', price: 200, color: '#64748b', r: 6, c: 11 },
+  { id: 34, name: 'Eğribucak', type: 'prop', price: 380, color: '#8b5cf6', r: 7, c: 11 }, { id: 35, name: 'Altınoluk', type: 'prop', price: 400, color: '#8b5cf6', r: 8, c: 11 }
 ];
 
 const KADER_CARDS = [
@@ -629,26 +420,16 @@ const KADER_CARDS = [
 ];
 
 const NASIP_CARDS = [
-  { id: 1, text: 'Onaylanan 1/20 kartı. +100 TL.', cash: 100 },
-  { id: 2, text: 'Hamdi Koparan’a AGD ödeme yaptı. +150 TL.', cash: 150 },
-  { id: 3, text: 'Başlangıç karesine gittin. +200 TL.', goStart: true, cash: 200 },
-  { id: 4, text: 'Otopark cezası. -100 TL.', cash: -100 },
-  { id: 5, text: 'Batuhan Gümüş, Ashes of Torment’i Steam’de yayınladı. +130 TL.', cash: 130 },
-  { id: 6, text: 'Komagene’den ikram çiğköfte çıktı. +50 TL.', cash: 50 },
-  { id: 7, text: 'Bayramda harçlık toplandı. +120 TL.', cash: 120 },
-  { id: 8, text: 'Montun cebinde nakit bulundu. +100 TL.', cash: 100 },
-  { id: 9, text: 'Eren Gümüş herkese kova waffle ısmarladı. +75 TL.', cash: 75 },
-  { id: 10, text: 'BatuhanMR YouTube gelir payı. +140 TL.', cash: 140 },
-  { id: 11, text: 'AquaPomo erken erişim ödülü. +90 TL.', cash: 90 },
-  { id: 12, text: 'Batuhan Gümüş ev yemeği ikramı. +60 TL.', cash: 60 },
-  { id: 13, text: 'Koparan’tik’te gramofon satışı. +110 TL.', cash: 110 },
-  { id: 14, text: 'Komagene ikramı, cüzdan korundu. +50 TL.', cash: 50 },
-  { id: 15, text: 'Addis Ababa’da kahve kampanyası. +160 TL.', cash: 160 },
-  { id: 16, text: 'Doğukan Doğan kart puanı aktarımı. +120 TL.', cash: 120 },
-  { id: 17, text: 'Komagene özel menü indirimi. +70 TL.', cash: 70 },
-  { id: 18, text: 'Hamdi Koparan kampanya kodu kazancı. +85 TL.', cash: 85 },
-  { id: 19, text: 'Eren Gümüş kupon payı. +95 TL.', cash: 95 },
-  { id: 20, text: 'Kayseri Forum piyango bileti. +200 TL.', cash: 200 }
+  { id: 1, text: 'Onaylanan 1/20 kartı. +100 TL.', cash: 100 }, { id: 2, text: 'Hamdi Koparan’a AGD ödeme yaptı. +150 TL.', cash: 150 },
+  { id: 3, text: 'Başlangıç karesine gittin. +200 TL.', goStart: true, cash: 200 }, { id: 4, text: 'Otopark cezası. -100 TL.', cash: -100 },
+  { id: 5, text: 'Batuhan Gümüş, Ashes of Torment’i Steam’de yayınladı. +130 TL.', cash: 130 }, { id: 6, text: 'Komagene’den ikram çiğköfte çıktı. +50 TL.', cash: 50 },
+  { id: 7, text: 'Bayramda harçlık toplandı. +120 TL.', cash: 120 }, { id: 8, text: 'Montun cebinde nakit bulundu. +100 TL.', cash: 100 },
+  { id: 9, text: 'Eren Gümüş herkese kova waffle ısmarladı. +75 TL.', cash: 75 }, { id: 10, text: 'BatuhanMR YouTube gelir payı. +140 TL.', cash: 140 },
+  { id: 11, text: 'AquaPomo erken erişim ödülü. +90 TL.', cash: 90 }, { id: 12, text: 'Batuhan Gümüş ev yemeği ikramı. +60 TL.', cash: 60 },
+  { id: 13, text: 'Koparan’tik’te gramofon satışı. +110 TL.', cash: 110 }, { id: 14, text: 'Komagene ikramı, cüzdan korundu. +50 TL.', cash: 50 },
+  { id: 15, text: 'Addis Ababa’da kahve kampanyası. +160 TL.', cash: 160 }, { id: 16, text: 'Doğukan Doğan kart puanı aktarımı. +120 TL.', cash: 120 },
+  { id: 17, text: 'Komagene özel menü indirimi. +70 TL.', cash: 70 }, { id: 18, text: 'Hamdi Koparan kampanya kodu kazancı. +85 TL.', cash: 85 },
+  { id: 19, text: 'Eren Gümüş kupon payı. +95 TL.', cash: 95 }, { id: 20, text: 'Kayseri Forum piyango bileti. +200 TL.', cash: 200 }
 ];
 
 const VOTING_BY_CAT = {
@@ -668,60 +449,15 @@ const MEGA_BLIND_RANKING_POOL = [
   { id: "food_1", category: "Gece & Yemek Krizi", question: "Gece 3'te acıktın, ilk ne yersin?", options: ["Kokoreç", "Lahmacun", "İskender", "Bol malzemeli pizza", "Tavuk döner", "Çiğ köfte dürüm", "Sucuk ekmek", "Kıymalı pide", "Tantuni", "Mercimek çorbası", "Islak hamburger", "Soğuk makarna"] },
   { id: "food_2", category: "Gece & Yemek Krizi", question: "Ömrün boyunca tek bir kahvaltılıkla yaşayacaksın:", options: ["Menemen", "Kaşarlı tost", "Simit + peynir", "Sucuklu yumurta", "Su böreği", "Pankek", "Avokadolu ekmek", "Poğaça", "Omlet", "Krep", "Yumurtalı ekmek"] },
   { id: "food_3", category: "Gece & Yemek Krizi", question: "Çayın veya kahvenin yanına en iyi giden tatlı?", options: ["Baklava", "Fırın sütlaç", "Tiramisu", "San Sebastian cheesecake", "Künefe", "Brownie", "Trileçe", "Kazandibi", "Ekler", "Profiterol", "Mozaik pasta"] },
-  { id: "food_4", category: "Gece & Yemek Krizi", question: "Sokak lezzetlerinde zirve hangisi?", options: ["Midye dolma", "Kumru", "Kumpir", "Börekçi kol böreği", "Balık ekmek", "Halka tatlı", "Pilav üstü tavuk", "Söğüş", "Waffle", "Simitçi poğaçası"] },
   { id: "tr_1", category: "Türkiye Günlük Hayat", question: "En çekilmez günlük şehir çilesi?", options: ["Sabah 8 trafiği", "Yağmurda şemsiyesiz kalmak", "Kalabalık otobüste ayakta gitmek", "İnternetin tam maç anında kopması", "Fatura ödeme günü", "Hafta sonu AVM sırası", "Bozulan asansör", "Sıcakta klimanın çalışmaması", "Gürültülü üst komşu", "Kuryenin zili bulamaması"] },
-  { id: "tr_2", category: "Türkiye Günlük Hayat", question: "Türkiye'de bir yaz akşamını en çok ne güzelleştirir?", options: ["Sahilde çay", "Dondurma kuyruğu", "Açık hava sineması", "Mangal kokusu", "Balkonda çekirdek", "Buz gibi karpuz", "Gece yürüyüşü", "Vapur esintisi", "Canlı müzik", "Yazlıkta kart oyunu"] },
-  { id: "tr_3", category: "Türkiye Günlük Hayat", question: "Türk aile evinde duyulabilecek en klasik cümle?", options: ["Üzerine bir şey al", "Ayakkabıları dışarıda çıkar", "Oda yine savaş alanı", "Misafir gelecek toparlan", "Işığı kapat boşa yanmasın", "Ne zaman yatacaksın?", "Dışarıda yemek yeme evde var", "Telefonu elinden bırak", "Bu kadar su içilir mi?", "Çay koydum gel"] },
   { id: "travel_1", category: "Dünya Şehirleri & Seyahat", question: "Tek biletle 1 haftalığına nereye kaçarsın?", options: ["Tokyo", "Roma", "New York", "Lizbon", "Londra", "Paris", "Barcelona", "Amsterdam", "Seul", "Prag", "Viyana", "Singapur"] },
-  { id: "travel_2", category: "Dünya Şehirleri & Seyahat", question: "Uzun uçuşta yanında olmasını en çok isteyeceğin şey?", options: ["Cam kenarı koltuk", "Gürültü önleyici kulaklık", "Boş yan koltuk", "Sınırsız Wi-Fi", "Rahat boyun yastığı", "İyi film arşivi", "Sıcak yemek", "Uyku bandı", "Powerbank", "Bol su"] },
-  { id: "travel_3", category: "Dünya Şehirleri & Seyahat", question: "Tatil planında en çok can sıkan aksilik?", options: ["Uçağın 5 saat rötar yapması", "Valizin kaybolması", "Otelin fotoğraftaki gibi çıkmaması", "Bütün hafta yağmur yağması", "Yanlış tarihli bilet", "Aşırı kalabalık plaj", "Kötü kahvaltı", "Yol tutması", "Güneş yanığı", "Şarj aletini unutmak"] },
   { id: "sport_1", category: "Futbol & Spor", question: "Bir maçı izlerken en çok geren an?", options: ["90+5'te penaltı", "Direkten dönen top", "VAR incelemesi", "Kırmızı kart", "Boş kaleye kaçan gol", "Uzayan uzatma dakikaları", "Sarı kart sınırı", "Yanlış ofsayt kararı", "Kalecinin boşa çıkması", "Taç çizgisinde kavga"] },
-  { id: "sport_2", category: "Futbol & Spor", question: "İzlemekten en çok keyif aldığın spor organizasyonu?", options: ["Dünya Kupası", "Şampiyonlar Ligi", "Olimpiyatlar", "NBA Playoffları", "Formula 1", "Avrupa Şampiyonası", "Wimbledon Tenis", "UFC Gecesi", "EuroLeague Final Four", "Tour de France"] },
-  { id: "sport_3", category: "Futbol & Spor", question: "Halı sahada en sinir bozan oyuncu tipi?", options: ["Hiç pas vermeyen", "Kaleye geçmek istemeyen", "Sürekli hakemlik yapan", "Bütün maç sadece yürüyen", "Her pozisyonda faul isteyen", "Gereksiz sert giren", "Geç gelip ısınmayan", "Pozisyon kaçırınca el kol yapan", "Skoru abartan", "Topu taca diken"] },
   { id: "game_1", category: "Oyun & Dijital Kültür", question: "Gece uykunu en çok bölen dijital tuzak?", options: ["Bir el daha diyip 3 saat oynamak", "Shorts / Reels kaydırmak", "Sabahki güncelleme bekleme", "Yeni çıkan dizi bölümü", "YouTube belgesel zinciri", "Arkadaşlarla sesli sohbet", "Dereceli maç serisi", "İndirim sepeti hazırlamak", "Eski kliplere bakmak", "Wiki'de konudan konuya atlamak"] },
-  { id: "game_2", category: "Oyun & Dijital Kültür", question: "Oyunda en çok sinir bozan durum?", options: ["Anlık ping fırlaması", "Elektriklerin gitmesi", "Save almadan kapanma", "AFK kalan takım arkadaşı", "Son boss'ta tek yemek", "Klavye/mouse pilinin bitmesi", "Büyük dosya indirme hatası", "Hileci rakip", "Hatalı güncelleme", "Sesli sohbette sesin gitmesi"] },
-  { id: "cinema_1", category: "Sinema & Dizi", question: "Tek oturuşta bitirmek isteyeceğin tür?", options: ["Bilim kurgu", "Suç / Gerilim", "Kara komedi", "Mini dizi", "Psikolojik drama", "Aksiyon", "Distopya", "Gizem / Dedektiflik", "Belgesel", "Tarihi dönem"] },
-  { id: "cinema_2", category: "Sinema & Dizi", question: "Sinemada en çok rahatsız eden izleyici tipi?", options: ["Telefon ekranı parlatan", "Sürekli konuşan", "Mısır poşetini bağırtan", "Spoiler veren", "Koltuğu tekmeleyen", "Geç gelip yer arayan", "Alakasız yerde gülen", "Önüne eğilen", "Ayakkabısını çıkaran", "Flaşla story çeken"] },
-  { id: "music_1", category: "Müzik & Pop Kültür", question: "Uzun yolculukta playlist'i kurtaran tarz?", options: ["90'lar Türkçe pop", "Rock klasikleri", "Elektronik / House", "Akustik gece şarkıları", "Hip-Hop / Rap", "Film müzikleri", "Indie alternatif", "Jazz / Lo-fi", "Eski Anadolu rock", "R&B"] },
-  { id: "music_2", category: "Müzik & Pop Kültür", question: "Konserde en çok keyif kaçıran şey?", options: ["Herkesin telefon kaldırması", "Ses sisteminin patlaması", "Aşırı kalabalık giriş", "Yağmur başlaması", "Sahneyi görememek", "Şarkının yarım bırakılması", "Pahalı su/içecek", "Geç başlayan grup", "Kötü dönüş trafiği", "Şarjın bitmesi"] },
   { id: "social_1", category: "İlişkiler & Sosyal", question: "İnsanlardan en hızlı soğutan tavır?", options: ["Mesajlara günler sonra dönmek", "Sürekli bahane üretmek", "Başkasının arkasından konuşmak", "Her şeyi ben bilirim demek", "Sürekli geç kalmak", "Sözünü tutmamak", "Aşırı ego", "Kararsızlık", "Telefondan kopamamak", "Dinlemeyip söz kesmek"] },
-  { id: "social_2", category: "İlişkiler & Sosyal", question: "Arkadaş grubunda en kurtarıcı rol?", options: ["Planı organize eden", "Mekân bulan", "Ortamı güldüren", "Fotoğraf çeken", "Hesabı bölen", "Arabası olan", "Krizi çözen", "Her şeye uyan", "Müzik açan", "Siparişi toplayan"] },
-  { id: "social_3", category: "İlişkiler & Sosyal", question: "İlk buluşmada en çok risk oluşturan konu?", options: ["Eski sevgiliden bahsetmek", "Sadece kendinden konuşmak", "Garsona kaba davranmak", "Hesap gerginliği", "Telefonu kaldırmamak", "Aşırı özel sorular", "Geç kalıp özür dilememek", "Sürekli şikâyet etmek", "Aile baskısı", "Siyaset tartışması"] },
-  { id: "history_1", category: "Tarih & Bilim", question: "Keşke o ana ışınlanıp izleseydim dediğin olay?", options: ["Ay'a ilk iniş", "Matbaanın icadı", "Antik Mısır piramit yapımı", "İlk uçuş", "Rönesans dönemi", "İnternetin ilk günü", "Elektriğin keşfi", "Dinozorlar çağı", "Uzay istasyonu", "İstanbul'un fethi"] },
-  { id: "history_2", category: "Tarih & Bilim", question: "İnsanlığın en büyük icadı hangisi?", options: ["Elektrik", "İnternet", "Antibiyotik", "Tekerlek", "Matbaa", "Uçak", "Buzdolabı", "Akıllı telefon", "Pusula", "Güneş paneli"] },
-  { id: "life_1", category: "Hayat & Kararlar", question: "5 yıl ıssız adada hayatta kalmak için ilk seçeceğin?", options: ["Çakmak", "Su arıtma filtresi", "Çok amaçlı bıçak", "Sağlam halat", "Pusula", "İlk yardım çantası", "Güneş enerjili fener", "Çadır", "Olta takımı", "Metal tencere"] },
-  { id: "life_2", category: "Hayat & Kararlar", question: "Sabah alarmı çalınca en tehlikeli refleks?", options: ["5 dakika daha demek", "Telefonu tamamen kapatmak", "Sosyal medyaya dalmak", "Kalkmadan tavana bakmak", "Alarmı sessize almak", "Soğuk suyla yüz yıkamamak", "Tekrar yorganı çekmek", "Geç kalma hesabı yapmak", "Sürekli ertele tuşu", "Kahveyi unutmak"] },
-  { id: "absurd_1", category: "Süper Güçler & Absürt", question: "Tek bir süper güç seçme hakkın olsa?", options: ["Işınlanma", "Görünmezlik", "Zamanı durdurma", "Zihin okuma", "Uçmak", "Tüm dilleri bilmek", "Geleceği 10 saniye görmek", "Hiç yorulmamak", "Sınırsız hafıza", "Hayvanlarla konuşmak"] },
-  { id: "absurd_2", category: "Süper Güçler & Absürt", question: "Zombi istilasında ilk gün kurtulmak için kritik şey?", options: ["Sessiz ayakkabı", "Dolu araba deposu", "Sağlam sırt çantası", "Telsiz", "Konserve stok", "Yüksek katlı bina", "El feneri + pil", "İlk yardım kiti", "Harita", "İyi kondisyon"] },
-  { id: "work_1", category: "İş, Okul & Üretkenlik", question: "Çalışma/ders moduna girerken en çok odak bozan şey?", options: ["Telefon bildirimleri", "Gereksiz toplantılar", "Yavaş bilgisayar", "Gürültülü ortam", "Açlık hissi", "Uykusuzluk", "Dağınık masa", "Anlık mesajlaşmalar", "Şarkı seçmeye dalmak", "40 açık sekme"] },
-  { id: "work_2", category: "İş, Okul & Üretkenlik", question: "Bir sunum veya toplantıda en kurtarıcı cümle?", options: ["Ekranımı görebiliyor musunuz?", "Buna sonra detaylı dönelim", "Sesim geliyor mu?", "Aslında tam buna gelecektim", "Özetle aynı noktadayız", "Notumu aldım", "Sonraki slayta geçelim", "Ufak bir bağlantı sorunu", "Harika bir soru", "Yazılı iletelim"] },
-  { id: "tech_1", category: "Teknoloji & Gelecek", question: "Hayattan tamamen çıksa en çok zorlayacak teknoloji?", options: ["Harita / GPS", "Anlık mesajlaşma", "Bankacılık uygulaması", "Arama motoru", "Bluetooth kulaklık", "Bulut depolama", "Video platformları", "Mobil internet", "Şifre yöneticisi", "QR ödeme"] },
-  { id: "tech_2", category: "Teknoloji & Gelecek", question: "Telefonun şarjı %2'ye düştüğünde en çok panik yaptıran durum?", options: ["Bilmediğin yerde yol aramak", "Bilet / QR kod göstermek", "Önemli mesaj beklemek", "Uçağa/otobüse binmek", "Arkadaşlarla buluşmak", "Ödeme yapmak", "Taksi çağırmak", "Alarm kurmamış olmak", "Görüşmeye bağlanmak", "Anahtarı unutmak"] },
-  { id: "money_1", category: "Alışveriş & Para", question: "Pişman etmeyen en iyi harcama kalemi?", options: ["Rahat ayakkabı", "İyi bir yatak", "Kaliteli kulaklık", "Seyahat bileti", "Sevdiğin bir yemek", "Hızlı şarj aleti", "Ergonomik sandalye", "Sıcak bir mont", "Kahve makinesi", "Kitap / kurs"] },
-  { id: "money_2", category: "Alışveriş & Para", question: "İnsanların en sık pişman olduğu alışveriş?", options: ["Bir kere giyilen kıyafet", "Ucuz ama bozulan alet", "Açken alınan abur cubur", "Kullanılmayan spor aleti", "İndirimde alınan gereksiz şey", "Yanlış numara ayakkabı", "Unutulan abonelikler", "Pahalı ama tatsız mekan", "Stoklanan kozmetik", "Kargo için eklenen ürün"] },
-  { id: "nature_1", category: "Doğa, Mevsim & Atmosfer", question: "Hangi hava ve ortam ikilisi seni anında sıfırlar?", options: ["Yağmur sesi + cam kenarı", "Karlı sabah + sıcak çay", "Deniz kenarı + gün batımı", "Orman yürüyüşü", "Serin yaz gecesi", "Güneşli pazar kahvaltısı", "Sisli dağ yolu", "Rüzgarlı sahil", "Sonbahar parkı", "Çöl gecesi"] },
-  { id: "taste_1", category: "Mini İkilemler & Zevkler", question: "Bir evde olmazsa olmaz konfor detayı?", options: ["Hızlı internet", "Sıcak su ve iyi duş", "Büyük ve rahat kanepe", "İyi yalıtım", "Doğal güneş ışığı", "Balkon veya teras", "Düzenli mutfak", "Klima dengesi", "Yeterli priz", "Karanlık uyku perdesi"] },
-  { id: "nostalgia_1", category: "Türkiye Nostaljisi", question: "Çocukluk pazarlarının en özlenen detayı hangisi?", options: ["CRT TV çizgi film kuşağı", "Kaset doldurtma listesi", "Saklambaç ve körebe", "Atari salonu jetonu", "Cips tasosu", "CD'den oyun kurma", "Veresiye defteri", "Sokak macuncusu", "Eski ansiklopediler", "Dolaşan kulaklık", "Kale direği çantalar"] },
-  { id: "nostalgia_2", category: "Türkiye Nostaljisi", question: "Okul dönüşü en mutlu eden sahne hangisi?", options: ["Çantayı kapıya atmak", "Ekmek arası salça-yağ", "Yağmurda teneffüs", "Yeni defter kokusu", "Karne günü kahvesi", "Yaz tatili son gün", "Kantin tostunun kenarı", "Sıraya yazılmamak", "Harita metodu defteri", "Sınıfça maç", "Ödev iptali"] },
-  { id: "nostalgia_3", category: "Türkiye Nostaljisi", question: "Eski internet kafelerin en ikonik anı?", options: ["Masa 12 süre uyarısı", "Kopuk kulaklık süngeri", "LAN party bağırmaları", "Winamp skin", "Flash bellek virüsü", "Arkaya çökme", "Cipsli klavye", "Gece paketi sabahı", "MSN titreşimi", "İndirme %99'da kalma"] },
-  { id: "world_cuisine_1", category: "Dünya Mutfağı", question: "Tek bir ülkenin mutfağını ömür boyu seçsen hangisi?", options: ["İtalyan", "Japon", "Meksika", "Tayland", "Fransız", "İspanyol", "Çin", "Kore", "Hint", "Lübnan / Levant", "Yunan"] },
-  { id: "world_cuisine_2", category: "Dünya Mutfağı", question: "Dünya sokak yemeklerinden gece yarısı en çok açan hangisi?", options: ["Takoyaki", "Street taco", "Banh mi", "Neapolitan pizza dilimi", "Falafel dürüm", "Gyoza", "Churros + çikolata", "Empanada", "Bao bun", "Pretzel", "Arepa"] },
-  { id: "world_cuisine_3", category: "Dünya Mutfağı", question: "İlk kez denediğinde beklentini en çok aşan lezzet?", options: ["Gerçek ramen", "Odun fırını pizza", "Taze guacamole", "Matcha tatlısı", "Kore çıtır tavuk", "Fransız makaron", "Acılı Thai erişte", "Elmalı strudel", "İspanyol churros", "Sarımsaklı soslu tavuk"] },
-  { id: "scifi_1", category: "Bilim Kurgu & Uzay", question: "İlk insanlı koloni nereye kurulsa en havalı olur?", options: ["Mars krater üssü", "Ay'ın karanlık yüzü", "Europa uydusu", "Satürn yörüngesi", "Yüksek irtifa balon şehri", "Okyanus altı kubbesi", "Asteroit madeni", "Yörünge asansörü", "Kutup sığınağı", "Güneş gözlem uydusu"] },
-  { id: "scifi_2", category: "Bilim Kurgu & Uzay", question: "Uzay yolculuğunda en kritik sistem hangisi?", options: ["Oksijen geri dönüşümü", "Radyasyon kalkanı", "Yapay yerçekimi", "Işık hızına yakın motor", "Tamir robotu", "Uyku kapsülü", "Kuantum iletişim", "Su arıtma çekirdeği", "Navigasyon yapay zekâsı", "Kaçış kapsülü"] },
-  { id: "arch_1", category: "Mimari & Mekân Estetiği", question: "İçinde bir hafta yaşamak isteyeceğin yapı tarzı?", options: ["Cam cepheli orman evi", "Brütalist beton loft", "Tarihi taş konak", "Japon ahşap ev", "Akdeniz beyaz villası", "Kütüphane daire", "Deniz feneri", "İskandinav kabini", "Çatı katı stüdyosu", "Avlulu ev"] },
-  { id: "career_1", category: "Meslekler & Roller", question: "Bir günlüğüne denemek isteyeceğin iş?", options: ["Film yönetmeni", "Gezi fotoğrafçısı", "Mutfak şefi", "F1 mühendisi", "Radyo programcısı", "Müze küratörü", "Oyun tasarımcısı", "Pilot", "Ses mühendisi", "Kitap editörü"] },
-  { id: "hacks_1", category: "Günlük Hileler & Konfor", question: "Hayatı en çok kolaylaştıran küçük detay?", options: ["Uzun şarj kablosu", "Otomatik karanlık mod", "Sesli not çevirisi", "Tek tuş kopyala-yapıştır", "Hızlı ısıtma", "Anahtarsız kilit", "Akıllı alarm erteleme", "Bulut sekme senkronu", "Gürültü filtreli mikrofon", "Tek tık iade"] }
+  { id: "absurd_1", category: "Süper Güçler & Absürt", question: "Tek bir süper güç seçme hakkın olsa?", options: ["Işınlanma", "Görünmezlik", "Zamanı durdurma", "Zihin okuma", "Uçmak", "Tüm dilleri bilmek", "Geleceği 10 saniye görmek", "Hiç yorulmamak", "Sınırsız hafıza", "Hayvanlarla konuşmak"] }
 ];
 
-function shuffleArr(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
+function shuffleArr(arr) { const copy = [...arr]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
 function pickBlindRankingRound(usedQuestionIds = [], usedOptionKeys = [], recentCategories = []) {
   const notUsed = MEGA_BLIND_RANKING_POOL.filter(q => !usedQuestionIds.includes(q.id));
   const basePool = notUsed.length > 0 ? notUsed : MEGA_BLIND_RANKING_POOL;
@@ -731,60 +467,36 @@ function pickBlindRankingRound(usedQuestionIds = [], usedOptionKeys = [], recent
   const freshOpts = chosen.options.filter(o => !usedOptionKeys.includes(`${chosen.id}:${o}`));
   const seenOpts = chosen.options.filter(o => usedOptionKeys.includes(`${chosen.id}:${o}`));
   const deck = [...shuffleArr(freshOpts), ...shuffleArr(seenOpts)].slice(0, 5);
-  return {
-    questionId: chosen.id, category: chosen.category, question: chosen.question,
-    deck, currentIndex: 0, slots: { 1: null, 2: null, 3: null, 4: null, 5: null }, status: 'playing'
-  };
+  return { questionId: chosen.id, category: chosen.category, question: chosen.question, deck, currentIndex: 0, slots: { 1: null, 2: null, 3: null, 4: null, 5: null }, status: 'playing' };
 }
 
-function saveGameState(nextGs) {
-  if (isSoloMode) { roomData.gameState = nextGs; renderAll(); return Promise.resolve(); }
-  if (!roomRef) return Promise.resolve();
-  return roomRef.child('gameState').set(nextGs).catch(err => toast(explainFbError(err), 'err'));
-}
-function updateGameState(patch) {
-  if (isSoloMode) { roomData.gameState = { ...(roomData.gameState || {}), ...patch }; renderAll(); return Promise.resolve(); }
-  if (!roomRef) return Promise.resolve();
-  return roomRef.child('gameState').update(patch).catch(err => toast(explainFbError(err), 'err'));
+function saveGameState(nextGs) { if (isSoloMode) { roomData.gameState = nextGs; renderAll(); return Promise.resolve(); } if (!roomRef) return Promise.resolve(); return roomRef.child('gameState').set(nextGs).catch(err => toast(explainFbError(err), 'err')); }
+function updateGameState(patch) { if (isSoloMode) { roomData.gameState = { ...(roomData.gameState || {}), ...patch }; renderAll(); return Promise.resolve(); } if (!roomRef) return Promise.resolve(); return roomRef.child('gameState').update(patch).catch(err => toast(explainFbError(err), 'err')); }
+function setGameSubpath(subpath, val) {
+  if (isSoloMode) { const parts = subpath.split('/'); let cur = roomData.gameState; for (let i = 0; i < parts.length - 1; i++) { cur[parts[i]] = cur[parts[i]] || {}; cur = cur[parts[i]]; } cur[parts[parts.length - 1]] = val; renderAll(); return Promise.resolve(); }
+  if (!roomRef) return Promise.resolve(); return roomRef.child('gameState/' + subpath).set(val).catch(err => toast(explainFbError(err), 'err'));
 }
 
 function enterSoloSandbox() {
-  isSoloMode = true;
-  if (roomRef) { roomRef.off(); roomRef = null; }
-  const soloPlayers = {
-    solo_1: { id: 'solo_1', name: 'Test 1 (Sen)', color: PAWN_COLORS[0], ready: true, online: true, joinedAt: 1 },
-    solo_2: { id: 'solo_2', name: 'Test 2 (Bot)', color: PAWN_COLORS[1], ready: true, online: true, joinedAt: 2 },
-    solo_3: { id: 'solo_3', name: 'Test 3 (Bot)', color: PAWN_COLORS[2], ready: true, online: true, joinedAt: 3 },
-    solo_4: { id: 'solo_4', name: 'Test 4 (Bot)', color: PAWN_COLORS[3], ready: true, online: true, joinedAt: 4 }
-  };
+  isSoloMode = true; if (roomRef) { roomRef.off(); roomRef = null; }
+  const soloPlayers = { solo_1: { id: 'solo_1', name: 'Test 1 (Sen)', color: PAWN_COLORS[0], ready: true, online: true, joinedAt: 1 }, solo_2: { id: 'solo_2', name: 'Test 2 (Bot)', color: PAWN_COLORS[1], ready: true, online: true, joinedAt: 2 }, solo_3: { id: 'solo_3', name: 'Test 3 (Bot)', color: PAWN_COLORS[2], ready: true, online: true, joinedAt: 3 }, solo_4: { id: 'solo_4', name: 'Test 4 (Bot)', color: PAWN_COLORS[3], ready: true, online: true, joinedAt: 4 } };
   myId = 'solo_1'; roomCode = 'SOLO';
-  roomData = { code: 'SOLO', hostId: 'solo_1', phase: 'playing', selectedGame: 'blindRanking', settings: { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 }, players: soloPlayers, gameState: null };
+  roomData = { code: 'SOLO', hostId: 'solo_1', phase: 'playing', selectedGame: 'monopoly', settings: { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 }, players: soloPlayers, gameState: null };
   const actorSel = document.getElementById('soloActorSelect');
   actorSel.innerHTML = Object.values(soloPlayers).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-  actorSel.value = myId;
-  actorSel.onchange = e => { myId = e.target.value; renderAll(); };
+  actorSel.value = myId; actorSel.onchange = e => { myId = e.target.value; renderAll(); };
   document.getElementById('soloBar').classList.remove('hidden');
-  document.getElementById('soloGameSelect').value = 'blindRanking';
-  startSelectedGame('blindRanking');
-  toast('Solo Test Alanı aktif (yalnızca sende).', 'ok');
+  document.getElementById('soloGameSelect').value = 'monopoly';
+  startSelectedGame('monopoly'); toast('Solo Test Alanı aktif.', 'ok');
 }
 
 document.getElementById('openSoloBtn').onclick = () => {
   const savedHash = localStorage.getItem(SOLO_PIN_KEY);
-  if (!savedHash) {
-    const pin = prompt('Solo Test Alanı için ilk kez özel PIN belirle (en az 4 karakter):');
-    if (!pin || pin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err');
-    localStorage.setItem(SOLO_PIN_KEY, simpleHash(pin.trim()));
-    toast('Özel PIN kaydedildi.', 'ok'); enterSoloSandbox();
-  } else {
-    const pin = prompt('Solo Test Alanı PIN:');
-    if (!pin) return;
-    if (simpleHash(pin.trim()) !== savedHash) return toast('Hatalı PIN! Bu alana sadece sahibi girebilir.', 'err');
-    enterSoloSandbox();
-  }
+  if (!savedHash) { const pin = prompt('Solo Test Alanı PIN belirle (min 4):'); if (!pin || pin.trim().length < 4) return toast('En az 4 karakter.', 'err'); localStorage.setItem(SOLO_PIN_KEY, simpleHash(pin.trim())); enterSoloSandbox(); }
+  else { const pin = prompt('Solo Test Alanı PIN:'); if (!pin) return; if (simpleHash(pin.trim()) !== savedHash) return toast('Hatalı PIN!', 'err'); enterSoloSandbox(); }
 };
 document.getElementById('soloStartGameBtn').onclick = () => { const g = document.getElementById('soloGameSelect').value; roomData.selectedGame = g; startSelectedGame(g); };
-document.getElementById('soloResetPinBtn').onclick = () => { const newPin = prompt('Yeni PIN belirle (en az 4 karakter):'); if (!newPin || newPin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err'); localStorage.setItem(SOLO_PIN_KEY, simpleHash(newPin.trim())); toast('PIN güncellendi.', 'ok'); };
+document.getElementById('soloResetPinBtn').onclick = () => { const newPin = prompt('Yeni PIN (min 4):'); if (!newPin || newPin.trim().length < 4) return toast('En az 4 karakter.', 'err'); localStorage.setItem(SOLO_PIN_KEY, simpleHash(newPin.trim())); toast('PIN güncellendi.', 'ok'); };
 document.getElementById('soloExitBtn').onclick = () => { isSoloMode = false; myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid(); document.getElementById('soloBar').classList.add('hidden'); leaveRoomLocal('Solo Test Alanından çıkıldı.', false); };
 
 function attachRoomListeners(code, name, color) {
@@ -804,10 +516,8 @@ function attachRoomListeners(code, name, color) {
   };
   connectedRef.on('value', connectedHandler);
   roomRef.on('value', snap => {
-    const val = snap.val();
-    if (!val) return leaveRoomLocal('Oda kapandı.', true);
-    if (val.players && val.players[myId]) hasSeenSelf = true;
-    else if (hasSeenSelf) return leaveRoomLocal('Odadan çıkarıldın.', true);
+    const val = snap.val(); if (!val) return leaveRoomLocal('Oda kapandı.', true);
+    if (val.players && val.players[myId]) hasSeenSelf = true; else if (hasSeenSelf) return leaveRoomLocal('Odadan çıkarıldın.', true);
     roomData = val; ensureHostAlive(); renderAll();
   }, err => { showConnErr(explainFbError(err)); toast(explainFbError(err), 'err'); });
   clearInterval(cleanupInterval); cleanupInterval = setInterval(cleanupGhostPlayers, 5000);
@@ -837,17 +547,9 @@ async function joinOrReconnectRoom(code, name, isAuto = false) {
   const ref = db.ref('rooms/' + code + '/players/' + myId);
   if (existingMe) await withTimeout(ref.update({ id: myId, name: name || existingMe.name, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP }), 9000);
   else await withTimeout(ref.set({ id: myId, name, color: playerColor, ready: false, online: true, joinedAt: firebase.database.ServerValue.TIMESTAMP, lastSeen: firebase.database.ServerValue.TIMESTAMP }), 9000);
-  attachRoomListeners(code, name || existingMe?.name, playerColor);
-  return true;
+  attachRoomListeners(code, name || existingMe?.name, playerColor); return true;
 }
-
-async function tryAutoRejoinOnLoad() {
-  if (!db) return;
-  const savedName = getSavedName(), lastRoom = getLastRoom();
-  const targetRoom = (urlOda && lastRoom && urlOda === lastRoom) ? urlOda : (!urlOda && lastRoom ? lastRoom : null);
-  if (!targetRoom || !savedName) return;
-  try { await joinOrReconnectRoom(targetRoom, savedName, true); } catch (_) {}
-}
+async function tryAutoRejoinOnLoad() { if (!db) return; const savedName = getSavedName(), lastRoom = getLastRoom(); const targetRoom = (urlOda && lastRoom && urlOda === lastRoom) ? urlOda : (!urlOda && lastRoom ? lastRoom : null); if (!targetRoom || !savedName) return; try { await joinOrReconnectRoom(targetRoom, savedName, true); } catch (_) {} }
 
 document.getElementById('createRoomBtn').onclick = async () => {
   if (!db) return showConnErr('Firebase başlatılamadı.');
@@ -881,22 +583,16 @@ function leaveRoomLocal(msg, forgetRoom = false) {
   if (forgetRoom) { clearActiveRoom(); history.replaceState(null, '', location.pathname); }
   roomRef = null; roomCode = null; roomData = null; hasSeenSelf = false; hideModal();
   const qv = document.getElementById('quizView'); if (qv) qv.dataset.writeForm = '';
-  document.getElementById('entryScreen').classList.remove('hidden');
-  document.getElementById('lobbyScreen').classList.add('hidden');
-  document.getElementById('gameShell').classList.add('hidden');
+  document.getElementById('entryScreen').classList.remove('hidden'); document.getElementById('lobbyScreen').classList.add('hidden'); document.getElementById('gameShell').classList.add('hidden');
   if (msg) toast(msg);
 }
 
-document.getElementById('leaveRoomBtn').onclick = () => { if (roomRef) roomRef.child('players/' + myId).remove().catch(() => {}); leaveRoomLocal('Odadan ayrıldın.', true); };
-document.getElementById('copyInviteBtn').onclick = () => { const link = location.origin + location.pathname + '?oda=' + roomCode; navigator.clipboard?.writeText(link).then(() => toast('Link kopyalandı.', 'ok')).catch(() => toast(link)); };
-document.getElementById('backToLobbyBtn').onclick = () => {
-  if (isSoloMode) return toast('Solo Test Alanında üst çubuktan mod değiştirebilirsin.');
-  if (!isHost() || !roomRef) return;
-  resetVotingUiState();
-  const updates = { phase: 'lobby', countdownEnd: null, gameState: null };
-  Object.keys(roomData?.players || {}).forEach(pid => { updates[`players/${pid}/ready`] = false; });
-  roomRef.update(updates).catch(() => {}); hideModal();
+document.getElementById('leaveRoomBtn').onclick = () => {
+  if (roomRef) { const remaining = Object.keys(roomData?.players || {}).filter(id => id !== myId); if (remaining.length === 0) roomRef.remove().catch(() => {}); else roomRef.child('players/' + myId).remove().catch(() => {}); }
+  leaveRoomLocal('Odadan ayrıldın.', true);
 };
+document.getElementById('copyInviteBtn').onclick = () => { const link = location.origin + location.pathname + '?oda=' + roomCode; navigator.clipboard?.writeText(link).then(() => toast('Link kopyalandı.', 'ok')).catch(() => toast(link)); };
+document.getElementById('backToLobbyBtn').onclick = () => { if (isSoloMode) return toast('Solo Test Alanında üst çubuktan mod değiştirebilirsin.'); if (!isHost() || !roomRef) return; resetVotingUiState(); const updates = { phase: 'lobby', countdownEnd: null, gameState: null }; Object.keys(roomData?.players || {}).forEach(pid => { updates[`players/${pid}/ready`] = false; }); roomRef.update(updates).catch(() => {}); hideModal(); };
 document.getElementById('resetGameBtn').onclick = () => { if (!isHost()) return; resetVotingUiState(); startSelectedGame(); hideModal(); };
 document.querySelectorAll('#gameSelector .game-card').forEach(btn => { btn.onclick = () => { if (!isHost() || !roomRef) return; roomRef.update({ selectedGame: btn.dataset.game, countdownEnd: null }).catch(() => {}); }; });
 document.getElementById('readyToggleBtn').onclick = () => { const me = roomData?.players?.[myId]; if (me && roomRef) roomRef.child(`players/${myId}/ready`).set(!me.ready).catch(() => {}); };
@@ -904,47 +600,24 @@ document.getElementById('readyToggleBtn').onclick = () => { const me = roomData?
 function renderAll() {
   if (!roomData) return;
   document.getElementById('entryScreen').classList.add('hidden');
-  if (roomData.phase === 'playing') {
-    clearTimeout(hostCountdownTimer); clearInterval(uiTickInterval);
-    document.getElementById('lobbyScreen').classList.add('hidden');
-    document.getElementById('gameShell').classList.remove('hidden');
-    renderGameShell();
-  } else {
-    resetVotingUiState(); clearInterval(quizTickInterval); clearTimeout(rollFinishTimer);
-    stopDiceAnim(); activeMoveRunnerId = null; visualPawnOverride = null; hideModal();
-    const qv = document.getElementById('quizView'); if (qv) qv.dataset.writeForm = '';
-    document.getElementById('gameShell').classList.add('hidden');
-    document.getElementById('lobbyScreen').classList.remove('hidden');
-    renderLobby();
-  }
+  if (roomData.phase === 'playing') { clearTimeout(hostCountdownTimer); clearInterval(uiTickInterval); document.getElementById('lobbyScreen').classList.add('hidden'); document.getElementById('gameShell').classList.remove('hidden'); renderGameShell(); }
+  else { resetVotingUiState(); clearInterval(quizTickInterval); clearTimeout(rollFinishTimer); stopDiceAnim(); activeMoveRunnerId = null; visualPawnOverride = null; hideModal(); const qv = document.getElementById('quizView'); if (qv) qv.dataset.writeForm = ''; document.getElementById('gameShell').classList.add('hidden'); document.getElementById('lobbyScreen').classList.remove('hidden'); renderLobby(); }
 }
 
 function renderLobby() {
   const list = sortedPlayers(roomData.players), selected = roomData.selectedGame || 'monopoly', host = isHost();
   const readyCount = list.filter(p => p.ready && p.online !== false).length;
-  document.getElementById('lobbyRoomCode').textContent = roomData.code;
-  document.getElementById('readyCounter').textContent = `${readyCount}/${list.length}`;
-  document.getElementById('hostSelectHint').textContent = host ? 'Yönetici' : '';
+  document.getElementById('lobbyRoomCode').textContent = roomData.code; document.getElementById('readyCounter').textContent = `${readyCount}/${list.length}`; document.getElementById('hostSelectHint').textContent = host ? 'Yönetici' : '';
   document.querySelectorAll('#gameSelector .game-card').forEach(card => { card.classList.toggle('selected', card.dataset.game === selected); card.classList.toggle('locked', !host); });
-
-  const settingsEl = document.getElementById('lobbySettings');
-  const st = roomData.settings || { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 };
-  if (selected === 'voting') {
-    settingsEl.innerHTML = `<label>Kategori <select id="setVoteCat" ${host?'':'disabled'}><option value="ALL">Tümü</option>${Object.keys(VOTING_BY_CAT).map(c => `<option value="${esc(c)}" ${st.voteCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Soru <select id="setVoteRounds" ${host?'':'disabled'}>${[5,8,10,12,15,20,30].map(n => `<option value="${n}" ${(st.voteRounds||10)==n?'selected':''}>${n}</option>`).join('')}</select></label>`;
-    if (host) { document.getElementById('setVoteCat').onchange = e => roomRef.child('settings/voteCat').set(e.target.value); document.getElementById('setVoteRounds').onchange = e => roomRef.child('settings/voteRounds').set(+e.target.value); }
-  } else if (selected === 'quiz') {
-    settingsEl.innerHTML = `<label>Soru/kişi <select id="setQuizCount" ${host?'':'disabled'}>${[2,3,4,5].map(n => `<option value="${n}" ${(st.quizPerPlayer||2)==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Süre <select id="setQuizTime" ${host?'':'disabled'}>${[15,20,25,35].map(n => `<option value="${n}" ${(st.quizTime||25)==n?'selected':''}>${n} sn</option>`).join('')}</select></label>`;
-    if (host) { document.getElementById('setQuizCount').onchange = e => roomRef.child('settings/quizPerPlayer').set(+e.target.value); document.getElementById('setQuizTime').onchange = e => roomRef.child('settings/quizTime').set(+e.target.value); }
-  } else if (selected === 'blindRanking') {
-    settingsEl.innerHTML = `<span>Her oyuncuya farklı soru &amp; 5 rastgele seçenek</span><span>•</span><span>Puan/joker yok</span>`;
-  } else {
-    settingsEl.innerHTML = `<span>1.500 TL başlangıç</span><span>•</span><span>Komagene 100 TL / 3 tur</span>`;
-  }
+  const settingsEl = document.getElementById('lobbySettings'), st = roomData.settings || { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 };
+  if (selected === 'voting') { settingsEl.innerHTML = `<label>Kategori <select id="setVoteCat" ${host?'':'disabled'}><option value="ALL">Tümü</option>${Object.keys(VOTING_BY_CAT).map(c => `<option value="${esc(c)}" ${st.voteCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Soru <select id="setVoteRounds" ${host?'':'disabled'}>${[5,8,10,12,15,20,30].map(n => `<option value="${n}" ${(st.voteRounds||10)==n?'selected':''}>${n}</option>`).join('')}</select></label>`; if (host) { document.getElementById('setVoteCat').onchange = e => roomRef.child('settings/voteCat').set(e.target.value); document.getElementById('setVoteRounds').onchange = e => roomRef.child('settings/voteRounds').set(+e.target.value); } }
+  else if (selected === 'quiz') { settingsEl.innerHTML = `<label>Soru/kişi <select id="setQuizCount" ${host?'':'disabled'}>${[2,3,4,5].map(n => `<option value="${n}" ${(st.quizPerPlayer||2)==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Süre <select id="setQuizTime" ${host?'':'disabled'}>${[15,20,25,35].map(n => `<option value="${n}" ${(st.quizTime||25)==n?'selected':''}>${n} sn</option>`).join('')}</select></label>`; if (host) { document.getElementById('setQuizCount').onchange = e => roomRef.child('settings/quizPerPlayer').set(+e.target.value); document.getElementById('setQuizTime').onchange = e => roomRef.child('settings/quizTime').set(+e.target.value); } }
+  else if (selected === 'blindRanking') settingsEl.innerHTML = `<span>Her oyuncuya farklı soru &amp; 5 rastgele seçenek</span><span>•</span><span>Puan/joker yok</span>`;
+  else settingsEl.innerHTML = `<span>1.500 TL</span><span>•</span><span>Komagene 100 TL / 3 tur</span><span>•</span><span>Devralmada ev/otel yıkılır</span>`;
 
   document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.ready&&p.online!==false?'is-ready':''} ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>`:''}</div></div>`).join('');
   const me = roomData.players?.[myId], rBtn = document.getElementById('readyToggleBtn');
   rBtn.textContent = me?.ready ? 'Hazırı İptal Et' : 'Hazır'; rBtn.className = me?.ready ? 'btn btn-lg' : 'btn btn-primary btn-lg';
-
   const allReady = list.length >= 2 && list.every(p => p.ready && p.online !== false), banner = document.getElementById('countdownBanner');
   if (host) { if (allReady && !roomData.countdownEnd) roomRef.child('countdownEnd').set(serverNow() + 3000); else if (!allReady && roomData.countdownEnd) { roomRef.child('countdownEnd').set(null); clearTimeout(hostCountdownTimer); } }
   clearInterval(uiTickInterval);
@@ -955,25 +628,15 @@ function renderLobby() {
     if (host) { clearTimeout(hostCountdownTimer); hostCountdownTimer = setTimeout(() => { if (roomData?.phase === 'lobby') startSelectedGame(); }, Math.max(0, roomData.countdownEnd - serverNow())); }
   } else { banner.classList.add('hidden'); clearTimeout(hostCountdownTimer); }
 }
-
 window.kickPlayer = (pid) => { if (isHost() && roomRef) roomRef.child('players/' + pid).remove(); };
 
 function startSelectedGame(overrideGame) {
-  const game = overrideGame || roomData.selectedGame || 'monopoly';
-  const list = sortedPlayers(roomData.players); if (!list.length) return;
+  const game = overrideGame || roomData.selectedGame || 'monopoly', list = sortedPlayers(roomData.players); if (!list.length) return;
   const st = roomData.settings || {}; let gameState = null;
-
-  if (game === 'monopoly') {
-    gameState = { type: 'monopoly', players: list.map(p => ({ id: p.id, name: p.name, color: p.color, pos: 0, money: 1500, inJail: false, jailTurns: 0, bankrupt: false })), turnIndex: 0, ownership: {}, pot: 0, dice: [1, 1], rollSeq: 0, rolling: false, moving: false, moveToken: null, doublesCount: 0, awaitingAction: null, jailPaidThisTurn: false, lastLog: ['Oyun başladı.'], winnerId: null };
-  } else if (game === 'voting') {
-    const src = (st.voteCat || 'ALL') === 'ALL' ? VOTING_ALL : (VOTING_BY_CAT[st.voteCat] || []).map(text => ({ cat: st.voteCat, text }));
-    gameState = { type: 'voting', questions: [...src].sort(() => Math.random() - 0.5).slice(0, Math.min(src.length, st.voteRounds || 10)), qIndex: 0, votes: {}, phase: 'vote', showChart: false, resultAt: null, participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })) };
-  } else if (game === 'blindRanking') {
-    const firstRound = pickBlindRankingRound([], [], []);
-    gameState = { type: 'blindRanking', participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), activePlayerIndex: 0, usedQuestionIds: [firstRound.questionId], usedOptionKeys: firstRound.deck.map(o => `${firstRound.questionId}:${o}`), recentCategories: [firstRound.category], round: firstRound };
-  } else {
-    gameState = { type: 'quiz', phase: 'write', perPlayer: st.quizPerPlayer || 2, timeLimit: st.quizTime || 25, submissions: {}, questions: [], qIndex: 0, answers: {}, scores: Object.fromEntries(list.map(p => [p.id, 0])), participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), roundStart: serverNow() };
-  }
+  if (game === 'monopoly') gameState = { type: 'monopoly', players: list.map(p => ({ id: p.id, name: p.name, color: p.color, pos: 0, money: 1500, inJail: false, jailTurns: 0, bankrupt: false })), turnIndex: 0, ownership: {}, pot: 0, dice: [1, 1], rollSeq: 0, rolling: false, moving: false, moveToken: null, doublesCount: 0, awaitingAction: null, jailPaidThisTurn: false, lastLog: ['Oyun başladı.'], winnerId: null };
+  else if (game === 'voting') { const src = (st.voteCat || 'ALL') === 'ALL' ? VOTING_ALL : (VOTING_BY_CAT[st.voteCat] || []).map(text => ({ cat: st.voteCat, text })); gameState = { type: 'voting', questions: [...src].sort(() => Math.random() - 0.5).slice(0, Math.min(src.length, st.voteRounds || 10)), qIndex: 0, votes: {}, phase: 'vote', showChart: false, resultAt: null, participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })) }; }
+  else if (game === 'blindRanking') { const firstRound = pickBlindRankingRound([], [], []); gameState = { type: 'blindRanking', participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), activePlayerIndex: 0, usedQuestionIds: [firstRound.questionId], usedOptionKeys: firstRound.deck.map(o => `${firstRound.questionId}:${o}`), recentCategories: [firstRound.category], round: firstRound }; }
+  else gameState = { type: 'quiz', phase: 'write', perPlayer: st.quizPerPlayer || 2, timeLimit: st.quizTime || 25, submissions: {}, questions: [], qIndex: 0, answers: {}, scores: Object.fromEntries(list.map(p => [p.id, 0])), participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), roundStart: serverNow() };
   resetVotingUiState();
   if (isSoloMode) { roomData.phase = 'playing'; roomData.gameState = gameState; renderAll(); }
   else roomRef.update({ phase: 'playing', countdownEnd: null, gameState }).catch(() => {});
@@ -990,9 +653,7 @@ function renderGameShell() {
   document.getElementById('votingView').classList.toggle('hidden', gType !== 'voting');
   document.getElementById('quizView').classList.toggle('hidden', gType !== 'quiz');
   document.getElementById('blindRankingView').classList.toggle('hidden', gType !== 'blindRanking');
-  if (gType !== 'quiz') clearInterval(quizTickInterval);
-  if (gType !== 'monopoly') hideModal();
-  if (gType !== 'voting') { clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); }
+  if (gType !== 'quiz') clearInterval(quizTickInterval); if (gType !== 'monopoly') hideModal();
   if (gType === 'monopoly' && gs) renderMonopoly(gs);
   if (gType === 'voting' && gs) renderVoting(gs);
   if (gType === 'quiz' && gs) renderQuiz(gs);
@@ -1001,118 +662,33 @@ function renderGameShell() {
 
 /* KÖR SIRALAMA */
 function renderBlindRanking(gs) {
-  const el = document.getElementById('blindRankingView');
-  const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
-  const activeIdx = Math.min(gs.activePlayerIndex || 0, Math.max(0, participants.length - 1));
-  const activeP = participants[activeIdx];
-  const r = gs.round || pickBlindRankingRound([], [], []);
-  const slots = r.slots || { 1: null, 2: null, 3: null, 4: null, 5: null };
-  const isLocked = r.status === 'locked_result';
-  const isMyTurn = activeP && activeP.id === myId && !isLocked;
-  const host = isHost();
+  const el = document.getElementById('blindRankingView'), participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
+  const activeIdx = Math.min(gs.activePlayerIndex || 0, Math.max(0, participants.length - 1)), activeP = participants[activeIdx];
+  const r = gs.round || pickBlindRankingRound([], [], []), slots = r.slots || { 1: null, 2: null, 3: null, 4: null, 5: null };
+  const isLocked = r.status === 'locked_result', isMyTurn = activeP && activeP.id === myId && !isLocked, host = isHost();
   const currentOpt = isLocked ? 'Tüm 5 seçenek yerleştirildi' : (r.deck?.[r.currentIndex] || '—');
-
-  el.innerHTML = `
-    <div class="br-wrap">
-      <div class="card" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-          ${participants.map((p, idx) => `<span class="tag ${idx === activeIdx ? 'ready' : ''}" style="display:inline-flex;align-items:center;gap:5px;"><span class="pawn-dot" style="background:${esc(p.color)};width:8px;height:8px;"></span>${esc(p.name)}${idx === activeIdx ? ' • Sahnede' : ''}</span>`).join('')}
-        </div>
-        <span class="cat-pill">${esc(r.category)}</span>
-      </div>
-
-      <div class="br-grid">
-        <div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:12px;">
-          <div class="vote-meta">
-            <span>${isLocked ? 'Liste Tamamlandı (5/5)' : `Adım ${Math.min((r.currentIndex || 0) + 1, 5)} / 5`}</span>
-            <span>Sahnede: ${esc(activeP?.name || '')}</span>
-          </div>
-          <div class="vote-question" style="text-align:left; font-size:21px; padding:0;">${esc(r.question)}</div>
-          <div class="br-stage">
-            <div class="br-stage-label">${isLocked ? 'Kilitli Sonuç Kartı' : 'Şu An Açılan Tek Seçenek'}</div>
-            <div class="br-stage-val" key="${r.currentIndex}_${currentOpt}">${esc(currentOpt)}</div>
-          </div>
-          ${isLocked ? `<div class="br-lock-notice">5/5 sıralama kilitlendi. Sonraki oyuncuya geçme yetkisi yalnızca yöneticide.</div>` : ''}
-          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
-            <span style="font-size:12px; color:var(--muted);">${host ? 'Yönetici Kontrolleri' : 'Sadece yönetici sonraki oyuncuya geçebilir.'}</span>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-sm" ${host ? '' : 'disabled'} onclick="brHostReroll()">Yeni Soru</button>
-              <button class="btn btn-sm btn-primary" ${host ? '' : 'disabled'} onclick="brHostNextPlayer()">Sıradaki Oyuncu</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:10px;">
-          <div class="section-title" style="margin-bottom:2px;">
-            <span>Canlı Ayna — ${esc(activeP?.name || '')}</span>
-            <span>1–5</span>
-          </div>
-          <div class="br-slots">
-            ${[1, 2, 3, 4, 5].map(num => {
-              const val = slots[num];
-              const canClick = isMyTurn && !val;
-              return `
-                <button class="br-slot" data-rank="${num}" ${canClick ? '' : 'disabled'} onclick="brPlaceSlot(${num})">
-                  <div class="br-slot-num">${num}</div>
-                  <div class="br-slot-val ${val ? '' : 'empty'}">${val ? esc(val) : 'Boş slot'}</div>
-                  <span style="font-size:11px;color:var(--muted);">${val ? 'Kilitli' : (canClick ? 'Yerleştir' : '')}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  el.innerHTML = `<div class="br-wrap"><div class="card" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;"><div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${participants.map((p, idx) => `<span class="tag ${idx === activeIdx ? 'ready' : ''}" style="display:inline-flex;align-items:center;gap:5px;"><span class="pawn-dot" style="background:${esc(p.color)};width:8px;height:8px;"></span>${esc(p.name)}${idx === activeIdx ? ' • Sahnede' : ''}</span>`).join('')}</div><span class="cat-pill">${esc(r.category)}</span></div><div class="br-grid"><div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:12px;"><div class="vote-meta"><span>${isLocked ? 'Liste Tamamlandı (5/5)' : `Adım ${Math.min((r.currentIndex || 0) + 1, 5)} / 5`}</span><span>Sahnede: ${esc(activeP?.name || '')}</span></div><div class="vote-question" style="text-align:left; font-size:21px; padding:0;">${esc(r.question)}</div><div class="br-stage"><div class="br-stage-label">${isLocked ? 'Kilitli Sonuç Kartı' : 'Şu An Açılan Tek Seçenek'}</div><div class="br-stage-val">${esc(currentOpt)}</div></div>${isLocked ? `<div class="br-lock-notice">5/5 sıralama kilitlendi. Sonraki oyuncuya geçme yetkisi yalnızca yöneticide.</div>` : ''}<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;"><span style="font-size:12px; color:var(--muted);">${host ? 'Yönetici Kontrolleri' : 'Sadece yönetici sonraki oyuncuya geçebilir.'}</span><div style="display:flex; gap:8px;"><button class="btn btn-sm" ${host ? '' : 'disabled'} onclick="brHostReroll()">Yeni Soru</button><button class="btn btn-sm btn-primary" ${host ? '' : 'disabled'} onclick="brHostNextPlayer()">Sıradaki Oyuncu</button></div></div></div><div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:10px;"><div class="section-title" style="margin-bottom:2px;"><span>Canlı Ayna — ${esc(activeP?.name || '')}</span><span>1–5</span></div><div class="br-slots">${[1, 2, 3, 4, 5].map(num => { const val = slots[num], canClick = isMyTurn && !val; return `<button class="br-slot" data-rank="${num}" ${canClick ? '' : 'disabled'} onclick="brPlaceSlot(${num})"><div class="br-slot-num">${num}</div><div class="br-slot-val ${val ? '' : 'empty'}">${val ? esc(val) : 'Boş slot'}</div><span style="font-size:11px;color:var(--muted);">${val ? 'Kilitli' : (canClick ? 'Yerleştir' : '')}</span></button>`; }).join('')}</div></div></div></div>`;
 }
-
 window.brPlaceSlot = (slotNum) => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs || gs.type !== 'blindRanking' || gs.round?.status !== 'playing') return;
+  const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking' || gs.round?.status !== 'playing') return;
   const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
-  const activeP = participants[gs.activePlayerIndex || 0];
-  if (!activeP || activeP.id !== myId) return;
-  const slots = gs.round.slots || { 1: null, 2: null, 3: null, 4: null, 5: null };
-  if (slots[slotNum]) return;
-  const currentOpt = gs.round.deck?.[gs.round.currentIndex || 0];
-  if (!currentOpt) return;
-  slots[slotNum] = currentOpt;
-  const nextIndex = (gs.round.currentIndex || 0) + 1;
+  const activeP = participants[gs.activePlayerIndex || 0]; if (!activeP || activeP.id !== myId) return;
+  const slots = gs.round.slots || { 1: null, 2: null, 3: null, 4: null, 5: null }; if (slots[slotNum]) return;
+  const currentOpt = gs.round.deck?.[gs.round.currentIndex || 0]; if (!currentOpt) return;
+  slots[slotNum] = currentOpt; const nextIndex = (gs.round.currentIndex || 0) + 1;
   gs.round.slots = slots; gs.round.currentIndex = nextIndex; gs.round.status = nextIndex >= 5 ? 'locked_result' : 'playing';
   saveGameState(gs);
 };
-window.brHostNextPlayer = () => {
-  if (!isHost()) return;
-  const gs = structuredClone(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return;
-  const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
-  const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
-  gs.activePlayerIndex = ((gs.activePlayerIndex || 0) + 1) % participants.length;
-  gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
-  gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
-  gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
-  gs.round = nextRound; saveGameState(gs);
-};
-window.brHostReroll = () => {
-  if (!isHost()) return;
-  const gs = structuredClone(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return;
-  const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
-  gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
-  gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
-  gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
-  gs.round = nextRound; saveGameState(gs);
-};
+window.brHostNextPlayer = () => { if (!isHost()) return; const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return; const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players); const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []); gs.activePlayerIndex = ((gs.activePlayerIndex || 0) + 1) % participants.length; gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId]; gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)]; gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category]; gs.round = nextRound; saveGameState(gs); };
+window.brHostReroll = () => { if (!isHost()) return; const gs = cloneState(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return; const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []); gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId]; gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)]; gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category]; gs.round = nextRound; saveGameState(gs); };
 
 /* MONOPOLY */
 function addLog(gs, txt) { gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35); }
-function logClass(txt) {
-  if (txt.includes('Komagene')) return 'jail';
-  if (txt.includes('+') || txt.includes('aldı') || txt.includes('kurdu')) return 'plus';
-  if (txt.includes('-') || txt.includes('Vergi')) return 'minus';
-  return '';
-}
+function logClass(txt) { if (txt.includes('Komagene')) return 'jail'; if (txt.includes('+') || txt.includes('aldı') || txt.includes('devraldı') || txt.includes('kurdu')) return 'plus'; if (txt.includes('-') || txt.includes('Vergi') || txt.includes('yıkıldı')) return 'minus'; return ''; }
 function tileBaseRent(tile) { return Math.max(15, Math.round((tile.price || 100) * 0.25)); }
 function tileHouseCost(tile) { return Math.max(30, Math.round((tile.price || 100) * 0.5)); }
-function tileSellValue(tile, houses = 0) { return Math.round(((tile.price || 0) + houses * tileHouseCost(tile)) * 0.5); }
+function tileBuyoutPrice(tile, houses = 0) { return (tile.price || 0) + (houses || 0) * tileHouseCost(tile); }
+function tileSellValue(tile, houses = 0) { return Math.round(tileBuyoutPrice(tile, houses) * 0.5); }
 function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'station' || tile.type === 'utility'); }
 function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id]; if (!own) return 0;
@@ -1120,7 +696,18 @@ function calcRent(gs, tile, diceSum) {
   if (tile.type === 'utility') return 15 * (diceSum || 7);
   return Math.round(tileBaseRent(tile) * [1, 2.2, 3.8, 5.5, 8][own.houses || 0]);
 }
-function sendToKomagene(gs, p, reason) { p.pos = 10; p.inJail = true; p.jailTurns = 0; gs.doublesCount = 0; gs.jailPaidThisTurn = false; gs.moving = false; gs.moveToken = null; addLog(gs, `${p.name} Komagene’de (${reason}).`); }
+function rollFairDice() {
+  const d1 = 1 + Math.floor(Math.random() * 6);
+  let d2 = 1 + Math.floor(Math.random() * 6);
+  if (d1 === d2 && Math.random() < 0.28) d2 = (d2 % 6) + 1;
+  return [d1, d2];
+}
+function sendToKomagene(gs, p, reason) {
+  p.pos = 10; p.inJail = true; p.jailTurns = 0;
+  gs.doublesCount = 0; gs.jailPaidThisTurn = false;
+  gs.moving = false; gs.moveToken = null; gs.awaitingAction = null;
+  addLog(gs, `${p.name} Komagene’de cezaya girdi (${reason}).`);
+}
 function advanceTurn(gs) {
   const alive = gs.players.filter(p => !p.bankrupt);
   if (alive.length <= 1) { gs.winnerId = alive[0]?.id || null; gs.awaitingAction = null; return; }
@@ -1135,10 +722,7 @@ function syncDiceRollVisual(isRolling, rollKey) {
   const d0 = document.getElementById('die0'), d1 = document.getElementById('die1');
   if (!isRolling) { stopDiceAnim(); d0?.classList.remove('rolling'); d1?.classList.remove('rolling'); return; }
   d0?.classList.add('rolling'); d1?.classList.add('rolling');
-  if (lastDiceAnimKey !== rollKey) {
-    clearInterval(diceAnimInterval); lastDiceAnimKey = rollKey;
-    diceAnimInterval = setInterval(() => { if (d0) d0.textContent = 1 + Math.floor(Math.random() * 6); if (d1) d1.textContent = 1 + Math.floor(Math.random() * 6); }, 85);
-  }
+  if (lastDiceAnimKey !== rollKey) { clearInterval(diceAnimInterval); lastDiceAnimKey = rollKey; diceAnimInterval = setInterval(() => { if (d0) d0.textContent = 1 + Math.floor(Math.random() * 6); if (d1) d1.textContent = 1 + Math.floor(Math.random() * 6); }, 85); }
 }
 function renderBuildingBadgesHtml(houses = 0) {
   if (!houses) return '';
@@ -1146,11 +730,8 @@ function renderBuildingBadgesHtml(houses = 0) {
   return `<div class="t-buildings">${Array.from({ length: houses }, () => `<span class="b-house"></span>`).join('')}</div>`;
 }
 function observeRemoteStepWalk(gs) {
-  const mt = gs.moveToken;
-  if (!mt?.moveId || mt.playerId === myId || lastObservedMoveId === mt.moveId) return;
-  lastObservedMoveId = mt.moveId;
-  const steps = Math.max(1, Number(mt.steps) || 1), startPos = Number(mt.startPos) || 0;
-  let step = 0;
+  const mt = gs.moveToken; if (!mt?.moveId || mt.playerId === myId || lastObservedMoveId === mt.moveId) return; lastObservedMoveId = mt.moveId;
+  const steps = Math.max(1, Number(mt.steps) || 1), startPos = Number(mt.startPos) || 0; let step = 0;
   const iv = setInterval(() => {
     const curMt = roomData?.gameState?.moveToken;
     if (!curMt || curMt.moveId !== mt.moveId || !roomData.gameState.moving) { clearInterval(iv); visualPawnOverride = null; if (roomData?.gameState) renderMonopoly(roomData.gameState); return; }
@@ -1158,65 +739,81 @@ function observeRemoteStepWalk(gs) {
     renderMonopoly(roomData.gameState); if (step >= steps) clearInterval(iv);
   }, 220);
 }
+
 function renderMonopoly(gs) {
   const boardEl = document.getElementById('monopolyBoard'), ownMap = gs.ownership || {}, activeP = gs.players[gs.turnIndex];
   const isMyTurn = activeP && activeP.id === myId && !gs.winnerId, isRolling = !!gs.rolling, isMoving = !!gs.moving;
-  if (!isMoving) visualPawnOverride = null;
-  let html = '';
+  if (!isMoving) visualPawnOverride = null; let html = '';
   for (const t of BOARD_TILES) {
     const own = ownMap[t.id], ownerP = own ? gs.players.find(p => p.id === own.ownerId) : null;
     const pawnsHere = gs.players.filter(p => !p.bankrupt && ((visualPawnOverride?.playerId === p.id ? visualPawnOverride.pos : p.pos) === t.id));
-    const cls = ['tile'];
-    if (t.id === 0 || t.id === 10 || t.id === 20 || t.id === 29) cls.push('corner');
-    if (t.type === 'jail') cls.push('jail-tile'); if (t.type === 'pot') cls.push('pot-tile');
-    if (t.type === 'kader' || t.type === 'nasip') cls.push('card-tile');
-    if (t.type === 'tax') cls.push('tax-tile');
-    const ownerStyle = ownerP ? `box-shadow:inset 0 0 0 2px ${ownerP.color};` : '';
-    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};${ownerStyle}">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP?.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
+    const cls = ['tile']; if (t.id === 0 || t.id === 10 || t.id === 20 || t.id === 29) cls.push('corner'); if (t.type === 'jail') cls.push('jail-tile'); if (t.type === 'pot') cls.push('pot-tile'); if (t.type === 'kader' || t.type === 'nasip') cls.push('card-tile'); if (t.type === 'tax') cls.push('tax-tile');
+    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};${ownerP?`box-shadow:inset 0 0 0 2px ${ownerP.color};`:''}">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP?.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
   }
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
-  html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
-  boardEl.innerHTML = html;
-  syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`);
-  if (isMoving && activeP) observeRemoteStepWalk(gs);
+  html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">Komagene ${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
+  boardEl.innerHTML = html; syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`); if (isMoving && activeP) observeRemoteStepWalk(gs);
   document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => `<div class="side-player ${idx===gs.turnIndex&&!gs.winnerId?'active':''} ${p.bankrupt?'bankrupt':''}"><div class="sp-head"><span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${p.inJail?`<span class="jail-tag">${p.jailTurns}/3</span>`:''}</span><span class="sp-cash">${p.bankrupt?'İFLAS':p.money+' TL'}</span></div><div class="sp-props">${BOARD_TILES.filter(t=>ownMap[t.id]?.ownerId===p.id).map(t=>`<span class="prop-chip" style="border-left-color:${t.color||'#64748b'}">${esc(t.name)}</span>`).join('')}</div></div>`).join('');
 
   if (gs.winnerId) { const w = gs.players.find(p => p.id === gs.winnerId); showModal('Oyun Bitti', `<strong>${esc(w?.name||'')}</strong> kazandı.`, isHost() ? `<button class="btn btn-primary" onclick="startSelectedGame();hideModal();">Yeniden Başlat</button>` : ''); return; }
   if (isMyTurn && !isRolling && !isMoving) {
-    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) { const done = activeP.jailTurns || 0; showEventCardModal({ kind: 'tax', badge: 'KOMAGENE', title: 'Sıra Sende', text: `${done}/3 tur bekledin. 100 TL ödeyerek çıkabilir veya sıranı geçebilirsin.`, chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':`Bekle (${done+1}/3)`}</button></div>` }); return; }
+    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) {
+      const done = activeP.jailTurns || 0;
+      showEventCardModal({ kind: 'tax', badge: 'KOMAGENE CEZASI', title: `${done}/3 Tur Bekleme`, text: done >= 2 ? '3. turunu tamamladın. Ücretsiz çıkıp sonraki tur devam edebilirsin veya 100 TL ödeyerek hemen zar atabilirsin.' : '100 TL ödeyerek hemen çıkıp zar atabilir veya bu turu pas geçip bekleyebilirsin.', chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde &amp; Oyna</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':'Bekle ('+(done+1)+'/3)'}</button></div>` });
+      return;
+    }
     const act = gs.awaitingAction;
-    if (act?.type === 'buy') { const tile = BOARD_TILES[act.tileId]; showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=tile.price?'':'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
-    if (act?.type === 'upgrade') { const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile); showModal(esc(tile.name), `${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
+    if (act?.type === 'buy') {
+      const tile = BOARD_TILES[act.tileId], hCost = tileHouseCost(tile), canHouses = tile.type === 'prop';
+      const p0 = tile.price, p1 = p0 + hCost, p2 = p0 + 2 * hCost, p3 = p0 + 3 * hCost;
+      showModal(esc(tile.name), `Arsa: <strong>${p0} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`,
+        (canHouses ? `<div class="buy-grid"><button class="btn btn-primary" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button><button class="btn" ${activeP.money>=p1?'':'disabled'} onclick="buyProperty(${tile.id},1)">+1 Ev (${p1})</button><button class="btn" ${activeP.money>=p2?'':'disabled'} onclick="buyProperty(${tile.id},2)">+2 Ev (${p2})</button><button class="btn" ${activeP.money>=p3?'':'disabled'} onclick="buyProperty(${tile.id},3)">+3 Ev (${p3})</button></div>` : `<button class="btn btn-primary btn-lg" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Satın Al (${p0} TL)</button>`) + `<button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button>`
+      );
+      return;
+    }
+    if (act?.type === 'buyout') {
+      const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile.id] || {}, ownerP = gs.players.find(p => p.id === own.ownerId);
+      const price = act.buyoutPrice || tileBuyoutPrice(tile, own.houses || 0);
+      const bText = own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : '');
+      showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu kareyi${bText} ${price} TL karşılığında devralabilirsin. Devralırsan üzerindeki ev/oteller yıkılır.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
+      return;
+    }
+    if (act?.type === 'upgrade') {
+      const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile);
+      showModal(esc(tile.name), `${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
+      return;
+    }
     if (act?.type === 'card') {
-      const c = act.card || {};
-      const isKader = act.title === 'Kader';
-      const chip = c.jail ? 'KOMAGENE' : (c.cash ? `${c.cash > 0 ? '+' : ''}${c.cash} TL` : '');
-      const chipCls = c.jail ? 'warn' : (c.cash > 0 ? 'pos' : 'neg');
-      showEventCardModal({ kind: isKader ? 'kader' : 'nasip', badge: isKader ? 'KADER KARTI' : 'NASİP KISMET', title: act.title, text: act.text, chipText: chip, chipClass: chipCls, actionsHtml: `<button class="btn btn-primary btn-lg" onclick="dismissCard()">Kartı Uygula</button>` });
+      const c = act.card || {}, isKader = act.title === 'Kader';
+      showEventCardModal({ kind: isKader ? 'kader' : 'nasip', badge: isKader ? 'KADER KARTI' : 'NASİP KISMET', title: act.title, text: act.text, chipText: c.jail ? 'KOMAGENE' : (c.cash ? `${c.cash > 0 ? '+' : ''}${c.cash} TL` : ''), chipClass: c.jail ? 'warn' : (c.cash > 0 ? 'pos' : 'neg'), actionsHtml: `<button class="btn btn-primary btn-lg" onclick="dismissCard()">Kartı Uygula</button>` });
       return;
     }
     if (act?.type === 'tax') {
       showEventCardModal({ kind: 'tax', badge: 'VERGİ & ÖDEME', title: act.title || 'Vergi', text: act.text || `${act.amount} TL vergi ödemen gerekiyor.`, chipText: `-${act.amount} TL HAVUZ`, chipClass: 'neg', actionsHtml: `<button class="btn btn-primary btn-lg" onclick="confirmTax()">Öde</button>` });
       return;
     }
-    if (act?.type === 'debt') { const myProps = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === activeP.id); showModal('Bakiye Yetersiz', `Borç: ${act.amount} TL`, myProps.map(t=>`<button class="btn" onclick="sellPropForDebt(${t.id})">${esc(t.name)} Sat (+${tileSellValue(t, ownMap[t.id]?.houses||0)} TL)</button>`).join('') + `<button class="btn btn-ghost-danger" onclick="declareBankruptcy()">İflas Et</button>`); return; }
+    if (act?.type === 'debt') {
+      const myProps = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === activeP.id);
+      showModal('Bakiye Yetersiz', `Borç: ${act.amount} TL`, myProps.map(t=>`<button class="btn" onclick="sellPropForDebt(${t.id})">${esc(t.name)} Sat (+${tileSellValue(t, ownMap[t.id]?.houses||0)} TL)</button>`).join('') + `<button class="btn btn-ghost-danger" onclick="declareBankruptcy()">İflas Et</button>`);
+      return;
+    }
   }
   hideModal();
 }
 
-window.payKomagene = () => { const gs = structuredClone(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek çıktı.`); hideModal(); saveMono(gs); };
-window.waitKomagene = () => { const gs = structuredClone(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; } addLog(gs, `${p.name} bekledi (${p.jailTurns}/3).`); hideModal(); advanceTurn(gs); saveMono(gs); };
+window.payKomagene = () => { const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek Komagene’den çıktı.`); hideModal(); saveMono(gs); };
+window.waitKomagene = () => { const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; addLog(gs, `${p.name} 3. turunu tamamladı ve Komagene’den çıktı.`); } else { addLog(gs, `${p.name} Komagene’de bekledi (${p.jailTurns}/3).`); } hideModal(); advanceTurn(gs); saveMono(gs); };
 window.rollDice = () => {
   const curGs = roomData?.gameState, curP = curGs?.players[curGs.turnIndex];
   if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || curGs.moving || activeMoveRunnerId) return;
-  const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
+  const [d1, d2] = rollFairDice();
   const rollSeq = (curGs.rollSeq || 0) + 1, rollStart = serverNow(), moveId = `${myId}_${rollSeq}_${rollStart}`;
   activeMoveRunnerId = moveId;
   updateGameState({ rolling: true, moving: false, moveToken: null, rollBy: myId, rollSeq, rollStart });
   clearTimeout(rollFinishTimer);
   rollFinishTimer = setTimeout(async () => {
     if (!roomData?.gameState || activeMoveRunnerId !== moveId) { activeMoveRunnerId = null; return; }
-    const gs = structuredClone(roomData.gameState), p = gs.players[gs.turnIndex];
+    const gs = cloneState(roomData.gameState), p = gs.players[gs.turnIndex];
     gs.rolling = false; gs.rollBy = null; const sum = d1 + d2, isDouble = d1 === d2; gs.dice = [d1, d2]; gs.jailPaidThisTurn = false;
     gs.doublesCount = isDouble ? (gs.doublesCount || 0) + 1 : 0;
     if (gs.doublesCount >= 3) { sendToKomagene(gs, p, '3 çift'); advanceTurn(gs); activeMoveRunnerId = null; return saveMono(gs); }
@@ -1224,13 +821,15 @@ window.rollDice = () => {
     addLog(gs, `${p.name}: ${d1}+${d2}=${sum}`); await saveMono(gs);
     let passBonus = 0;
     for (let step = 1; step <= sum; step++) {
+      if (activeMoveRunnerId !== moveId) return;
       const stepPos = (startPos + step) % BOARD_TILES.length;
       if (step < sum && stepPos === 0) passBonus += 200;
       visualPawnOverride = { playerId: p.id, pos: stepPos, moveId, isFinal: step === sum };
-      renderMonopoly({ ...roomData.gameState, rolling: false, moving: true, dice: [d1, d2] });
+      renderMonopoly({ ...(roomData?.gameState || gs), rolling: false, moving: true, dice: [d1, d2] });
       await new Promise(r => setTimeout(r, 220));
     }
-    const latestGs = roomData?.gameState ? structuredClone(roomData.gameState) : gs;
+    if (activeMoveRunnerId !== moveId) return;
+    const latestGs = roomData?.gameState ? cloneState(roomData.gameState) : gs;
     const lp = latestGs.players[latestGs.turnIndex], finalPos = (startPos + sum) % BOARD_TILES.length;
     lp.pos = finalPos; if (passBonus > 0) lp.money += passBonus; if (finalPos === 0) lp.money += 400;
     latestGs.rolling = false; latestGs.moving = false; latestGs.moveToken = null; visualPawnOverride = null; activeMoveRunnerId = null;
@@ -1238,11 +837,19 @@ window.rollDice = () => {
   }, 900);
 };
 function chargePlayer(gs, p, amount, creditorId, isDouble, reason) {
-  if (p.money >= amount) { p.money -= amount; if (creditorId) { const c = gs.players.find(x => x.id === creditorId); if (c) c.money += amount; } else gs.pot = (gs.pot || 0) + amount; addLog(gs, `${p.name} -${amount} TL (${reason}).`); if (!isDouble || p.inJail) advanceTurn(gs); }
-  else gs.awaitingAction = { type: 'debt', amount, creditorId: creditorId || null, isDouble: !!isDouble, reason };
+  if (p.money >= amount) {
+    p.money -= amount;
+    if (creditorId) { const c = gs.players.find(x => x.id === creditorId); if (c) c.money += amount; }
+    else gs.pot = (gs.pot || 0) + amount;
+    addLog(gs, `${p.name} -${amount} TL (${reason}).`);
+    return true;
+  }
+  gs.awaitingAction = { type: 'debt', amount, creditorId: creditorId || null, isDouble: !!isDouble, reason };
+  return false;
 }
 function resolveLanding(gs, p, tile, diceSum, isDouble) {
-  if (tile.type === 'start' || tile.type === 'jail') { if (!isDouble) advanceTurn(gs); return; }
+  if (tile.type === 'start') { if (!isDouble) advanceTurn(gs); return; }
+  if (tile.type === 'jail') { sendToKomagene(gs, p, 'Komagene karesi'); advanceTurn(gs); return; }
   if (tile.type === 'gotojail') { sendToKomagene(gs, p, 'çiğköfte'); advanceTurn(gs); return; }
   if (tile.type === 'pot') { p.money += (gs.pot || 0); gs.pot = 0; if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'tax') { gs.awaitingAction = { type: 'tax', title: tile.name, text: `${tile.name} için ${tile.amount} TL vergi ödemen gerekiyor.`, amount: tile.amount, isDouble: !!isDouble }; return; }
@@ -1250,35 +857,91 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   gs.ownership = gs.ownership || {}; const own = gs.ownership[tile.id];
   if (!own) { if (isPurchasableTile(tile)) gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble: !!isDouble }; else if (!isDouble) advanceTurn(gs); return; }
   if (own.ownerId === p.id) { if (tile.type === 'prop' && (own.houses || 0) < 4) gs.awaitingAction = { type: 'upgrade', tileId: tile.id, isDouble: !!isDouble }; else if (!isDouble) advanceTurn(gs); return; }
-  const owner = gs.players.find(x => x.id === own.ownerId); if (owner?.inJail) { if (!isDouble) advanceTurn(gs); return; }
-  chargePlayer(gs, p, calcRent(gs, tile, diceSum), own.ownerId, isDouble, tile.name);
+  const owner = gs.players.find(x => x.id === own.ownerId);
+  if (owner?.inJail) { if (!isDouble) advanceTurn(gs); return; }
+  const rent = calcRent(gs, tile, diceSum);
+  const paid = chargePlayer(gs, p, rent, own.ownerId, isDouble, tile.name);
+  if (paid) {
+    const buyoutPrice = tileBuyoutPrice(tile, own.houses || 0);
+    if (p.money >= buyoutPrice) gs.awaitingAction = { type: 'buyout', tileId: tile.id, buyoutPrice, isDouble: !!isDouble };
+    else if (!isDouble || p.inJail) advanceTurn(gs);
+  }
 }
 window.confirmTax = () => {
-  const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
   if (!p || p.id !== myId || act?.type !== 'tax') return;
   gs.awaitingAction = null; hideModal();
-  chargePlayer(gs, p, act.amount, null, act.isDouble, act.title || 'Vergi');
+  const paid = chargePlayer(gs, p, act.amount, null, act.isDouble, act.title || 'Vergi');
+  if (paid && (!act.isDouble || p.inJail)) advanceTurn(gs);
   saveMono(gs);
 };
-window.buyProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId]; if (!p || p.id !== myId || !isPurchasableTile(tile) || gs.ownership?.[tileId] || p.money < tile.price) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= tile.price; gs.ownership = gs.ownership || {}; gs.ownership[tileId] = { ownerId: p.id, houses: 0 }; addLog(gs, `${p.name}, ${tile.name} aldı.`); gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
-window.upgradeProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return; const cost = tileHouseCost(tile); if (p.money < cost) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= cost; own.houses = (own.houses || 0) + 1; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
-window.skipAction = (isDouble) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
-window.dismissCard = () => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction; if (!p || p.id !== myId || !act?.card) return; const card = act.card; gs.awaitingAction = null; hideModal(); if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); } else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); } else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); } else if (card.cash < 0) chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart'); saveMono(gs); };
-window.sellPropForDebt = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !act || !own || own.ownerId !== p.id) return; p.money += tileSellValue(BOARD_TILES[tileId], own.houses || 0); delete gs.ownership[tileId]; if (p.money >= act.amount) { gs.awaitingAction = null; chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); hideModal(); } saveMono(gs); };
-window.declareBankruptcy = () => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; }); gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs); };
+window.buyProperty = (tileId, houseCount = 0) => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId];
+  if (!p || p.id !== myId || !isPurchasableTile(tile) || gs.ownership?.[tileId]) return;
+  const h = tile.type === 'prop' ? Math.max(0, Math.min(3, Number(houseCount) || 0)) : 0;
+  const totalCost = tile.price + h * tileHouseCost(tile);
+  if (p.money < totalCost) return;
+  const isDouble = !!gs.awaitingAction?.isDouble;
+  p.money -= totalCost; gs.ownership = gs.ownership || {};
+  gs.ownership[tileId] = { ownerId: p.id, houses: h };
+  addLog(gs, `${p.name}, ${tile.name} aldı${h > 0 ? ` (+${h} ev)` : ''}.`);
+  gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
+};
+window.buyoutProperty = (tileId) => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
+  if (!p || p.id !== myId || !own || own.ownerId === p.id) return;
+  const owner = gs.players.find(x => x.id === own.ownerId), price = tileBuyoutPrice(tile, own.houses || 0);
+  if (p.money < price) return;
+  const isDouble = !!gs.awaitingAction?.isDouble;
+  p.money -= price; if (owner) owner.money += price;
+  const hadBuildings = (own.houses || 0) > 0;
+  gs.ownership[tileId] = { ownerId: p.id, houses: 0 };
+  addLog(gs, `${p.name}, ${tile.name} karesini devraldı${hadBuildings ? ' (ev/oteller yıkıldı)' : ''}.`);
+  gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
+};
+window.upgradeProperty = (tileId) => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId];
+  if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return;
+  const cost = tileHouseCost(tile); if (p.money < cost) return;
+  const isDouble = !!gs.awaitingAction?.isDouble;
+  p.money -= cost; own.houses = (own.houses || 0) + 1;
+  addLog(gs, `${p.name}, ${tile.name} karesine ${own.houses === 4 ? 'otel' : `${own.houses}. ev`} kurdu.`);
+  gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
+};
+window.skipAction = (isDouble) => { const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.dismissCard = () => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
+  if (!p || p.id !== myId || !act?.card) return;
+  const card = act.card; gs.awaitingAction = null; hideModal();
+  if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); }
+  else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); }
+  else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); }
+  else if (card.cash < 0) { const paid = chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart'); if (paid && (!act.isDouble || p.inJail)) advanceTurn(gs); }
+  saveMono(gs);
+};
+window.sellPropForDebt = (tileId) => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId];
+  if (!p || p.id !== myId || !act || !own || own.ownerId !== p.id) return;
+  p.money += tileSellValue(BOARD_TILES[tileId], own.houses || 0); delete gs.ownership[tileId];
+  if (p.money >= act.amount) { gs.awaitingAction = null; const paid = chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); if (paid && (!act.isDouble || p.inJail)) advanceTurn(gs); hideModal(); }
+  saveMono(gs);
+};
+window.declareBankruptcy = () => {
+  const gs = cloneState(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return;
+  p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; });
+  gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs);
+};
 
 /* OYLAMA & QUIZ */
 function toList(val) { return Array.isArray(val) ? val.filter(Boolean) : (val && typeof val === 'object' ? Object.values(val).filter(Boolean) : []); }
-function resetVotingUiState() { myLocalVoteLock = false; autoVoteResultKey = null; localVoteResultOverrideKey = null; clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); }
+function resetVotingUiState() { myLocalVoteLock = false; autoVoteResultKey = null; localVoteResultOverrideKey = null; clearTimeout(voteAutoHostTimer); voteAutoHostTimer = null; }
 function getVotingParticipants(gs) { const raw = toList(gs?.participants).filter(p => p?.id); return raw.length ? raw : sortedPlayers(roomData?.players); }
 function getVoteRoundKey(gs) { return `${roomCode || 'room'}_${Math.max(0, Number(gs?.qIndex) || 0)}`; }
 function isVotingResultState(gs) { return !!(gs && (gs.phase === 'result' || gs.phase === 'results' || gs.showChart === true)); }
 
 window.showVoteResults = (opts = {}) => {
   const gs = roomData?.gameState; if (gs?.type !== 'voting') return;
-  const roundKey = getVoteRoundKey(gs);
-  if (opts.auto && (autoVoteResultKey === roundKey || myLocalVoteLock)) return;
-  if (!isHost() && !opts.allowNonHostFallback) return;
+  const roundKey = getVoteRoundKey(gs); if (opts.auto && (autoVoteResultKey === roundKey || myLocalVoteLock)) return; if (!isHost()) return;
   myLocalVoteLock = true; autoVoteResultKey = roundKey; localVoteResultOverrideKey = roundKey;
   updateGameState({ phase: 'result', showChart: true, resultAt: serverNow() }).finally(() => { myLocalVoteLock = false; });
 };
@@ -1299,19 +962,16 @@ function renderVoting(gs) {
   const ranked = participants.map(p => ({ ...p, count: counts[p.id] || 0, pct: total ? Math.round((counts[p.id] / total) * 100) : 0 })).sort((a, b) => b.pct - a.pct);
   const winners = ranked.filter(r => r.count === maxC && maxC > 0), winnerIds = new Set(winners.map(w => w.id));
   el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span></div><div class="vote-question" style="font-size:19px;">${esc(qText)}</div>${winners.length?`<div class="chart-winner">👑 ${winners.map(w=>esc(w.name)).join(' & ')} • %${winners[0].pct}</div>`:''}<div class="bar-chart-box"><div class="bar-chart-grid">${ranked.map(r=>`<div class="bar-col"><div class="bar-anchor ${winnerIds.has(r.id)?'winner-col':''}" data-h="${Math.max(4,r.pct)}" style="height:4%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div><div class="bar-labels">${ranked.map(r=>`<div class="bar-name">${esc(r.name)}</div>`).join('')}</div></div><div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr class="${winnerIds.has(r.id)?'winner-row':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" data-w="${r.pct}" style="width:0%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>${host?`<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex+1<questions.length?'Sonraki Soru':'Bitir'}</button>`:''}</div>`;
-  requestAnimationFrame(() => {
-    el.querySelectorAll('.bar-anchor').forEach(a => { a.style.height = a.dataset.h + '%'; });
-    el.querySelectorAll('.h-fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
-  });
+  requestAnimationFrame(() => { el.querySelectorAll('.bar-anchor').forEach(a => { a.style.height = a.dataset.h + '%'; }); el.querySelectorAll('.h-fill').forEach(f => { f.style.width = f.dataset.w + '%'; }); });
 }
-window.castVote = (targetId) => { const gs = structuredClone(roomData?.gameState); if (!gs || isVotingResultState(gs)) return; gs.votes = gs.votes || {}; gs.votes[myId] = targetId; saveGameState(gs); };
+window.castVote = (targetId) => { if (!roomData?.gameState || isVotingResultState(roomData.gameState)) return; setGameSubpath('votes/' + myId, targetId); };
 window.nextVoteQuestion = () => { if (!isHost()) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); updateGameState(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
 
 function renderQuiz(gs) {
   const el = document.getElementById('quizView'), participants = gs.participants || [], subs = gs.submissions || {}, perP = gs.perPlayer || 2, limit = gs.timeLimit || 25;
   if (gs.phase === 'write') {
-    const doneCount = Object.keys(subs).length;
-    if (isHost() && doneCount >= participants.length && participants.length) { el.dataset.writeForm = ''; updateGameState({ questions: Object.values(subs).flat().sort(() => Math.random() - 0.5), phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() }); return; }
+    const doneCount = participants.filter(p => Array.isArray(subs[p.id]) && subs[p.id].length > 0).length;
+    if (isHost() && participants.length > 0 && doneCount >= participants.length) { el.dataset.writeForm = ''; updateGameState({ questions: Object.values(subs).flat().sort(() => Math.random() - 0.5), phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() }); return; }
     if (subs[myId]) { el.dataset.writeForm = ''; el.innerHTML = `<div class="quiz-card" style="text-align:center;">Bekleniyor (${doneCount}/${participants.length})</div>`; return; }
     if (el.dataset.writeForm === '1') return; el.dataset.writeForm = '1';
     el.innerHTML = `<div class="quiz-card">${Array.from({length:perP},(_,i)=>i+1).map(i=>`<div class="q-block"><div class="q-head"><strong>${i}. Soru</strong><label style="font-size:12px;color:var(--muted);">Doğru Şık <select id="q${i}correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label></div><input id="qq${i}" placeholder="${i}. Soru" /><div class="quiz-opts"><input id="q${i}a" placeholder="A şıkkı"/><input id="q${i}b" placeholder="B şıkkı"/><input id="q${i}c" placeholder="C şıkkı"/><input id="q${i}d" placeholder="D şıkkı"/></div></div>`).join('')}<button class="btn btn-primary btn-lg" onclick="submitQuizQuestions(${perP})">Gönder</button></div>`;
@@ -1329,7 +989,7 @@ function renderQuiz(gs) {
   el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<div class="q-opt ${idx===q.correctIndex?'correct':'dimmed'}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost()?`<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>`:''}</div>`;
 }
 window.submitQuizQuestions = (perP) => {
-  const gs = structuredClone(roomData?.gameState); if (!gs) return;
+  if (!roomData?.gameState) return;
   const me = roomData.players[myId], arr = [];
   for (let i = 1; i <= perP; i++) {
     const text = document.getElementById('qq' + i)?.value.trim();
@@ -1337,9 +997,9 @@ window.submitQuizQuestions = (perP) => {
     if (!text || opts.some(x => !x)) return toast('Tüm alanları doldur.', 'err');
     arr.push({ authorId: myId, authorName: me.name, text, options: opts, correctIndex: Number(document.getElementById(`q${i}correct`)?.value ?? 0) });
   }
-  gs.submissions = gs.submissions || {}; gs.submissions[myId] = arr; saveGameState(gs);
+  setGameSubpath('submissions/' + myId, arr);
 };
-window.answerQuiz = (idx) => { const gs = structuredClone(roomData?.gameState); if (!gs) return; gs.answers = gs.answers || {}; gs.answers[myId] = { idx }; saveGameState(gs); };
+window.answerQuiz = (idx) => { if (!roomData?.gameState) return; setGameSubpath('answers/' + myId, { idx }); };
 window.revealQuiz = (gs) => { const q = gs.questions[gs.qIndex], scores = { ...(gs.scores || {}) }; Object.entries(gs.answers || {}).forEach(([pid, val]) => { if ((typeof val === 'object' ? val?.idx : val) === q.correctIndex) scores[pid] = (scores[pid] || 0) + 100; }); updateGameState({ scores, phase: 'reveal' }); };
 window.nextQuizQ = () => { const gs = roomData.gameState; updateGameState(gs.qIndex + 1 < gs.questions.length ? { qIndex: gs.qIndex + 1, answers: {}, phase: 'play', roundStart: serverNow() } : { phase: 'done' }); };
 
