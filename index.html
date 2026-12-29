@@ -79,14 +79,14 @@
 
   /* 2) Lobby */
   #lobbyScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .lobby-wrap { width: 100%; max-width: 960px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+  .lobby-wrap { width: 100%; max-width: 980px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
   @media (max-width: 820px) { .lobby-wrap { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
   .lobby-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .room-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); background: var(--panel-2); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; }
   .section-title { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
-  .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
   @media (max-width: 600px) { .game-grid { grid-template-columns: 1fr; } }
   .game-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 12px; text-align: left; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
   .game-card:hover:not(.locked) { border-color: #454f66; }
@@ -148,9 +148,6 @@
   .t-pawns { position: absolute; bottom: 2px; left: 2px; right: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 14px; align-items: center; z-index: 12; pointer-events: none; }
   .pawn { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.85); transition: transform 0.15s ease; flex-shrink: 0; }
   .pawn.hopping { transform: scale(1.35) translateY(-5px); z-index: 20; }
-  .tile.path-active { border-color: var(--accent) !important; box-shadow: inset 0 0 0 1.5px var(--accent); z-index: 8; }
-  .tile.target-land { border-color: var(--ok) !important; box-shadow: inset 0 0 0 1.5px var(--ok); z-index: 9; }
-
   .board-center {
     grid-row: 2 / 9; grid-column: 2 / 11;
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
@@ -169,7 +166,6 @@
   }
   .mono-log { width: 100%; flex: 1; min-height: 68px; max-height: 165px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
   .log-item { border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 3px; }
-
   .mono-side { height: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
   .side-player { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 0; overflow: hidden; }
   .side-player.active { border-color: var(--accent); }
@@ -190,27 +186,21 @@
   .vote-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 14px 12px; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 7px; }
   .vote-btn:hover:not(:disabled) { border-color: var(--accent); }
   .vote-btn.picked { border-color: var(--ok); background: rgba(34,197,94,.09); }
-
   .chart-winner { background: var(--panel-2); border: 1px solid rgba(229,169,60,.45); border-radius: 10px; padding: 10px 14px; text-align: center; font-weight: 700; font-size: 15px; color: var(--accent); }
   .bar-chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 44px 14px 12px 44px; position: relative; }
   .bar-chart-grid { position: relative; height: 200px; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0 8px; }
-  .y-line { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(156,163,175,.16); pointer-events: none; }
-  .y-label { position: absolute; left: -38px; transform: translateY(-50%); font-size: 10px; color: var(--muted); font-weight: 600; width: 32px; text-align: right; }
   .bar-col { flex: 1; max-width: 90px; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; }
   .bar-anchor { position: relative; width: 100%; max-width: 56px; min-height: 4px; transition: height 0.55s ease; }
   .bar-pct { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .bar-fill { width: 100%; height: 100%; border-radius: 6px 6px 2px 2px; min-height: 4px; }
   .bar-labels { display: flex; justify-content: space-around; gap: 10px; padding: 7px 8px 0; }
   .bar-name { flex: 1; max-width: 90px; text-align: center; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
   .vote-table-wrap { width: 100%; overflow-x: auto; }
   .vote-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .vote-table th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; padding: 7px 9px; border-bottom: 1px solid var(--border); }
   .vote-table td { padding: 8px 9px; border-bottom: 1px solid rgba(37,43,56,.6); vertical-align: middle; }
   .h-track { width: 100%; min-width: 100px; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
   .h-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
-  .voter-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .v-chip { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); }
 
   /* QUIZ */
   #quizView { height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
@@ -222,10 +212,28 @@
   .q-opt { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 12px; font-weight: 600; text-align: left; }
   .q-opt.selected { border-color: var(--accent); background: rgba(229,169,60,.1); }
   .q-opt.correct { border-color: var(--ok); background: rgba(34,197,94,.16); }
-  .q-opt.wrong { border-color: var(--danger); background: rgba(239,68,68,.16); }
-  .q-opt.eliminated { opacity: 0.25; pointer-events: none; text-decoration: line-through; }
   .timer-track { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
   .timer-fill { height: 100%; background: var(--accent); transition: width 0.2s linear; }
+
+  /* BLIND RANKING */
+  #blindRankingView { height: 100%; overflow-y: auto; padding: 10px; display: flex; justify-content: center; align-items: flex-start; }
+  .br-wrap { width: 100%; max-width: 980px; display: grid; gap: 12px; margin: auto 0; }
+  .br-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
+  @media (max-width: 820px) { .br-grid { grid-template-columns: 1fr; } }
+  .br-stage { background: linear-gradient(135deg, #1b2234, #13161d); border: 1px solid rgba(229,169,60,.45); border-radius: 12px; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+  .br-stage-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+  .br-stage-val { font-size: 26px; font-weight: 800; }
+  .br-slots { display: flex; flex-direction: column; gap: 8px; }
+  .br-slot { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%; text-align: left; color: var(--text); }
+  .br-slot:hover:not(:disabled) { border-color: var(--accent); background: rgba(229,169,60,.08); }
+  .br-slot-num { height: 34px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; background: rgba(255,255,255,.06); }
+  .br-slot-val { font-weight: 700; font-size: 14px; }
+  .br-slot-val.empty { color: var(--muted); font-weight: 500; font-style: italic; }
+  .br-lock-notice { font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.35); border-radius: 10px; padding: 9px 12px; }
+
+  /* SOLO TEST PANEL */
+  #soloBar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: rgba(229,169,60,.1); border-bottom: 1px solid rgba(229,169,60,.35); padding: 6px 14px; font-size: 12px; }
+  .solo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   /* Modal */
   #modalOverlay { position: fixed; inset: 0; background: rgba(5,7,10,.78); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -264,6 +272,8 @@
       <input id="roomCodeInput" type="text" maxlength="6" placeholder="KOD" autocomplete="off" />
       <button id="joinRoomBtn" class="btn">Katıl</button>
     </div>
+    <div class="divider">özel</div>
+    <button id="openSoloBtn" class="btn btn-sm" style="width:100%;">🔒 Solo Test Alanı (Sadece Ben)</button>
   </div>
 </section>
 
@@ -305,6 +315,10 @@
           <span class="g-name">Parti Yarışması</span>
           <span class="g-desc">Süre bonusu • Jokerler</span>
         </button>
+        <button class="game-card" data-game="blindRanking">
+          <span class="g-name">Kör Sıralama</span>
+          <span class="g-desc">22 kategori • Tek seçenek • Canlı ayna</span>
+        </button>
       </div>
       <div class="lobby-settings" id="lobbySettings"></div>
     </div>
@@ -322,6 +336,26 @@
 </section>
 
 <section id="gameShell" class="hidden">
+  <div id="soloBar" class="hidden">
+    <strong>🔒 SOLO TEST ALANI</strong>
+    <div class="solo-controls">
+      <label>Aktif Kimlik:
+        <select id="soloActorSelect"></select>
+      </label>
+      <label>Mod:
+        <select id="soloGameSelect">
+          <option value="blindRanking">Kör Sıralama</option>
+          <option value="monopoly">Monopoly</option>
+          <option value="voting">Rastgele Oylama</option>
+          <option value="quiz">Parti Yarışması</option>
+        </select>
+      </label>
+      <button id="soloStartGameBtn" class="btn btn-sm btn-primary">Başlat</button>
+      <button id="soloResetPinBtn" class="btn btn-sm">PIN Sıfırla</button>
+      <button id="soloExitBtn" class="btn btn-sm btn-ghost-danger">Çıkış</button>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-left">
       <span class="brand-mark"></span>
@@ -342,6 +376,7 @@
     </div>
     <div id="votingView" class="hidden"></div>
     <div id="quizView" class="hidden"></div>
+    <div id="blindRankingView" class="hidden"></div>
   </main>
 </section>
 
@@ -361,12 +396,16 @@ const firebaseConfig = {
   measurementId: "G-Y62WHC5EC1"
 };
 
-let db = null;
-let serverOffset = 0;
-let connFailTimer = null;
-let isFirebaseConnected = false;
+let db = null, serverOffset = 0, connFailTimer = null, isFirebaseConnected = false;
+let isSoloMode = false;
+const SOLO_PIN_KEY = 'bizim_ekip_solo_pin_hash_v1';
 
 function serverNow() { return Date.now() + serverOffset; }
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16);
+}
 
 function setConnDots(state) {
   ['connDotEntry', 'connDotLobby', 'connDotGame'].forEach(id => {
@@ -374,32 +413,17 @@ function setConnDots(state) {
     if (el) el.className = 'status-dot' + (state ? ' ' + state : '');
   });
 }
-
 function showConnErr(msg) {
-  ['connErrEntry', 'connErrLobby'].forEach(id => {
-    const box = document.getElementById(id);
-    if (box) box.classList.remove('hidden');
-  });
-  const t1 = document.getElementById('connErrEntryText');
-  const t2 = document.getElementById('connErrLobbyText');
-  if (t1) t1.textContent = msg;
-  if (t2) t2.textContent = msg;
+  ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
+  if (document.getElementById('connErrEntryText')) document.getElementById('connErrEntryText').textContent = msg;
+  if (document.getElementById('connErrLobbyText')) document.getElementById('connErrLobbyText').textContent = msg;
 }
-
 function hideConnErr() {
-  ['connErrEntry', 'connErrLobby'].forEach(id => {
-    const box = document.getElementById(id);
-    if (box) box.classList.add('hidden');
-  });
+  ['connErrEntry', 'connErrLobby'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
 }
-
 function withTimeout(promise, ms = 9000, label = 'İşlem zaman aşımına uğradı.') {
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))
-  ]);
+  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error(label)), ms))]);
 }
-
 function explainFbError(err) {
   const txt = String(err?.code || err?.message || err || '');
   if (txt.includes('PERMISSION_DENIED')) return 'Veritabanı izni reddedildi.';
@@ -408,59 +432,27 @@ function explainFbError(err) {
 }
 
 function initFirebase() {
-  if (typeof firebase === 'undefined' || !firebase.database) {
-    setConnDots('err');
-    showConnErr('Firebase SDK yüklenemedi.');
-    return;
-  }
+  if (typeof firebase === 'undefined' || !firebase.database) { setConnDots('err'); showConnErr('Firebase SDK yüklenemedi.'); return; }
   try {
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     db = firebase.database();
-
     db.ref('.info/serverTimeOffset').on('value', s => { serverOffset = s.val() || 0; });
     db.ref('.info/connected').on('value', snap => {
-      if (snap.val() === true) {
-        isFirebaseConnected = true;
-        clearTimeout(connFailTimer);
-        connFailTimer = null;
-        setConnDots('ok');
-        hideConnErr();
-      } else {
+      if (snap.val() === true) { isFirebaseConnected = true; clearTimeout(connFailTimer); connFailTimer = null; setConnDots('ok'); hideConnErr(); }
+      else {
         isFirebaseConnected = false;
-        if (!connFailTimer) {
-          setConnDots('');
-          connFailTimer = setTimeout(() => {
-            if (!isFirebaseConnected) {
-              setConnDots('err');
-              showConnErr('Sunucuya ulaşılamıyor.');
-            }
-          }, 5000);
-        }
+        if (!connFailTimer) { setConnDots(''); connFailTimer = setTimeout(() => { if (!isFirebaseConnected) { setConnDots('err'); showConnErr('Sunucuya ulaşılamıyor.'); } }, 5000); }
       }
     });
-  } catch (err) {
-    setConnDots('err');
-    showConnErr(explainFbError(err));
-  }
+  } catch (err) { setConnDots('err'); showConnErr(explainFbError(err)); }
 }
 
 async function retryConnection() {
   if (!db) return initFirebase();
-  clearTimeout(connFailTimer);
-  connFailTimer = null;
-  setConnDots('');
-  try {
-    db.goOffline();
-    setTimeout(() => db.goOnline(), 150);
-    await withTimeout(db.ref('_conn_check').once('value'), 6000, 'Sunucu yanıt vermedi.');
-    toast('Bağlantı sağlandı.', 'ok');
-  } catch (err) {
-    setConnDots('err');
-    showConnErr(explainFbError(err));
-    toast(explainFbError(err), 'err');
-  }
+  clearTimeout(connFailTimer); connFailTimer = null; setConnDots('');
+  try { db.goOffline(); setTimeout(() => db.goOnline(), 150); await withTimeout(db.ref('_conn_check').once('value'), 6000); toast('Bağlantı sağlandı.', 'ok'); }
+  catch (err) { setConnDots('err'); showConnErr(explainFbError(err)); }
 }
-
 document.getElementById('retryConnEntryBtn').onclick = retryConnection;
 document.getElementById('retryConnLobbyBtn').onclick = retryConnection;
 
@@ -469,38 +461,21 @@ const OFFLINE_CLEANUP_MS = 30000;
 
 function readPermanentUid() {
   let uid = localStorage.getItem('bizim_ekip_uid');
-  if (!uid) {
-    uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-    localStorage.setItem('bizim_ekip_uid', uid);
-  }
+  if (!uid) { uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); localStorage.setItem('bizim_ekip_uid', uid); }
   return uid;
 }
-
 let isTestTab = !!sessionStorage.getItem('bizim_ekip_test_uid');
 let myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid();
 
-function getSavedName() {
-  return isTestTab ? (sessionStorage.getItem('bizim_ekip_test_name') || '') : (localStorage.getItem('bizim_ekip_name') || '');
-}
-function saveName(name) {
-  if (isTestTab) sessionStorage.setItem('bizim_ekip_test_name', name);
-  else localStorage.setItem('bizim_ekip_name', name);
-}
-function saveActiveRoom(code) {
-  sessionStorage.setItem('bizim_ekip_active_room', code);
-  if (!isTestTab) localStorage.setItem('bizim_ekip_last_room', code);
-}
-function clearActiveRoom() {
-  sessionStorage.removeItem('bizim_ekip_active_room');
-  if (!isTestTab) localStorage.removeItem('bizim_ekip_last_room');
-}
-function getLastRoom() {
-  return sessionStorage.getItem('bizim_ekip_active_room') || (!isTestTab ? localStorage.getItem('bizim_ekip_last_room') : null);
-}
+function getSavedName() { return isTestTab ? (sessionStorage.getItem('bizim_ekip_test_name') || '') : (localStorage.getItem('bizim_ekip_name') || ''); }
+function saveName(name) { if (isTestTab) sessionStorage.setItem('bizim_ekip_test_name', name); else localStorage.setItem('bizim_ekip_name', name); }
+function saveActiveRoom(code) { sessionStorage.setItem('bizim_ekip_active_room', code); if (!isTestTab) localStorage.setItem('bizim_ekip_last_room', code); }
+function clearActiveRoom() { sessionStorage.removeItem('bizim_ekip_active_room'); if (!isTestTab) localStorage.removeItem('bizim_ekip_last_room'); }
+function getLastRoom() { return sessionStorage.getItem('bizim_ekip_active_room') || (!isTestTab ? localStorage.getItem('bizim_ekip_last_room') : null); }
 
 let roomCode = null, roomRef = null, roomData = null, connectedRef = null, connectedHandler = null, hasSeenSelf = false;
 let hostCountdownTimer = null, uiTickInterval = null, quizTickInterval = null, cleanupInterval = null;
-let myLocalVoteLock = false, autoVoteResultKey = null, localVoteResultOverrideKey = null, voteAutoFallbackTimer = null, voteAutoHostTimer = null, voteOpeningKey = null;
+let myLocalVoteLock = false, autoVoteResultKey = null, localVoteResultOverrideKey = null, voteAutoFallbackTimer = null, voteAutoHostTimer = null;
 let diceAnimInterval = null, lastDiceAnimKey = '', activeMoveRunnerId = null, lastObservedMoveId = null, visualPawnOverride = null, rollFinishTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
@@ -508,36 +483,25 @@ const urlOda = urlParams.get('oda') ? urlParams.get('oda').trim().toUpperCase().
 if (urlOda) document.getElementById('roomCodeInput').value = urlOda;
 if (getSavedName()) document.getElementById('playerNameInput').value = getSavedName();
 
-function esc(str) {
-  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
+function esc(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function toast(msg, type = '') {
   const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.textContent = msg;
+  el.className = 'toast ' + type; el.textContent = msg;
   document.getElementById('toastContainer').appendChild(el);
   setTimeout(() => el.remove(), 3800);
 }
-function randCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s = '';
-  for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return s;
-}
-function sortedPlayers(playersObj) {
-  return Object.values(playersObj || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-}
-function isHost() { return !!(roomData && roomData.hostId === myId); }
+function randCode() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 4 }, () => c[Math.floor(Math.random() * c.length)]).join(''); }
+function sortedPlayers(playersObj) { return Object.values(playersObj || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)); }
+function isHost() { return isSoloMode || !!(roomData && roomData.hostId === myId); }
 function showModal(title, bodyHtml, actionsHtml) {
-  document.getElementById('modalBox').innerHTML = `
-    <div class="modal-title">${title}</div>
-    <div class="modal-body">${bodyHtml}</div>
-    <div class="modal-actions">${actionsHtml}</div>
-  `;
+  document.getElementById('modalBox').innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`;
   document.getElementById('modalOverlay').classList.remove('hidden');
 }
 function hideModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
 
+/* =========================================================
+   VERİ HAVUZLARI
+   ========================================================= */
 const BOARD_TILES = [
   { id: 0, name: 'Başlangıç', type: 'start', r: 9, c: 11 },
   { id: 1, name: 'Eskişehir Bağları', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 10 },
@@ -625,15 +589,157 @@ const VOTING_BY_CAT = {
   'Kişilik & Alışkanlık': ['En kolay gaza gelen kim?', 'En inatçı kim?', 'Fark etmez diyen kim?', 'En çok erteleyen kim?', 'En iyi taklit yapan kim?']
 };
 const VOTING_ALL = Object.entries(VOTING_BY_CAT).flatMap(([cat, arr]) => arr.map(text => ({ cat, text })));
-const QUIZ_IDEAS = ['En çok sevdiğim yemek?', 'Uykusuzken ilk vazgeçtiğim şey?', 'En sık geç kalma bahanem?', 'Gece 3’te ne çekerim?', 'En hızlı ne sinirlendirir?'];
 
+const MEGA_BLIND_RANKING_POOL = [
+  { id: "food_1", category: "Gece & Yemek Krizi", question: "Gece 3'te acıktın, ilk ne yersin?", options: ["Kokoreç", "Lahmacun", "İskender", "Bol malzemeli pizza", "Tavuk döner", "Çiğ köfte dürüm", "Sucuk ekmek", "Kıymalı pide", "Tantuni", "Mercimek çorbası", "Islak hamburger", "Soğuk makarna"] },
+  { id: "food_2", category: "Gece & Yemek Krizi", question: "Ömrün boyunca tek bir kahvaltılıkla yaşayacaksın:", options: ["Menemen", "Kaşarlı tost", "Simit + peynir", "Sucuklu yumurta", "Su böreği", "Pankek", "Avokadolu ekmek", "Poğaça", "Omlet", "Krep", "Yumurtalı ekmek"] },
+  { id: "food_3", category: "Gece & Yemek Krizi", question: "Çayın veya kahvenin yanına en iyi giden tatlı?", options: ["Baklava", "Fırın sütlaç", "Tiramisu", "San Sebastian cheesecake", "Künefe", "Brownie", "Trileçe", "Kazandibi", "Ekler", "Profiterol", "Mozaik pasta"] },
+  { id: "food_4", category: "Gece & Yemek Krizi", question: "Sokak lezzetlerinde zirve hangisi?", options: ["Midye dolma", "Kumru", "Kumpir", "Börekçi kol böreği", "Balık ekmek", "Halka tatlı", "Pilav üstü tavuk", "Söğüş", "Waffle", "Simitçi poğaçası"] },
+  { id: "tr_1", category: "Türkiye Günlük Hayat", question: "En çekilmez günlük şehir çilesi?", options: ["Sabah 8 trafiği", "Yağmurda şemsiyesiz kalmak", "Kalabalık otobüste ayakta gitmek", "İnternetin tam maç anında kopması", "Fatura ödeme günü", "Hafta sonu AVM sırası", "Bozulan asansör", "Sıcakta klimanın çalışmaması", "Gürültülü üst komşu", "Kuryenin zili bulamaması"] },
+  { id: "tr_2", category: "Türkiye Günlük Hayat", question: "Türkiye'de bir yaz akşamını en çok ne güzelleştirir?", options: ["Sahilde çay", "Dondurma kuyruğu", "Açık hava sineması", "Mangal kokusu", "Balkonda çekirdek", "Buz gibi karpuz", "Gece yürüyüşü", "Vapur esintisi", "Canlı müzik", "Yazlıkta kart oyunu"] },
+  { id: "tr_3", category: "Türkiye Günlük Hayat", question: "Türk aile evinde duyulabilecek en klasik cümle?", options: ["Üzerine bir şey al", "Ayakkabıları dışarıda çıkar", "Oda yine savaş alanı", "Misafir gelecek toparlan", "Işığı kapat boşa yanmasın", "Ne zaman yatacaksın?", "Dışarıda yemek yeme evde var", "Telefonu elinden bırak", "Bu kadar su içilir mi?", "Çay koydum gel"] },
+  { id: "travel_1", category: "Dünya Şehirleri & Seyahat", question: "Tek biletle 1 haftalığına nereye kaçarsın?", options: ["Tokyo", "Roma", "New York", "Lizbon", "Londra", "Paris", "Barcelona", "Amsterdam", "Seul", "Prag", "Viyana", "Singapur"] },
+  { id: "travel_2", category: "Dünya Şehirleri & Seyahat", question: "Uzun uçuşta yanında olmasını en çok isteyeceğin şey?", options: ["Cam kenarı koltuk", "Gürültü önleyici kulaklık", "Boş yan koltuk", "Sınırsız Wi-Fi", "Rahat boyun yastığı", "İyi film arşivi", "Sıcak yemek", "Uyku bandı", "Powerbank", "Bol su"] },
+  { id: "travel_3", category: "Dünya Şehirleri & Seyahat", question: "Tatil planında en çok can sıkan aksilik?", options: ["Uçağın 5 saat rötar yapması", "Valizin kaybolması", "Otelin fotoğraftaki gibi çıkmaması", "Bütün hafta yağmur yağması", "Yanlış tarihli bilet", "Aşırı kalabalık plaj", "Kötü kahvaltı", "Yol tutması", "Güneş yanığı", "Şarj aletini unutmak"] },
+  { id: "sport_1", category: "Futbol & Spor", question: "Bir maçı izlerken en çok geren an?", options: ["90+5'te penaltı", "Direkten dönen top", "VAR incelemesi", "Kırmızı kart", "Boş kaleye kaçan gol", "Uzayan uzatma dakikaları", "Sarı kart sınırı", "Yanlış ofsayt kararı", "Kalecinin boşa çıkması", "Taç çizgisinde kavga"] },
+  { id: "sport_2", category: "Futbol & Spor", question: "İzlemekten en çok keyif aldığın spor organizasyonu?", options: ["Dünya Kupası", "Şampiyonlar Ligi", "Olimpiyatlar", "NBA Playoffları", "Formula 1", "Avrupa Şampiyonası", "Wimbledon Tenis", "UFC Gecesi", "EuroLeague Final Four", "Tour de France"] },
+  { id: "sport_3", category: "Futbol & Spor", question: "Halı sahada en sinir bozan oyuncu tipi?", options: ["Hiç pas vermeyen", "Kaleye geçmek istemeyen", "Sürekli hakemlik yapan", "Bütün maç sadece yürüyen", "Her pozisyonda faul isteyen", "Gereksiz sert giren", "Geç gelip ısınmayan", "Pozisyon kaçırınca el kol yapan", "Skoru abartan", "Topu taca diken"] },
+  { id: "game_1", category: "Oyun & Dijital Kültür", question: "Gece uykunu en çok bölen dijital tuzak?", options: ["Bir el daha diyip 3 saat oynamak", "Shorts / Reels kaydırmak", "Sabahki güncelleme bekleme", "Yeni çıkan dizi bölümü", "YouTube belgesel zinciri", "Arkadaşlarla sesli sohbet", "Dereceli maç serisi", "İndirim sepeti hazırlamak", "Eski kliplere bakmak", "Wiki'de konudan konuya atlamak"] },
+  { id: "game_2", category: "Oyun & Dijital Kültür", question: "Oyunda en çok sinir bozan durum?", options: ["Anlık ping fırlaması", "Elektriklerin gitmesi", "Save almadan kapanma", "AFK kalan takım arkadaşı", "Son boss'ta tek yemek", "Klavye/mouse pilinin bitmesi", "Büyük dosya indirme hatası", "Hileci rakip", "Hatalı güncelleme", "Sesli sohbette sesin gitmesi"] },
+  { id: "cinema_1", category: "Sinema & Dizi", question: "Tek oturuşta bitirmek isteyeceğin tür?", options: ["Bilim kurgu", "Suç / Gerilim", "Kara komedi", "Mini dizi", "Psikolojik drama", "Aksiyon", "Distopya", "Gizem / Dedektiflik", "Belgesel", "Tarihi dönem"] },
+  { id: "cinema_2", category: "Sinema & Dizi", question: "Sinemada en çok rahatsız eden izleyici tipi?", options: ["Telefon ekranı parlatan", "Sürekli konuşan", "Mısır poşetini bağırtan", "Spoiler veren", "Koltuğu tekmeleyen", "Geç gelip yer arayan", "Alakasız yerde gülen", "Önüne eğilen", "Ayakkabısını çıkaran", "Flaşla story çeken"] },
+  { id: "music_1", category: "Müzik & Pop Kültür", question: "Uzun yolculukta playlist'i kurtaran tarz?", options: ["90'lar Türkçe pop", "Rock klasikleri", "Elektronik / House", "Akustik gece şarkıları", "Hip-Hop / Rap", "Film müzikleri", "Indie alternatif", "Jazz / Lo-fi", "Eski Anadolu rock", "R&B"] },
+  { id: "music_2", category: "Müzik & Pop Kültür", question: "Konserde en çok keyif kaçıran şey?", options: ["Herkesin telefon kaldırması", "Ses sisteminin patlaması", "Aşırı kalabalık giriş", "Yağmur başlaması", "Sahneyi görememek", "Şarkının yarım bırakılması", "Pahalı su/içecek", "Geç başlayan grup", "Kötü dönüş trafiği", "Şarjın bitmesi"] },
+  { id: "social_1", category: "İlişkiler & Sosyal", question: "İnsanlardan en hızlı soğutan tavır?", options: ["Mesajlara günler sonra dönmek", "Sürekli bahane üretmek", "Başkasının arkasından konuşmak", "Her şeyi ben bilirim demek", "Sürekli geç kalmak", "Sözünü tutmamak", "Aşırı ego", "Kararsızlık", "Telefondan kopamamak", "Dinlemeyip söz kesmek"] },
+  { id: "social_2", category: "İlişkiler & Sosyal", question: "Arkadaş grubunda en kurtarıcı rol?", options: ["Planı organize eden", "Mekân bulan", "Ortamı güldüren", "Fotoğraf çeken", "Hesabı bölen", "Arabası olan", "Krizi çözen", "Her şeye uyan", "Müzik açan", "Siparişi toplayan"] },
+  { id: "social_3", category: "İlişkiler & Sosyal", question: "İlk buluşmada en çok risk oluşturan konu?", options: ["Eski sevgiliden bahsetmek", "Sadece kendinden konuşmak", "Garsona kaba davranmak", "Hesap gerginliği", "Telefonu kaldırmamak", "Aşırı özel sorular", "Geç kalıp özür dilememek", "Sürekli şikâyet etmek", "Aile baskısı", "Siyaset tartışması"] },
+  { id: "history_1", category: "Tarih & Bilim", question: "Keşke o ana ışınlanıp izleseydim dediğin olay?", options: ["Ay'a ilk iniş", "Matbaanın icadı", "Antik Mısır piramit yapımı", "İlk uçuş", "Rönesans dönemi", "İnternetin ilk günü", "Elektriğin keşfi", "Dinozorlar çağı", "Uzay istasyonu", "İstanbul'un fethi"] },
+  { id: "history_2", category: "Tarih & Bilim", question: "İnsanlığın en büyük icadı hangisi?", options: ["Elektrik", "İnternet", "Antibiyotik", "Tekerlek", "Matbaa", "Uçak", "Buzdolabı", "Akıllı telefon", "Pusula", "Güneş paneli"] },
+  { id: "life_1", category: "Hayat & Kararlar", question: "5 yıl ıssız adada hayatta kalmak için ilk seçeceğin?", options: ["Çakmak", "Su arıtma filtresi", "Çok amaçlı bıçak", "Sağlam halat", "Pusula", "İlk yardım çantası", "Güneş enerjili fener", "Çadır", "Olta takımı", "Metal tencere"] },
+  { id: "life_2", category: "Hayat & Kararlar", question: "Sabah alarmı çalınca en tehlikeli refleks?", options: ["5 dakika daha demek", "Telefonu tamamen kapatmak", "Sosyal medyaya dalmak", "Kalkmadan tavana bakmak", "Alarmı sessize almak", "Soğuk suyla yüz yıkamamak", "Tekrar yorganı çekmek", "Geç kalma hesabı yapmak", "Sürekli ertele tuşu", "Kahveyi unutmak"] },
+  { id: "absurd_1", category: "Süper Güçler & Absürt", question: "Tek bir süper güç seçme hakkın olsa?", options: ["Işınlanma", "Görünmezlik", "Zamanı durdurma", "Zihin okuma", "Uçmak", "Tüm dilleri bilmek", "Geleceği 10 saniye görmek", "Hiç yorulmamak", "Sınırsız hafıza", "Hayvanlarla konuşmak"] },
+  { id: "absurd_2", category: "Süper Güçler & Absürt", question: "Zombi istilasında ilk gün kurtulmak için kritik şey?", options: ["Sessiz ayakkabı", "Dolu araba deposu", "Sağlam sırt çantası", "Telsiz", "Konserve stok", "Yüksek katlı bina", "El feneri + pil", "İlk yardım kiti", "Harita", "İyi kondisyon"] },
+  { id: "work_1", category: "İş, Okul & Üretkenlik", question: "Çalışma/ders moduna girerken en çok odak bozan şey?", options: ["Telefon bildirimleri", "Gereksiz toplantılar", "Yavaş bilgisayar", "Gürültülü ortam", "Açlık hissi", "Uykusuzluk", "Dağınık masa", "Anlık mesajlaşmalar", "Şarkı seçmeye dalmak", "40 açık sekme"] },
+  { id: "work_2", category: "İş, Okul & Üretkenlik", question: "Bir sunum veya toplantıda en kurtarıcı cümle?", options: ["Ekranımı görebiliyor musunuz?", "Buna sonra detaylı dönelim", "Sesim geliyor mu?", "Aslında tam buna gelecektim", "Özetle aynı noktadayız", "Notumu aldım", "Sonraki slayta geçelim", "Ufak bir bağlantı sorunu", "Harika bir soru", "Yazılı iletelim"] },
+  { id: "tech_1", category: "Teknoloji & Gelecek", question: "Hayattan tamamen çıksa en çok zorlayacak teknoloji?", options: ["Harita / GPS", "Anlık mesajlaşma", "Bankacılık uygulaması", "Arama motoru", "Bluetooth kulaklık", "Bulut depolama", "Video platformları", "Mobil internet", "Şifre yöneticisi", "QR ödeme"] },
+  { id: "tech_2", category: "Teknoloji & Gelecek", question: "Telefonun şarjı %2'ye düştüğünde en çok panik yaptıran durum?", options: ["Bilmediğin yerde yol aramak", "Bilet / QR kod göstermek", "Önemli mesaj beklemek", "Uçağa/otobüse binmek", "Arkadaşlarla buluşmak", "Ödeme yapmak", "Taksi çağırmak", "Alarm kurmamış olmak", "Görüşmeye bağlanmak", "Anahtarı unutmak"] },
+  { id: "money_1", category: "Alışveriş & Para", question: "Pişman etmeyen en iyi harcama kalemi?", options: ["Rahat ayakkabı", "İyi bir yatak", "Kaliteli kulaklık", "Seyahat bileti", "Sevdiğin bir yemek", "Hızlı şarj aleti", "Ergonomik sandalye", "Sıcak bir mont", "Kahve makinesi", "Kitap / kurs"] },
+  { id: "money_2", category: "Alışveriş & Para", question: "İnsanların en sık pişman olduğu alışveriş?", options: ["Bir kere giyilen kıyafet", "Ucuz ama bozulan alet", "Açken alınan abur cubur", "Kullanılmayan spor aleti", "İndirimde alınan gereksiz şey", "Yanlış numara ayakkabı", "Unutulan abonelikler", "Pahalı ama tatsız mekan", "Stoklanan kozmetik", "Kargo için eklenen ürün"] },
+  { id: "nature_1", category: "Doğa, Mevsim & Atmosfer", question: "Hangi hava ve ortam ikilisi seni anında sıfırlar?", options: ["Yağmur sesi + cam kenarı", "Karlı sabah + sıcak çay", "Deniz kenarı + gün batımı", "Orman yürüyüşü", "Serin yaz gecesi", "Güneşli pazar kahvaltısı", "Sisli dağ yolu", "Rüzgarlı sahil", "Sonbahar parkı", "Çöl gecesi"] },
+  { id: "taste_1", category: "Mini İkilemler & Zevkler", question: "Bir evde olmazsa olmaz konfor detayı?", options: ["Hızlı internet", "Sıcak su ve iyi duş", "Büyük ve rahat kanepe", "İyi yalıtım", "Doğal güneş ışığı", "Balkon veya teras", "Düzenli mutfak", "Klima dengesi", "Yeterli priz", "Karanlık uyku perdesi"] },
+  { id: "nostalgia_1", category: "Türkiye Nostaljisi", question: "Çocukluk pazarlarının en özlenen detayı hangisi?", options: ["CRT TV çizgi film kuşağı", "Kaset doldurtma listesi", "Saklambaç ve körebe", "Atari salonu jetonu", "Cips tasosu", "CD'den oyun kurma", "Veresiye defteri", "Sokak macuncusu", "Eski ansiklopediler", "Dolaşan kulaklık", "Kale direği çantalar"] },
+  { id: "nostalgia_2", category: "Türkiye Nostaljisi", question: "Okul dönüşü en mutlu eden sahne hangisi?", options: ["Çantayı kapıya atmak", "Ekmek arası salça-yağ", "Yağmurda teneffüs", "Yeni defter kokusu", "Karne günü kahvesi", "Yaz tatili son gün", "Kantin tostunun kenarı", "Sıraya yazılmamak", "Harita metodu defteri", "Sınıfça maç", "Ödev iptali"] },
+  { id: "nostalgia_3", category: "Türkiye Nostaljisi", question: "Eski internet kafelerin en ikonik anı?", options: ["Masa 12 süre uyarısı", "Kopuk kulaklık süngeri", "LAN party bağırmaları", "Winamp skin", "Flash bellek virüsü", "Arkaya çökme", "Cipsli klavye", "Gece paketi sabahı", "MSN titreşimi", "İndirme %99'da kalma"] },
+  { id: "world_cuisine_1", category: "Dünya Mutfağı", question: "Tek bir ülkenin mutfağını ömür boyu seçsen hangisi?", options: ["İtalyan", "Japon", "Meksika", "Tayland", "Fransız", "İspanyol", "Çin", "Kore", "Hint", "Lübnan / Levant", "Yunan"] },
+  { id: "world_cuisine_2", category: "Dünya Mutfağı", question: "Dünya sokak yemeklerinden gece yarısı en çok açan hangisi?", options: ["Takoyaki", "Street taco", "Banh mi", "Neapolitan pizza dilimi", "Falafel dürüm", "Gyoza", "Churros + çikolata", "Empanada", "Bao bun", "Pretzel", "Arepa"] },
+  { id: "world_cuisine_3", category: "Dünya Mutfağı", question: "İlk kez denediğinde beklentini en çok aşan lezzet?", options: ["Gerçek ramen", "Odun fırını pizza", "Taze guacamole", "Matcha tatlısı", "Kore çıtır tavuk", "Fransız makaron", "Acılı Thai erişte", "Elmalı strudel", "İspanyol churros", "Sarımsaklı soslu tavuk"] },
+  { id: "scifi_1", category: "Bilim Kurgu & Uzay", question: "İlk insanlı koloni nereye kurulsa en havalı olur?", options: ["Mars krater üssü", "Ay'ın karanlık yüzü", "Europa uydusu", "Satürn yörüngesi", "Yüksek irtifa balon şehri", "Okyanus altı kubbesi", "Asteroit madeni", "Yörünge asansörü", "Kutup sığınağı", "Güneş gözlem uydusu"] },
+  { id: "scifi_2", category: "Bilim Kurgu & Uzay", question: "Uzay yolculuğunda en kritik sistem hangisi?", options: ["Oksijen geri dönüşümü", "Radyasyon kalkanı", "Yapay yerçekimi", "Işık hızına yakın motor", "Tamir robotu", "Uyku kapsülü", "Kuantum iletişim", "Su arıtma çekirdeği", "Navigasyon yapay zekâsı", "Kaçış kapsülü"] },
+  { id: "arch_1", category: "Mimari & Mekân Estetiği", question: "İçinde bir hafta yaşamak isteyeceğin yapı tarzı?", options: ["Cam cepheli orman evi", "Brütalist beton loft", "Tarihi taş konak", "Japon ahşap ev", "Akdeniz beyaz villası", "Kütüphane daire", "Deniz feneri", "İskandinav kabini", "Çatı katı stüdyosu", "Avlulu ev"] },
+  { id: "career_1", category: "Meslekler & Roller", question: "Bir günlüğüne denemek isteyeceğin iş?", options: ["Film yönetmeni", "Gezi fotoğrafçısı", "Mutfak şefi", "F1 mühendisi", "Radyo programcısı", "Müze küratörü", "Oyun tasarımcısı", "Pilot", "Ses mühendisi", "Kitap editörü"] },
+  { id: "hacks_1", category: "Günlük Hileler & Konfor", question: "Hayatı en çok kolaylaştıran küçük detay?", options: ["Uzun şarj kablosu", "Otomatik karanlık mod", "Sesli not çevirisi", "Tek tuş kopyala-yapıştır", "Hızlı ısıtma", "Anahtarsız kilit", "Akıllı alarm erteleme", "Bulut sekme senkronu", "Gürültü filtreli mikrofon", "Tek tık iade"] }
+];
+
+function shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function pickBlindRankingRound(usedQuestionIds = [], usedOptionKeys = [], recentCategories = []) {
+  const notUsed = MEGA_BLIND_RANKING_POOL.filter(q => !usedQuestionIds.includes(q.id));
+  const basePool = notUsed.length > 0 ? notUsed : MEGA_BLIND_RANKING_POOL;
+  const cooledPool = basePool.filter(q => !recentCategories.includes(q.category));
+  const pool = cooledPool.length > 0 ? cooledPool : basePool;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const freshOpts = chosen.options.filter(o => !usedOptionKeys.includes(`${chosen.id}:${o}`));
+  const seenOpts = chosen.options.filter(o => usedOptionKeys.includes(`${chosen.id}:${o}`));
+  const deck = [...shuffleArr(freshOpts), ...shuffleArr(seenOpts)].slice(0, 5);
+  return {
+    questionId: chosen.id, category: chosen.category, question: chosen.question,
+    deck, currentIndex: 0, slots: { 1: null, 2: null, 3: null, 4: null, 5: null }, status: 'playing'
+  };
+}
+
+/* =========================================================
+   SOLO TEST ALANI (PIN Korumalı, Sadece Yerel)
+   ========================================================= */
+function saveGameState(nextGs) {
+  if (isSoloMode) { roomData.gameState = nextGs; renderAll(); return Promise.resolve(); }
+  if (!roomRef) return Promise.resolve();
+  return roomRef.child('gameState').set(nextGs).catch(err => toast(explainFbError(err), 'err'));
+}
+function updateGameState(patch) {
+  if (isSoloMode) { roomData.gameState = { ...(roomData.gameState || {}), ...patch }; renderAll(); return Promise.resolve(); }
+  if (!roomRef) return Promise.resolve();
+  return roomRef.child('gameState').update(patch).catch(err => toast(explainFbError(err), 'err'));
+}
+
+function enterSoloSandbox() {
+  isSoloMode = true;
+  if (roomRef) { roomRef.off(); roomRef = null; }
+  const soloPlayers = {
+    solo_1: { id: 'solo_1', name: 'Test 1 (Sen)', color: PAWN_COLORS[0], ready: true, online: true, joinedAt: 1 },
+    solo_2: { id: 'solo_2', name: 'Test 2 (Bot)', color: PAWN_COLORS[1], ready: true, online: true, joinedAt: 2 },
+    solo_3: { id: 'solo_3', name: 'Test 3 (Bot)', color: PAWN_COLORS[2], ready: true, online: true, joinedAt: 3 },
+    solo_4: { id: 'solo_4', name: 'Test 4 (Bot)', color: PAWN_COLORS[3], ready: true, online: true, joinedAt: 4 }
+  };
+  myId = 'solo_1';
+  roomCode = 'SOLO';
+  roomData = { code: 'SOLO', hostId: 'solo_1', phase: 'playing', selectedGame: 'blindRanking', settings: { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 }, players: soloPlayers, gameState: null };
+
+  const actorSel = document.getElementById('soloActorSelect');
+  actorSel.innerHTML = Object.values(soloPlayers).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  actorSel.value = myId;
+  actorSel.onchange = e => { myId = e.target.value; renderAll(); };
+
+  document.getElementById('soloBar').classList.remove('hidden');
+  document.getElementById('soloGameSelect').value = 'blindRanking';
+  startSelectedGame('blindRanking');
+  toast('Solo Test Alanı aktif (yalnızca sende).', 'ok');
+}
+
+document.getElementById('openSoloBtn').onclick = () => {
+  const savedHash = localStorage.getItem(SOLO_PIN_KEY);
+  if (!savedHash) {
+    const pin = prompt('Solo Test Alanı için ilk kez özel PIN belirle (en az 4 karakter):');
+    if (!pin || pin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err');
+    localStorage.setItem(SOLO_PIN_KEY, simpleHash(pin.trim()));
+    toast('Özel PIN kaydedildi.', 'ok');
+    enterSoloSandbox();
+  } else {
+    const pin = prompt('Solo Test Alanı PIN:');
+    if (!pin) return;
+    if (simpleHash(pin.trim()) !== savedHash) return toast('Hatalı PIN! Bu alana sadece sahibi girebilir.', 'err');
+    enterSoloSandbox();
+  }
+};
+document.getElementById('soloStartGameBtn').onclick = () => {
+  const g = document.getElementById('soloGameSelect').value;
+  roomData.selectedGame = g;
+  startSelectedGame(g);
+};
+document.getElementById('soloResetPinBtn').onclick = () => {
+  const newPin = prompt('Yeni PIN belirle (en az 4 karakter):');
+  if (!newPin || newPin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err');
+  localStorage.setItem(SOLO_PIN_KEY, simpleHash(newPin.trim()));
+  toast('PIN güncellendi.', 'ok');
+};
+document.getElementById('soloExitBtn').onclick = () => {
+  isSoloMode = false;
+  myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid();
+  document.getElementById('soloBar').classList.add('hidden');
+  leaveRoomLocal('Solo Test Alanından çıkıldı.', false);
+};
+
+/* =========================================================
+   FIREBASE ODA YÖNETİMİ
+   ========================================================= */
 function attachRoomListeners(code, name, color) {
   if (roomRef) roomRef.off();
-  roomCode = code;
-  roomRef = db.ref('rooms/' + code);
-  hasSeenSelf = false;
-  saveActiveRoom(code);
-
+  roomCode = code; roomRef = db.ref('rooms/' + code); hasSeenSelf = false; saveActiveRoom(code);
   const myPlayerRef = roomRef.child('players/' + myId);
   if (connectedRef && connectedHandler) connectedRef.off('value', connectedHandler);
   connectedRef = db.ref('.info/connected');
@@ -647,61 +753,37 @@ function attachRoomListeners(code, name, color) {
     }
   };
   connectedRef.on('value', connectedHandler);
-
   roomRef.on('value', snap => {
     const val = snap.val();
     if (!val) return leaveRoomLocal('Oda kapandı.', true);
     if (val.players && val.players[myId]) hasSeenSelf = true;
     else if (hasSeenSelf) return leaveRoomLocal('Odadan çıkarıldın.', true);
-    roomData = val;
-    ensureHostAlive();
-    renderAll();
-  }, err => {
-    showConnErr(explainFbError(err));
-    toast(explainFbError(err), 'err');
-  });
-
-  clearInterval(cleanupInterval);
-  cleanupInterval = setInterval(cleanupGhostPlayers, 5000);
+    roomData = val; ensureHostAlive(); renderAll();
+  }, err => { showConnErr(explainFbError(err)); toast(explainFbError(err), 'err'); });
+  clearInterval(cleanupInterval); cleanupInterval = setInterval(cleanupGhostPlayers, 5000);
   history.replaceState(null, '', location.pathname + '?oda=' + code);
 }
 
 function cleanupGhostPlayers() {
-  if (!roomData || !roomData.players || !roomRef || roomData.phase !== 'lobby' || !isHost()) return;
+  if (isSoloMode || !roomData?.players || !roomRef || roomData.phase !== 'lobby' || !isHost()) return;
   const now = serverNow();
-  Object.values(roomData.players).forEach(p => {
-    if (p.id !== myId && p.online === false && p.lastSeen && (now - p.lastSeen > OFFLINE_CLEANUP_MS)) {
-      roomRef.child('players/' + p.id).remove().catch(() => {});
-    }
-  });
+  Object.values(roomData.players).forEach(p => { if (p.id !== myId && p.online === false && p.lastSeen && (now - p.lastSeen > OFFLINE_CLEANUP_MS)) roomRef.child('players/' + p.id).remove().catch(() => {}); });
 }
-
 function ensureHostAlive() {
-  if (!roomData || !roomData.players) return;
-  const list = sortedPlayers(roomData.players);
-  if (!list.length) return;
+  if (isSoloMode || !roomData?.players) return;
+  const list = sortedPlayers(roomData.players); if (!list.length) return;
   const hostP = roomData.hostId ? roomData.players[roomData.hostId] : null;
-  const hostLongOffline = hostP && hostP.online === false && hostP.lastSeen && (serverNow() - hostP.lastSeen > OFFLINE_CLEANUP_MS);
-  if (!hostP || hostLongOffline) {
+  if (!hostP || (hostP.online === false && hostP.lastSeen && (serverNow() - hostP.lastSeen > OFFLINE_CLEANUP_MS))) {
     const nextOnline = list.find(p => p.online !== false) || list[0];
-    if (nextOnline && nextOnline.id === myId) roomRef.child('hostId').set(myId).catch(() => {});
+    if (nextOnline?.id === myId) roomRef.child('hostId').set(myId).catch(() => {});
   }
 }
 
 async function joinOrReconnectRoom(code, name, isAuto = false) {
   const snap = await withTimeout(db.ref('rooms/' + code).once('value'), 9000);
-  if (!snap.exists()) {
-    if (isAuto) clearActiveRoom();
-    else toast('Oda bulunamadı.', 'err');
-    return false;
-  }
-  const existing = snap.val();
-  const existingMe = existing.players?.[myId];
-  let playerColor = existingMe?.color;
-  if (!playerColor) {
-    const used = new Set(Object.values(existing.players || {}).map(p => p.color));
-    playerColor = PAWN_COLORS.find(c => !used.has(c)) || PAWN_COLORS[0];
-  }
+  if (!snap.exists()) { if (isAuto) clearActiveRoom(); else toast('Oda bulunamadı.', 'err'); return false; }
+  const existing = snap.val(), existingMe = existing.players?.[myId];
+  let playerColor = existingMe?.color || PAWN_COLORS.find(c => !new Set(Object.values(existing.players || {}).map(p => p.color)).has(c)) || PAWN_COLORS[0];
   const ref = db.ref('rooms/' + code + '/players/' + myId);
   if (existingMe) await withTimeout(ref.update({ id: myId, name: name || existingMe.name, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP }), 9000);
   else await withTimeout(ref.set({ id: myId, name, color: playerColor, ready: false, online: true, joinedAt: firebase.database.ServerValue.TIMESTAMP, lastSeen: firebase.database.ServerValue.TIMESTAMP }), 9000);
@@ -711,8 +793,7 @@ async function joinOrReconnectRoom(code, name, isAuto = false) {
 
 async function tryAutoRejoinOnLoad() {
   if (!db) return;
-  const savedName = getSavedName();
-  const lastRoom = getLastRoom();
+  const savedName = getSavedName(), lastRoom = getLastRoom();
   const targetRoom = (urlOda && lastRoom && urlOda === lastRoom) ? urlOda : (!urlOda && lastRoom ? lastRoom : null);
   if (!targetRoom || !savedName) return;
   try { await joinOrReconnectRoom(targetRoom, savedName, true); } catch (_) {}
@@ -720,11 +801,8 @@ async function tryAutoRejoinOnLoad() {
 
 document.getElementById('createRoomBtn').onclick = async () => {
   if (!db) return showConnErr('Firebase başlatılamadı.');
-  const name = document.getElementById('playerNameInput').value.trim();
-  if (!name) return toast('Adını gir.', 'err');
-  saveName(name);
-  const btn = document.getElementById('createRoomBtn');
-  btn.disabled = true;
+  const name = document.getElementById('playerNameInput').value.trim(); if (!name) return toast('Adını gir.', 'err');
+  saveName(name); const btn = document.getElementById('createRoomBtn'); btn.disabled = true;
   try {
     const code = randCode();
     await withTimeout(db.ref('rooms/' + code).set({
@@ -734,21 +812,14 @@ document.getElementById('createRoomBtn').onclick = async () => {
       players: { [myId]: { id: myId, name, color: PAWN_COLORS[0], ready: false, online: true, joinedAt: firebase.database.ServerValue.TIMESTAMP, lastSeen: firebase.database.ServerValue.TIMESTAMP } }
     }), 9000);
     attachRoomListeners(code, name, PAWN_COLORS[0]);
-  } catch (err) {
-    showConnErr(explainFbError(err));
-    toast(explainFbError(err), 'err');
-  } finally { btn.disabled = false; }
+  } catch (err) { showConnErr(explainFbError(err)); toast(explainFbError(err), 'err'); } finally { btn.disabled = false; }
 };
 
 document.getElementById('joinRoomBtn').onclick = async () => {
   if (!db) return showConnErr('Firebase başlatılamadı.');
-  const name = document.getElementById('playerNameInput').value.trim();
-  const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
-  if (!name) return toast('Adını gir.', 'err');
-  if (code.length < 3) return toast('Oda kodu gir.', 'err');
-  saveName(name);
-  const btn = document.getElementById('joinRoomBtn');
-  btn.disabled = true;
+  const name = document.getElementById('playerNameInput').value.trim(), code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+  if (!name) return toast('Adını gir.', 'err'); if (code.length < 3) return toast('Oda kodu gir.', 'err');
+  saveName(name); const btn = document.getElementById('joinRoomBtn'); btn.disabled = true;
   try { await joinOrReconnectRoom(code, name, false); } catch (err) { toast(explainFbError(err), 'err'); } finally { btn.disabled = false; }
 };
 
@@ -758,8 +829,7 @@ function leaveRoomLocal(msg, forgetRoom = false) {
   clearTimeout(hostCountdownTimer); clearTimeout(rollFinishTimer); clearInterval(uiTickInterval); clearInterval(quizTickInterval); clearInterval(cleanupInterval);
   stopDiceAnim(); activeMoveRunnerId = null; visualPawnOverride = null; resetVotingUiState();
   if (forgetRoom) { clearActiveRoom(); history.replaceState(null, '', location.pathname); }
-  roomRef = null; roomCode = null; roomData = null; hasSeenSelf = false;
-  hideModal();
+  roomRef = null; roomCode = null; roomData = null; hasSeenSelf = false; hideModal();
   const qv = document.getElementById('quizView'); if (qv) qv.dataset.writeForm = '';
   document.getElementById('entryScreen').classList.remove('hidden');
   document.getElementById('lobbyScreen').classList.add('hidden');
@@ -767,39 +837,19 @@ function leaveRoomLocal(msg, forgetRoom = false) {
   if (msg) toast(msg);
 }
 
-document.getElementById('leaveRoomBtn').onclick = () => {
-  if (roomRef) roomRef.child('players/' + myId).remove().catch(() => {});
-  leaveRoomLocal('Odadan ayrıldın.', true);
-};
-document.getElementById('copyInviteBtn').onclick = () => {
-  const link = location.origin + location.pathname + '?oda=' + roomCode;
-  navigator.clipboard?.writeText(link).then(() => toast('Link kopyalandı.', 'ok')).catch(() => toast(link));
-};
+document.getElementById('leaveRoomBtn').onclick = () => { if (roomRef) roomRef.child('players/' + myId).remove().catch(() => {}); leaveRoomLocal('Odadan ayrıldın.', true); };
+document.getElementById('copyInviteBtn').onclick = () => { const link = location.origin + location.pathname + '?oda=' + roomCode; navigator.clipboard?.writeText(link).then(() => toast('Link kopyalandı.', 'ok')).catch(() => toast(link)); };
 document.getElementById('backToLobbyBtn').onclick = () => {
+  if (isSoloMode) return toast('Solo Test Alanında üst çubuktan mod değiştirebilirsin.');
   if (!isHost() || !roomRef) return;
   resetVotingUiState();
   const updates = { phase: 'lobby', countdownEnd: null, gameState: null };
   Object.keys(roomData?.players || {}).forEach(pid => { updates[`players/${pid}/ready`] = false; });
-  roomRef.update(updates).catch(() => {});
-  hideModal();
+  roomRef.update(updates).catch(() => {}); hideModal();
 };
-document.getElementById('resetGameBtn').onclick = () => {
-  if (!isHost() || !roomRef) return;
-  resetVotingUiState();
-  startSelectedGame();
-  hideModal();
-};
-
-document.querySelectorAll('#gameSelector .game-card').forEach(btn => {
-  btn.onclick = () => {
-    if (!isHost() || !roomRef) return;
-    roomRef.update({ selectedGame: btn.dataset.game, countdownEnd: null }).catch(() => {});
-  };
-});
-document.getElementById('readyToggleBtn').onclick = () => {
-  const me = roomData?.players?.[myId];
-  if (me && roomRef) roomRef.child(`players/${myId}/ready`).set(!me.ready).catch(() => {});
-};
+document.getElementById('resetGameBtn').onclick = () => { if (!isHost()) return; resetVotingUiState(); startSelectedGame(); hideModal(); };
+document.querySelectorAll('#gameSelector .game-card').forEach(btn => { btn.onclick = () => { if (!isHost() || !roomRef) return; roomRef.update({ selectedGame: btn.dataset.game, countdownEnd: null }).catch(() => {}); }; });
+document.getElementById('readyToggleBtn').onclick = () => { const me = roomData?.players?.[myId]; if (me && roomRef) roomRef.child(`players/${myId}/ready`).set(!me.ready).catch(() => {}); };
 
 function renderAll() {
   if (!roomData) return;
@@ -820,163 +870,214 @@ function renderAll() {
 }
 
 function renderLobby() {
-  const list = sortedPlayers(roomData.players);
-  const selected = roomData.selectedGame || 'monopoly';
-  const host = isHost();
+  const list = sortedPlayers(roomData.players), selected = roomData.selectedGame || 'monopoly', host = isHost();
   const readyCount = list.filter(p => p.ready && p.online !== false).length;
-
   document.getElementById('lobbyRoomCode').textContent = roomData.code;
   document.getElementById('readyCounter').textContent = `${readyCount}/${list.length}`;
   document.getElementById('hostSelectHint').textContent = host ? 'Yönetici' : '';
-
-  document.querySelectorAll('#gameSelector .game-card').forEach(card => {
-    card.classList.toggle('selected', card.dataset.game === selected);
-    card.classList.toggle('locked', !host);
-  });
+  document.querySelectorAll('#gameSelector .game-card').forEach(card => { card.classList.toggle('selected', card.dataset.game === selected); card.classList.toggle('locked', !host); });
 
   const settingsEl = document.getElementById('lobbySettings');
   const st = roomData.settings || { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 };
   if (selected === 'voting') {
-    settingsEl.innerHTML = `
-      <label>Kategori <select id="setVoteCat" ${host ? '' : 'disabled'}><option value="ALL">Tümü</option>${Object.keys(VOTING_BY_CAT).map(c => `<option value="${esc(c)}" ${st.voteCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
-      <label>Soru <select id="setVoteRounds" ${host ? '' : 'disabled'}>${[5,8,10,12,15,20,30].map(n => `<option value="${n}" ${(st.voteRounds||10)==n?'selected':''}>${n}</option>`).join('')}</select></label>
-    `;
-    if (host) {
-      document.getElementById('setVoteCat').onchange = e => roomRef.child('settings/voteCat').set(e.target.value);
-      document.getElementById('setVoteRounds').onchange = e => roomRef.child('settings/voteRounds').set(+e.target.value);
-    }
+    settingsEl.innerHTML = `<label>Kategori <select id="setVoteCat" ${host?'':'disabled'}><option value="ALL">Tümü</option>${Object.keys(VOTING_BY_CAT).map(c => `<option value="${esc(c)}" ${st.voteCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Soru <select id="setVoteRounds" ${host?'':'disabled'}>${[5,8,10,12,15,20,30].map(n => `<option value="${n}" ${(st.voteRounds||10)==n?'selected':''}>${n}</option>`).join('')}</select></label>`;
+    if (host) { document.getElementById('setVoteCat').onchange = e => roomRef.child('settings/voteCat').set(e.target.value); document.getElementById('setVoteRounds').onchange = e => roomRef.child('settings/voteRounds').set(+e.target.value); }
   } else if (selected === 'quiz') {
-    settingsEl.innerHTML = `
-      <label>Soru/kişi <select id="setQuizCount" ${host ? '' : 'disabled'}>${[2,3,4,5].map(n => `<option value="${n}" ${(st.quizPerPlayer||2)==n?'selected':''}>${n}</option>`).join('')}</select></label>
-      <label>Süre <select id="setQuizTime" ${host ? '' : 'disabled'}>${[15,20,25,35].map(n => `<option value="${n}" ${(st.quizTime||25)==n?'selected':''}>${n} sn</option>`).join('')}</select></label>
-    `;
-    if (host) {
-      document.getElementById('setQuizCount').onchange = e => roomRef.child('settings/quizPerPlayer').set(+e.target.value);
-      document.getElementById('setQuizTime').onchange = e => roomRef.child('settings/quizTime').set(+e.target.value);
-    }
+    settingsEl.innerHTML = `<label>Soru/kişi <select id="setQuizCount" ${host?'':'disabled'}>${[2,3,4,5].map(n => `<option value="${n}" ${(st.quizPerPlayer||2)==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Süre <select id="setQuizTime" ${host?'':'disabled'}>${[15,20,25,35].map(n => `<option value="${n}" ${(st.quizTime||25)==n?'selected':''}>${n} sn</option>`).join('')}</select></label>`;
+    if (host) { document.getElementById('setQuizCount').onchange = e => roomRef.child('settings/quizPerPlayer').set(+e.target.value); document.getElementById('setQuizTime').onchange = e => roomRef.child('settings/quizTime').set(+e.target.value); }
+  } else if (selected === 'blindRanking') {
+    settingsEl.innerHTML = `<span>Her oyuncuya farklı soru &amp; 5 rastgele seçenek</span><span>•</span><span>Puan/joker yok</span>`;
   } else {
     settingsEl.innerHTML = `<span>1.500 TL başlangıç</span><span>•</span><span>Komagene 100 TL / 3 tur</span>`;
   }
 
-  document.getElementById('lobbyPlayers').innerHTML = list.map(p => {
-    const off = p.online === false;
-    return `
-      <div class="p-row ${off ? 'offline' : ''}">
-        <div class="p-left">
-          <span class="pawn-dot" style="background:${esc(p.color)}"></span>
-          <span class="p-name">${esc(p.name)}</span>
-          ${p.id === roomData.hostId ? '<span class="tag host">Yönetici</span>' : ''}
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="tag ${p.ready && !off ? 'ready' : ''}">${off ? 'Bağlanıyor' : (p.ready ? 'Hazır' : 'Bekliyor')}</span>
-          ${host && p.id !== myId ? `<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>` : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
+  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>`:''}</div></div>`).join('');
+  const me = roomData.players?.[myId], rBtn = document.getElementById('readyToggleBtn');
+  rBtn.textContent = me?.ready ? 'Hazırı İptal Et' : 'Hazır'; rBtn.className = me?.ready ? 'btn btn-lg' : 'btn btn-primary btn-lg';
 
-  const me = roomData.players?.[myId];
-  const rBtn = document.getElementById('readyToggleBtn');
-  rBtn.textContent = me?.ready ? 'Hazırı İptal Et' : 'Hazır';
-  rBtn.className = me?.ready ? 'btn btn-lg' : 'btn btn-primary btn-lg';
-
-  const allReady = list.length >= 2 && list.every(p => p.ready && p.online !== false);
-  const banner = document.getElementById('countdownBanner');
-  if (host) {
-    if (allReady && !roomData.countdownEnd) roomRef.child('countdownEnd').set(serverNow() + 3000);
-    else if (!allReady && roomData.countdownEnd) { roomRef.child('countdownEnd').set(null); clearTimeout(hostCountdownTimer); }
-  }
+  const allReady = list.length >= 2 && list.every(p => p.ready && p.online !== false), banner = document.getElementById('countdownBanner');
+  if (host) { if (allReady && !roomData.countdownEnd) roomRef.child('countdownEnd').set(serverNow() + 3000); else if (!allReady && roomData.countdownEnd) { roomRef.child('countdownEnd').set(null); clearTimeout(hostCountdownTimer); } }
   clearInterval(uiTickInterval);
   if (allReady && roomData.countdownEnd) {
     banner.classList.remove('hidden');
-    const tick = () => {
-      const left = Math.max(0, Math.ceil((roomData.countdownEnd - serverNow()) / 1000));
-      banner.textContent = left > 0 ? `${left} sn` : 'Başlatılıyor...';
-    };
-    tick();
-    uiTickInterval = setInterval(tick, 200);
-    if (host) {
-      clearTimeout(hostCountdownTimer);
-      hostCountdownTimer = setTimeout(() => { if (roomData?.phase === 'lobby') startSelectedGame(); }, Math.max(0, roomData.countdownEnd - serverNow()));
-    }
-  } else {
-    banner.classList.add('hidden');
-    clearTimeout(hostCountdownTimer);
-  }
+    const tick = () => { const left = Math.max(0, Math.ceil((roomData.countdownEnd - serverNow()) / 1000)); banner.textContent = left > 0 ? `${left} sn` : 'Başlatılıyor...'; };
+    tick(); uiTickInterval = setInterval(tick, 200);
+    if (host) { clearTimeout(hostCountdownTimer); hostCountdownTimer = setTimeout(() => { if (roomData?.phase === 'lobby') startSelectedGame(); }, Math.max(0, roomData.countdownEnd - serverNow())); }
+  } else { banner.classList.add('hidden'); clearTimeout(hostCountdownTimer); }
 }
 
 window.kickPlayer = (pid) => { if (isHost() && roomRef) roomRef.child('players/' + pid).remove(); };
 
-function startSelectedGame() {
-  const game = roomData.selectedGame || 'monopoly';
-  const list = sortedPlayers(roomData.players);
-  if (!list.length) return;
-  const st = roomData.settings || {};
-  let gameState = null;
+function startSelectedGame(overrideGame) {
+  const game = overrideGame || roomData.selectedGame || 'monopoly';
+  const list = sortedPlayers(roomData.players); if (!list.length) return;
+  const st = roomData.settings || {}; let gameState = null;
 
   if (game === 'monopoly') {
-    gameState = {
-      type: 'monopoly',
-      players: list.map(p => ({ id: p.id, name: p.name, color: p.color, pos: 0, money: 1500, inJail: false, jailTurns: 0, bankrupt: false })),
-      turnIndex: 0, ownership: {}, pot: 0, dice: [1, 1], rollSeq: 0, rolling: false, moving: false,
-      moveToken: null, doublesCount: 0, awaitingAction: null, jailPaidThisTurn: false,
-      lastLog: ['Oyun başladı.'], winnerId: null
-    };
+    gameState = { type: 'monopoly', players: list.map(p => ({ id: p.id, name: p.name, color: p.color, pos: 0, money: 1500, inJail: false, jailTurns: 0, bankrupt: false })), turnIndex: 0, ownership: {}, pot: 0, dice: [1, 1], rollSeq: 0, rolling: false, moving: false, moveToken: null, doublesCount: 0, awaitingAction: null, jailPaidThisTurn: false, lastLog: ['Oyun başladı.'], winnerId: null };
   } else if (game === 'voting') {
     const src = (st.voteCat || 'ALL') === 'ALL' ? VOTING_ALL : (VOTING_BY_CAT[st.voteCat] || []).map(text => ({ cat: st.voteCat, text }));
-    const pool = [...src].sort(() => Math.random() - 0.5).slice(0, Math.min(src.length, st.voteRounds || 10));
-    gameState = { type: 'voting', questions: pool, qIndex: 0, votes: {}, phase: 'vote', showChart: false, resultAt: null, participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })) };
+    gameState = { type: 'voting', questions: [...src].sort(() => Math.random() - 0.5).slice(0, Math.min(src.length, st.voteRounds || 10)), qIndex: 0, votes: {}, phase: 'vote', showChart: false, resultAt: null, participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })) };
+  } else if (game === 'blindRanking') {
+    const firstRound = pickBlindRankingRound([], [], []);
+    gameState = { type: 'blindRanking', participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), activePlayerIndex: 0, usedQuestionIds: [firstRound.questionId], usedOptionKeys: firstRound.deck.map(o => `${firstRound.questionId}:${o}`), recentCategories: [firstRound.category], round: firstRound };
   } else {
-    gameState = {
-      type: 'quiz', phase: 'write', perPlayer: st.quizPerPlayer || 2, timeLimit: st.quizTime || 25,
-      submissions: {}, questions: [], qIndex: 0, answers: {},
-      scores: Object.fromEntries(list.map(p => [p.id, 0])),
-      speedTotal: Object.fromEntries(list.map(p => [p.id, 0])),
-      correctTotal: Object.fromEntries(list.map(p => [p.id, 0])),
-      used5050: {}, used2x: {}, active2x: {}, eliminated: {},
-      participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), roundStart: serverNow()
-    };
+    gameState = { type: 'quiz', phase: 'write', perPlayer: st.quizPerPlayer || 2, timeLimit: st.quizTime || 25, submissions: {}, questions: [], qIndex: 0, answers: {}, scores: Object.fromEntries(list.map(p => [p.id, 0])), participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })), roundStart: serverNow() };
   }
   resetVotingUiState();
-  roomRef.update({ phase: 'playing', countdownEnd: null, gameState }).catch(() => {});
+  if (isSoloMode) { roomData.phase = 'playing'; roomData.gameState = gameState; renderAll(); }
+  else roomRef.update({ phase: 'playing', countdownEnd: null, gameState }).catch(() => {});
 }
 
 function renderGameShell() {
-  const gs = roomData.gameState;
-  const gType = gs?.type || roomData.selectedGame;
-  const titles = { monopoly: 'Monopoly', voting: 'Rastgele Oylama', quiz: 'Parti Yarışması' };
+  const gs = roomData.gameState, gType = gs?.type || roomData.selectedGame;
+  const titles = { monopoly: 'Monopoly', voting: 'Rastgele Oylama', quiz: 'Parti Yarışması', blindRanking: 'Kör Sıralama' };
   document.getElementById('activeGameTitle').textContent = titles[gType] || 'Oyun';
   document.getElementById('topRoomCode').textContent = roomData.code;
-  document.getElementById('backToLobbyBtn').classList.toggle('hidden', !isHost());
+  document.getElementById('backToLobbyBtn').classList.toggle('hidden', !isHost() || isSoloMode);
   document.getElementById('resetGameBtn').classList.toggle('hidden', !isHost());
   document.getElementById('monopolyView').classList.toggle('hidden', gType !== 'monopoly');
   document.getElementById('votingView').classList.toggle('hidden', gType !== 'voting');
   document.getElementById('quizView').classList.toggle('hidden', gType !== 'quiz');
+  document.getElementById('blindRankingView').classList.toggle('hidden', gType !== 'blindRanking');
   if (gType !== 'quiz') clearInterval(quizTickInterval);
   if (gType !== 'monopoly') hideModal();
   if (gType !== 'voting') { clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); }
   if (gType === 'monopoly' && gs) renderMonopoly(gs);
   if (gType === 'voting' && gs) renderVoting(gs);
   if (gType === 'quiz' && gs) renderQuiz(gs);
+  if (gType === 'blindRanking' && gs) renderBlindRanking(gs);
 }
 
-/* Monopoly motoru */
+/* =========================================================
+   KÖR SIRALAMA MOTORU
+   ========================================================= */
+function renderBlindRanking(gs) {
+  const el = document.getElementById('blindRankingView');
+  const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
+  const activeIdx = Math.min(gs.activePlayerIndex || 0, Math.max(0, participants.length - 1));
+  const activeP = participants[activeIdx];
+  const r = gs.round || pickBlindRankingRound([], [], []);
+  const slots = r.slots || { 1: null, 2: null, 3: null, 4: null, 5: null };
+  const isLocked = r.status === 'locked_result';
+  const isMyTurn = activeP && activeP.id === myId && !isLocked;
+  const host = isHost();
+  const currentOpt = isLocked ? 'Tüm 5 seçenek yerleştirildi' : (r.deck?.[r.currentIndex] || '—');
+
+  el.innerHTML = `
+    <div class="br-wrap">
+      <div class="card" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          ${participants.map((p, idx) => `<span class="tag ${idx === activeIdx ? 'ready' : ''}" style="display:inline-flex;align-items:center;gap:5px;"><span class="pawn-dot" style="background:${esc(p.color)};width:8px;height:8px;"></span>${esc(p.name)}${idx === activeIdx ? ' • Sahnede' : ''}</span>`).join('')}
+        </div>
+        <span class="cat-pill">${esc(r.category)}</span>
+      </div>
+
+      <div class="br-grid">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="vote-meta">
+            <span>${isLocked ? 'Kilitli Liste (5/5)' : `Adım ${Math.min((r.currentIndex || 0) + 1, 5)} / 5`}</span>
+            <span>Sahnede: ${esc(activeP?.name || '')}</span>
+          </div>
+          <div class="vote-question" style="text-align:left; font-size:21px; padding:0;">${esc(r.question)}</div>
+          <div class="br-stage">
+            <div class="br-stage-label">Şu An Açılan Tek Seçenek</div>
+            <div class="br-stage-val">${esc(currentOpt)}</div>
+          </div>
+          ${isLocked ? `<div class="br-lock-notice">5/5 sıralama tamamlandı ve liste kilitlendi. Sonraki oyuncuya geçme yetkisi yalnızca yöneticide.</div>` : ''}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
+            <span style="font-size:12px; color:var(--muted);">${host ? 'Yönetici Kontrolleri' : 'Sadece yönetici sonraki oyuncuya geçebilir.'}</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" ${host ? '' : 'disabled'} onclick="brHostReroll()">Yeni Soru</button>
+              <button class="btn btn-sm btn-primary" ${host ? '' : 'disabled'} onclick="brHostNextPlayer()">Sıradaki Oyuncu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="section-title" style="margin-bottom:2px;">
+            <span>Canlı Ayna — ${esc(activeP?.name || '')}</span>
+            <span>1–5</span>
+          </div>
+          <div class="br-slots">
+            ${[1, 2, 3, 4, 5].map(num => {
+              const val = slots[num];
+              const canClick = isMyTurn && !val;
+              return `
+                <button class="br-slot" ${canClick ? '' : 'disabled'} onclick="brPlaceSlot(${num})">
+                  <div class="br-slot-num">${num}</div>
+                  <div class="br-slot-val ${val ? '' : 'empty'}">${val ? esc(val) : 'Boş slot'}</div>
+                  <span style="font-size:11px;color:var(--muted);">${val ? 'Kilitli' : (canClick ? 'Yerleştir' : '')}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.brPlaceSlot = (slotNum) => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs || gs.type !== 'blindRanking' || gs.round?.status !== 'playing') return;
+  const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
+  const activeP = participants[gs.activePlayerIndex || 0];
+  if (!activeP || activeP.id !== myId) return;
+  const slots = gs.round.slots || { 1: null, 2: null, 3: null, 4: null, 5: null };
+  if (slots[slotNum]) return;
+  const currentOpt = gs.round.deck?.[gs.round.currentIndex || 0];
+  if (!currentOpt) return;
+  slots[slotNum] = currentOpt;
+  const nextIndex = (gs.round.currentIndex || 0) + 1;
+  gs.round.slots = slots;
+  gs.round.currentIndex = nextIndex;
+  gs.round.status = nextIndex >= 5 ? 'locked_result' : 'playing';
+  saveGameState(gs);
+};
+
+window.brHostNextPlayer = () => {
+  if (!isHost()) return;
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs || gs.type !== 'blindRanking') return;
+  const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
+  const nextIdx = ((gs.activePlayerIndex || 0) + 1) % participants.length;
+  const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
+  gs.activePlayerIndex = nextIdx;
+  gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
+  gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
+  gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
+  gs.round = nextRound;
+  saveGameState(gs);
+};
+
+window.brHostReroll = () => {
+  if (!isHost()) return;
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs || gs.type !== 'blindRanking') return;
+  const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
+  gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
+  gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
+  gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
+  gs.round = nextRound;
+  saveGameState(gs);
+};
+
+/* =========================================================
+   MONOPOLY MOTORU
+   ========================================================= */
 function addLog(gs, txt) { gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35); }
 function tileBaseRent(tile) { return Math.max(15, Math.round((tile.price || 100) * 0.25)); }
 function tileHouseCost(tile) { return Math.max(30, Math.round((tile.price || 100) * 0.5)); }
 function tileSellValue(tile, houses = 0) { return Math.round(((tile.price || 0) + houses * tileHouseCost(tile)) * 0.5); }
 function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'station' || tile.type === 'utility'); }
 function calcRent(gs, tile, diceSum) {
-  const own = gs.ownership?.[tile.id];
-  if (!own) return 0;
+  const own = gs.ownership?.[tile.id]; if (!own) return 0;
   if (tile.type === 'station') return 50 * BOARD_TILES.filter(t => t.type === 'station' && gs.ownership?.[t.id]?.ownerId === own.ownerId).length;
   if (tile.type === 'utility') return 15 * (diceSum || 7);
   return Math.round(tileBaseRent(tile) * [1, 2.2, 3.8, 5.5, 8][own.houses || 0]);
 }
-function sendToKomagene(gs, p, reason) {
-  p.pos = 10; p.inJail = true; p.jailTurns = 0; gs.doublesCount = 0; gs.jailPaidThisTurn = false; gs.moving = false; gs.moveToken = null;
-  addLog(gs, `${p.name} Komagene’de (${reason}).`);
-}
+function sendToKomagene(gs, p, reason) { p.pos = 10; p.inJail = true; p.jailTurns = 0; gs.doublesCount = 0; gs.jailPaidThisTurn = false; gs.moving = false; gs.moveToken = null; addLog(gs, `${p.name} Komagene’de (${reason}).`); }
 function advanceTurn(gs) {
   const alive = gs.players.filter(p => !p.bankrupt);
   if (alive.length <= 1) { gs.winnerId = alive[0]?.id || null; gs.awaitingAction = null; return; }
@@ -985,10 +1086,7 @@ function advanceTurn(gs) {
   while (gs.players[next].bankrupt && guard < gs.players.length) { next = (next + 1) % gs.players.length; guard++; }
   gs.turnIndex = next;
 }
-function saveMono(gs) {
-  if (!roomRef) return Promise.resolve();
-  return roomRef.child('gameState').set(gs).catch(err => toast(explainFbError(err), 'err'));
-}
+function saveMono(gs) { return saveGameState(gs); }
 function stopDiceAnim() { if (diceAnimInterval) { clearInterval(diceAnimInterval); diceAnimInterval = null; } lastDiceAnimKey = ''; }
 function syncDiceRollVisual(isRolling, rollKey) {
   const d0 = document.getElementById('die0'), d1 = document.getElementById('die1');
@@ -996,10 +1094,7 @@ function syncDiceRollVisual(isRolling, rollKey) {
   d0?.classList.add('rolling'); d1?.classList.add('rolling');
   if (lastDiceAnimKey !== rollKey) {
     clearInterval(diceAnimInterval); lastDiceAnimKey = rollKey;
-    diceAnimInterval = setInterval(() => {
-      if (d0) d0.textContent = 1 + Math.floor(Math.random() * 6);
-      if (d1) d1.textContent = 1 + Math.floor(Math.random() * 6);
-    }, 85);
+    diceAnimInterval = setInterval(() => { if (d0) d0.textContent = 1 + Math.floor(Math.random() * 6); if (d1) d1.textContent = 1 + Math.floor(Math.random() * 6); }, 85);
   }
 }
 function renderBuildingBadgesHtml(houses = 0) {
@@ -1016,123 +1111,51 @@ function observeRemoteStepWalk(gs) {
   const iv = setInterval(() => {
     const curMt = roomData?.gameState?.moveToken;
     if (!curMt || curMt.moveId !== mt.moveId || !roomData.gameState.moving) { clearInterval(iv); visualPawnOverride = null; if (roomData?.gameState) renderMonopoly(roomData.gameState); return; }
-    step++;
-    visualPawnOverride = { playerId: mt.playerId, pos: (startPos + step) % BOARD_TILES.length, moveId: mt.moveId, isFinal: step >= steps };
-    renderMonopoly(roomData.gameState);
-    if (step >= steps) clearInterval(iv);
+    step++; visualPawnOverride = { playerId: mt.playerId, pos: (startPos + step) % BOARD_TILES.length, moveId: mt.moveId, isFinal: step >= steps };
+    renderMonopoly(roomData.gameState); if (step >= steps) clearInterval(iv);
   }, 220);
 }
-
 function renderMonopoly(gs) {
-  const boardEl = document.getElementById('monopolyBoard');
-  const ownMap = gs.ownership || {}, activeP = gs.players[gs.turnIndex];
-  const isMyTurn = activeP && activeP.id === myId && !gs.winnerId;
-  const isRolling = !!gs.rolling, isMoving = !!gs.moving;
+  const boardEl = document.getElementById('monopolyBoard'), ownMap = gs.ownership || {}, activeP = gs.players[gs.turnIndex];
+  const isMyTurn = activeP && activeP.id === myId && !gs.winnerId, isRolling = !!gs.rolling, isMoving = !!gs.moving;
   if (!isMoving) visualPawnOverride = null;
-
   let html = '';
   for (const t of BOARD_TILES) {
     const own = ownMap[t.id], ownerP = own ? gs.players.find(p => p.id === own.ownerId) : null;
     const pawnsHere = gs.players.filter(p => !p.bankrupt && ((visualPawnOverride?.playerId === p.id ? visualPawnOverride.pos : p.pos) === t.id));
     const cls = ['tile'];
     if (t.id === 0 || t.id === 10 || t.id === 20 || t.id === 29) cls.push('corner');
-    if (t.type === 'jail') cls.push('jail-tile');
-    if (t.type === 'pot') cls.push('pot-tile');
-    html += `
-      <div class="${cls.join(' ')}" data-tile-id="${t.id}" style="grid-row:${t.r};grid-column:${t.c};">
-        ${t.color ? `<div class="t-bar" style="background:${t.color}"></div>` : ''}
-        ${ownerP ? `<span class="t-owner" style="background:${esc(ownerP.color)}"></span>` : ''}
-        ${own ? renderBuildingBadgesHtml(own.houses || 0) : ''}
-        <div class="t-name">${esc(t.name)}</div>
-        ${t.type === 'pot' ? `<div class="t-price" style="color:#86efac;">${gs.pot || 0} TL</div>` : (t.price ? `<div class="t-price">${t.price}</div>` : (t.amount ? `<div class="t-price">-${t.amount}</div>` : ''))}
-        <div class="t-pawns">${pawnsHere.map(p => `<span class="pawn" data-pawn-id="${esc(p.id)}" style="background:${esc(p.color)}"></span>`).join('')}</div>
-      </div>
-    `;
+    if (t.type === 'jail') cls.push('jail-tile'); if (t.type === 'pot') cls.push('pot-tile');
+    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
   }
-
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
-  html += `
-    <div class="board-center">
-      <div class="pot-display">Havuz: ${gs.pot || 0} TL</div>
-      <div class="turn-banner">
-        ${gs.winnerId ? `Kazanan: ${esc(gs.players.find(p => p.id === gs.winnerId)?.name || '')}` : `<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail && !gs.jailPaidThisTurn ? ` <span class="jail-tag">${activeP.jailTurns}/3</span>` : ''}`}
-      </div>
-      <div class="dice-row">
-        <div id="die0" class="die ${isRolling ? 'rolling' : ''}">${gs.dice?.[0] || 1}</div>
-        <div id="die1" class="die ${isRolling ? 'rolling' : ''}">${gs.dice?.[1] || 1}</div>
-      </div>
-      <div>${canRollNow ? `<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>` : ''}</div>
-      <div class="mono-log">${(gs.lastLog || []).map(l => `<div class="log-item">${esc(l)}</div>`).join('')}</div>
-    </div>
-  `;
+  html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item">${esc(l)}</div>`).join('')}</div></div>`;
   boardEl.innerHTML = html;
-  syncDiceRollVisual(isRolling, `${gs.rollSeq || 0}_${gs.rollStart || 0}`);
+  syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`);
   if (isMoving && activeP) observeRemoteStepWalk(gs);
+  document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => `<div class="side-player ${idx===gs.turnIndex&&!gs.winnerId?'active':''} ${p.bankrupt?'bankrupt':''}"><div class="sp-head"><span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${p.inJail?`<span class="jail-tag">${p.jailTurns}/3</span>`:''}</span><span class="sp-cash">${p.bankrupt?'İFLAS':p.money+' TL'}</span></div><div class="sp-props">${BOARD_TILES.filter(t=>ownMap[t.id]?.ownerId===p.id).map(t=>`<span class="prop-chip" style="border-left-color:${t.color||'#64748b'}">${esc(t.name)}</span>`).join('')}</div></div>`).join('');
 
-  document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => {
-    const props = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === p.id);
-    return `
-      <div class="side-player ${idx === gs.turnIndex && !gs.winnerId ? 'active' : ''} ${p.bankrupt ? 'bankrupt' : ''}">
-        <div class="sp-head">
-          <span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</span>${p.inJail ? `<span class="jail-tag">${p.jailTurns}/3</span>` : ''}</span>
-          <span class="sp-cash">${p.bankrupt ? 'İFLAS' : p.money + ' TL'}</span>
-        </div>
-        <div class="sp-props">${props.map(t => `<span class="prop-chip" style="border-left-color:${t.color || '#64748b'}">${esc(t.name)}</span>`).join('')}</div>
-      </div>
-    `;
-  }).join('');
-
-  if (gs.winnerId) {
-    const w = gs.players.find(p => p.id === gs.winnerId);
-    showModal('Oyun Bitti', `<strong>${esc(w?.name || '')}</strong> kazandı.`, isHost() ? `<button class="btn btn-primary" onclick="startSelectedGame();hideModal();">Yeniden Başlat</button>` : '');
-    return;
-  }
-
+  if (gs.winnerId) { const w = gs.players.find(p => p.id === gs.winnerId); showModal('Oyun Bitti', `<strong>${esc(w?.name||'')}</strong> kazandı.`, isHost() ? `<button class="btn btn-primary" onclick="startSelectedGame();hideModal();">Yeniden Başlat</button>` : ''); return; }
   if (isMyTurn && !isRolling && !isMoving) {
-    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) {
-      const done = activeP.jailTurns || 0;
-      showModal('Komagene', `${done}/3 tur. 100 TL ödeyip çıkabilir veya bekleyebilirsin.`, `
-        <button class="btn btn-primary" ${activeP.money >= 100 ? '' : 'disabled'} onclick="payKomagene()">100 TL Öde</button>
-        <button class="btn" onclick="waitKomagene()">${done >= 2 ? 'Ücretsiz Çık' : `Bekle (${done + 1}/3)`}</button>
-      `);
-      return;
-    }
+    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) { const done = activeP.jailTurns || 0; showModal('Komagene', `${done}/3 tur. 100 TL ödeyip çıkabilir veya bekleyebilirsin.`, `<button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':`Bekle (${done+1}/3)`}</button>`); return; }
     const act = gs.awaitingAction;
-    if (act?.type === 'buy') {
-      const tile = BOARD_TILES[act.tileId];
-      const dbl = act.isDouble ? 'true' : 'false';
-      showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= tile.price ? '' : 'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${dbl})">Geç</button></div>`);
-      return;
-    }
-    if (act?.type === 'upgrade') {
-      const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile);
-      const dbl = act.isDouble ? 'true' : 'false';
-      showModal(esc(tile.name), `${own.houses === 3 ? 'Otel' : `Ev ${own.houses + 1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= hCost ? '' : 'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${dbl})">Geç</button></div>`);
-      return;
-    }
-    if (act?.type === 'card') {
-      showModal(esc(act.title), esc(act.text), `<button class="btn btn-primary" onclick="dismissCard()">Tamam</button>`);
-      return;
-    }
-    if (act?.type === 'debt') {
-      const myProps = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === activeP.id);
-      showModal('Bakiye Yetersiz', `Borç: ${act.amount} TL`, (myProps.map(t => `<button class="btn" onclick="sellPropForDebt(${t.id})">${esc(t.name)} Sat (+${tileSellValue(t, ownMap[t.id]?.houses || 0)} TL)</button>`).join('')) + `<button class="btn btn-ghost-danger" onclick="declareBankruptcy()">İflas Et</button>`);
-      return;
-    }
+    if (act?.type === 'buy') { const tile = BOARD_TILES[act.tileId]; showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=tile.price?'':'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
+    if (act?.type === 'upgrade') { const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile); showModal(esc(tile.name), `${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
+    if (act?.type === 'card') { showModal(esc(act.title), esc(act.text), `<button class="btn btn-primary" onclick="dismissCard()">Tamam</button>`); return; }
+    if (act?.type === 'debt') { const myProps = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === activeP.id); showModal('Bakiye Yetersiz', `Borç: ${act.amount} TL`, myProps.map(t=>`<button class="btn" onclick="sellPropForDebt(${t.id})">${esc(t.name)} Sat (+${tileSellValue(t, ownMap[t.id]?.houses||0)} TL)</button>`).join('') + `<button class="btn btn-ghost-danger" onclick="declareBankruptcy()">İflas Et</button>`); return; }
   }
   hideModal();
 }
 
-window.payKomagene = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek çıktı.`); hideModal(); saveMono(gs); };
-window.waitKomagene = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; } addLog(gs, `${p.name} bekledi (${p.jailTurns}/3).`); hideModal(); advanceTurn(gs); saveMono(gs); };
-
+window.payKomagene = () => { const gs = structuredClone(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek çıktı.`); hideModal(); saveMono(gs); };
+window.waitKomagene = () => { const gs = structuredClone(roomData.gameState), p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; } addLog(gs, `${p.name} bekledi (${p.jailTurns}/3).`); hideModal(); advanceTurn(gs); saveMono(gs); };
 window.rollDice = () => {
-  const curGs = roomData?.gameState; const curP = curGs?.players[curGs.turnIndex];
+  const curGs = roomData?.gameState, curP = curGs?.players[curGs.turnIndex];
   if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || curGs.moving || activeMoveRunnerId) return;
   const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
   const rollSeq = (curGs.rollSeq || 0) + 1, rollStart = serverNow(), moveId = `${myId}_${rollSeq}_${rollStart}`;
   activeMoveRunnerId = moveId;
-  roomRef.child('gameState').update({ rolling: true, moving: false, moveToken: null, rollBy: myId, rollSeq, rollStart }).catch(() => { activeMoveRunnerId = null; });
+  updateGameState({ rolling: true, moving: false, moveToken: null, rollBy: myId, rollSeq, rollStart });
   clearTimeout(rollFinishTimer);
   rollFinishTimer = setTimeout(async () => {
     if (!roomData?.gameState || activeMoveRunnerId !== moveId) { activeMoveRunnerId = null; return; }
@@ -1151,314 +1174,108 @@ window.rollDice = () => {
       await new Promise(r => setTimeout(r, 220));
     }
     const latestGs = roomData?.gameState ? structuredClone(roomData.gameState) : gs;
-    const lp = latestGs.players[latestGs.turnIndex];
-    const finalPos = (startPos + sum) % BOARD_TILES.length;
-    lp.pos = finalPos;
-    if (passBonus > 0) lp.money += passBonus;
-    if (finalPos === 0) lp.money += 400;
+    const lp = latestGs.players[latestGs.turnIndex], finalPos = (startPos + sum) % BOARD_TILES.length;
+    lp.pos = finalPos; if (passBonus > 0) lp.money += passBonus; if (finalPos === 0) lp.money += 400;
     latestGs.rolling = false; latestGs.moving = false; latestGs.moveToken = null; visualPawnOverride = null; activeMoveRunnerId = null;
-    resolveLanding(latestGs, lp, BOARD_TILES[finalPos], sum, isDouble);
-    await saveMono(latestGs);
-  }, 1100);
+    resolveLanding(latestGs, lp, BOARD_TILES[finalPos], sum, isDouble); await saveMono(latestGs);
+  }, 900);
 };
-
 function chargePlayer(gs, p, amount, creditorId, isDouble, reason) {
-  if (p.money >= amount) {
-    p.money -= amount;
-    if (creditorId) { const c = gs.players.find(x => x.id === creditorId); if (c) c.money += amount; }
-    else gs.pot = (gs.pot || 0) + amount;
-    addLog(gs, `${p.name} -${amount} TL (${reason}).`);
-    if (!isDouble || p.inJail) advanceTurn(gs);
-  } else gs.awaitingAction = { type: 'debt', amount, creditorId: creditorId || null, isDouble: !!isDouble, reason };
+  if (p.money >= amount) { p.money -= amount; if (creditorId) { const c = gs.players.find(x => x.id === creditorId); if (c) c.money += amount; } else gs.pot = (gs.pot || 0) + amount; addLog(gs, `${p.name} -${amount} TL (${reason}).`); if (!isDouble || p.inJail) advanceTurn(gs); }
+  else gs.awaitingAction = { type: 'debt', amount, creditorId: creditorId || null, isDouble: !!isDouble, reason };
 }
-
 function resolveLanding(gs, p, tile, diceSum, isDouble) {
   if (tile.type === 'start' || tile.type === 'jail') { if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'gotojail') { sendToKomagene(gs, p, 'çiğköfte'); advanceTurn(gs); return; }
   if (tile.type === 'pot') { p.money += (gs.pot || 0); gs.pot = 0; if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'tax') return chargePlayer(gs, p, tile.amount, null, isDouble, tile.name);
-  if (tile.type === 'kader' || tile.type === 'nasip') {
-    const deck = tile.type === 'kader' ? KADER_CARDS : NASIP_CARDS;
-    const card = deck[Math.floor(Math.random() * deck.length)];
-    gs.awaitingAction = { type: 'card', title: tile.type === 'kader' ? 'Kader' : 'Nasip Kısmet', text: card.text, card, isDouble: !!isDouble };
-    return;
-  }
-  gs.ownership = gs.ownership || {};
-  const own = gs.ownership[tile.id];
-  if (!own) {
-    if (isPurchasableTile(tile)) gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble: !!isDouble };
-    else if (!isDouble) advanceTurn(gs);
-    return;
-  }
-  if (own.ownerId === p.id) {
-    if (tile.type === 'prop' && (own.houses || 0) < 4) gs.awaitingAction = { type: 'upgrade', tileId: tile.id, isDouble: !!isDouble };
-    else if (!isDouble) advanceTurn(gs);
-    return;
-  }
-  const owner = gs.players.find(x => x.id === own.ownerId);
-  if (owner?.inJail) { if (!isDouble) advanceTurn(gs); return; }
+  if (tile.type === 'kader' || tile.type === 'nasip') { const deck = tile.type === 'kader' ? KADER_CARDS : NASIP_CARDS; const card = deck[Math.floor(Math.random() * deck.length)]; gs.awaitingAction = { type: 'card', title: tile.type === 'kader' ? 'Kader' : 'Nasip Kısmet', text: card.text, card, isDouble: !!isDouble }; return; }
+  gs.ownership = gs.ownership || {}; const own = gs.ownership[tile.id];
+  if (!own) { if (isPurchasableTile(tile)) gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble: !!isDouble }; else if (!isDouble) advanceTurn(gs); return; }
+  if (own.ownerId === p.id) { if (tile.type === 'prop' && (own.houses || 0) < 4) gs.awaitingAction = { type: 'upgrade', tileId: tile.id, isDouble: !!isDouble }; else if (!isDouble) advanceTurn(gs); return; }
+  const owner = gs.players.find(x => x.id === own.ownerId); if (owner?.inJail) { if (!isDouble) advanceTurn(gs); return; }
   chargePlayer(gs, p, calcRent(gs, tile, diceSum), own.ownerId, isDouble, tile.name);
 }
+window.buyProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId]; if (!p || p.id !== myId || !isPurchasableTile(tile) || gs.ownership?.[tileId] || p.money < tile.price) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= tile.price; gs.ownership = gs.ownership || {}; gs.ownership[tileId] = { ownerId: p.id, houses: 0 }; addLog(gs, `${p.name}, ${tile.name} aldı.`); gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.upgradeProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return; const cost = tileHouseCost(tile); if (p.money < cost) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= cost; own.houses = (own.houses || 0) + 1; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.skipAction = (isDouble) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.dismissCard = () => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction; if (!p || p.id !== myId || !act?.card) return; const card = act.card; gs.awaitingAction = null; hideModal(); if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); } else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); } else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); } else if (card.cash < 0) chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart'); saveMono(gs); };
+window.sellPropForDebt = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !act || !own || own.ownerId !== p.id) return; p.money += tileSellValue(BOARD_TILES[tileId], own.houses || 0); delete gs.ownership[tileId]; if (p.money >= act.amount) { gs.awaitingAction = null; chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); hideModal(); } saveMono(gs); };
+window.declareBankruptcy = () => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; }); gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs); };
 
-window.buyProperty = (tileId) => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  const tile = BOARD_TILES[tileId];
-  if (!p || p.id !== myId || !isPurchasableTile(tile)) return;
-  gs.ownership = gs.ownership || {};
-  if (gs.ownership[tileId]) return toast('Bu kare zaten alınmış.', 'err');
-  if (p.money < tile.price) return toast('Yeterli bakiye yok.', 'err');
-  const isDouble = !!gs.awaitingAction?.isDouble;
-  p.money -= tile.price;
-  gs.ownership[tileId] = { ownerId: p.id, houses: 0 };
-  addLog(gs, `${p.name}, ${tile.name} kareyi ${tile.price} TL’ye aldı.`);
-  gs.awaitingAction = null;
-  if (!isDouble) advanceTurn(gs);
-  else addLog(gs, `${p.name} çift attığı için tekrar zar atabilir.`);
-  hideModal();
-  saveMono(gs);
-};
-
-window.upgradeProperty = (tileId) => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  const tile = BOARD_TILES[tileId];
-  gs.ownership = gs.ownership || {};
-  const own = gs.ownership[tileId];
-  if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return;
-  const cost = tileHouseCost(tile);
-  if (p.money < cost) return toast('Yeterli bakiye yok.', 'err');
-  const isDouble = !!gs.awaitingAction?.isDouble;
-  p.money -= cost;
-  own.houses = (own.houses || 0) + 1;
-  addLog(gs, `${p.name}, ${tile.name} üzerine ${own.houses >= 4 ? 'otel' : own.houses + '. ev'} kurdu.`);
-  gs.awaitingAction = null;
-  if (!isDouble) advanceTurn(gs);
-  else addLog(gs, `${p.name} çift attığı için tekrar zar atabilir.`);
-  hideModal();
-  saveMono(gs);
-};
-
-window.skipAction = (isDouble) => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  if (!p || p.id !== myId) return;
-  gs.awaitingAction = null;
-  if (!isDouble) advanceTurn(gs);
-  hideModal();
-  saveMono(gs);
-};
-
-window.dismissCard = () => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  const act = gs.awaitingAction;
-  if (!p || p.id !== myId || !act?.card) return;
-  const card = act.card;
-  gs.awaitingAction = null;
-  hideModal();
-  if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); }
-  else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); }
-  else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); }
-  else if (card.cash < 0) chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart');
-  saveMono(gs);
-};
-
-window.sellPropForDebt = (tileId) => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  const act = gs.awaitingAction;
-  if (!p || p.id !== myId || !act) return;
-  gs.ownership = gs.ownership || {};
-  const own = gs.ownership[tileId];
-  if (!own || own.ownerId !== p.id) return;
-  const val = tileSellValue(BOARD_TILES[tileId], own.houses || 0);
-  p.money += val;
-  delete gs.ownership[tileId];
-  addLog(gs, `${p.name}, ${BOARD_TILES[tileId].name} kareyi ${val} TL’ye sattı.`);
-  if (p.money >= act.amount) {
-    gs.awaitingAction = null;
-    chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason);
-    hideModal();
-  }
-  saveMono(gs);
-};
-
-window.declareBankruptcy = () => {
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs) return;
-  const p = gs.players[gs.turnIndex];
-  if (!p || p.id !== myId) return;
-  p.bankrupt = true; p.money = 0;
-  Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; });
-  gs.awaitingAction = null;
-  advanceTurn(gs);
-  hideModal();
-  saveMono(gs);
-};
-
-/* Oylama */
+/* =========================================================
+   OYLAMA & QUIZ
+   ========================================================= */
 function toList(val) { return Array.isArray(val) ? val.filter(Boolean) : (val && typeof val === 'object' ? Object.values(val).filter(Boolean) : []); }
-function resetVotingUiState() { myLocalVoteLock = false; autoVoteResultKey = null; localVoteResultOverrideKey = null; voteOpeningKey = null; clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); const vv = document.getElementById('votingView'); if (vv) vv.dataset.renderSig = ''; }
+function resetVotingUiState() { myLocalVoteLock = false; autoVoteResultKey = null; localVoteResultOverrideKey = null; clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); }
 function getVotingParticipants(gs) { const raw = toList(gs?.participants).filter(p => p?.id); return raw.length ? raw : sortedPlayers(roomData?.players); }
 function getVoteRoundKey(gs) { return `${roomCode || 'room'}_${Math.max(0, Number(gs?.qIndex) || 0)}`; }
 function isVotingResultState(gs) { return !!(gs && (gs.phase === 'result' || gs.phase === 'results' || gs.showChart === true)); }
 
 window.showVoteResults = (opts = {}) => {
-  const gs = roomData?.gameState; if (!roomRef || gs?.type !== 'voting') return;
+  const gs = roomData?.gameState; if (gs?.type !== 'voting') return;
   const roundKey = getVoteRoundKey(gs);
   if (opts.auto && (autoVoteResultKey === roundKey || myLocalVoteLock)) return;
   if (!isHost() && !opts.allowNonHostFallback) return;
   myLocalVoteLock = true; autoVoteResultKey = roundKey; localVoteResultOverrideKey = roundKey;
-  roomRef.child('gameState').update({ phase: 'result', showChart: true, resultAt: serverNow() }).finally(() => { myLocalVoteLock = false; });
+  updateGameState({ phase: 'result', showChart: true, resultAt: serverNow() }).finally(() => { myLocalVoteLock = false; });
 };
 
 function renderVoting(gs) {
-  const el = document.getElementById('votingView');
-  const questions = toList(gs.questions), qIndex = Math.max(0, Number(gs.qIndex) || 0);
-  const participants = getVotingParticipants(gs), votes = gs.votes || {};
-  const voteCount = participants.filter(p => typeof votes[p.id] === 'string' && votes[p.id]).length;
+  const el = document.getElementById('votingView'), questions = toList(gs.questions), qIndex = Math.max(0, Number(gs.qIndex) || 0);
+  const participants = getVotingParticipants(gs), votes = gs.votes || {}, voteCount = participants.filter(p => votes[p.id]).length;
   const myVote = votes[myId] || '', roundKey = getVoteRoundKey(gs), host = isHost();
-  if (gs.phase === 'done' || !questions.length) {
-    el.innerHTML = `<div class="vote-card" style="text-align:center;"><div class="vote-question">Tamamlandı</div>${host ? `<button class="btn btn-primary" onclick="document.getElementById('backToLobbyBtn').click()">Lobi</button>` : ''}</div>`;
+  if (gs.phase === 'done' || !questions.length) { el.innerHTML = `<div class="vote-card" style="text-align:center;"><div class="vote-question">Tamamlandı</div></div>`; return; }
+  const qItem = questions[Math.min(qIndex, questions.length - 1)], qText = typeof qItem === 'string' ? qItem : qItem.text, qCat = typeof qItem === 'string' ? 'Genel' : qItem.cat;
+  if (!(isVotingResultState(gs) || localVoteResultOverrideKey === roundKey)) {
+    if (participants.length && voteCount >= participants.length && host && autoVoteResultKey !== roundKey && !voteAutoHostTimer) voteAutoHostTimer = setTimeout(() => { voteAutoHostTimer = null; window.showVoteResults({ auto: true }); }, 180);
+    el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span><span>${voteCount}/${participants.length}</span></div><div class="vote-question">${esc(qText)}</div><div class="vote-options">${participants.map(p=>`<button class="vote-btn ${myVote===p.id?'picked':''}" onclick="castVote('${esc(p.id)}')"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span></button>`).join('')}</div>${host?`<button class="btn btn-primary" onclick="showVoteResults()">Sonuçları Göster</button>`:''}</div>`;
     return;
   }
-  const qItem = questions[Math.min(qIndex, questions.length - 1)];
-  const qText = typeof qItem === 'string' ? qItem : qItem.text, qCat = typeof qItem === 'string' ? 'Genel' : qItem.cat;
-  const isResult = isVotingResultState(gs) || localVoteResultOverrideKey === roundKey;
-  if (!isResult) {
-    if (participants.length && voteCount >= participants.length && host && autoVoteResultKey !== roundKey && !voteAutoHostTimer) {
-      voteAutoHostTimer = setTimeout(() => { voteAutoHostTimer = null; window.showVoteResults({ auto: true }); }, 180);
-    }
-    el.innerHTML = `
-      <div class="vote-card">
-        <div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex + 1} / ${questions.length}</span><span>${voteCount}/${participants.length}</span></div>
-        <div class="vote-question">${esc(qText)}</div>
-        <div class="vote-options">${participants.map(p => `<button class="vote-btn ${myVote === p.id ? 'picked' : ''}" onclick="castVote('${esc(p.id)}')"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span></button>`).join('')}</div>
-        ${host ? `<button class="btn btn-primary" onclick="showVoteResults()">Sonuçları Göster</button>` : ''}
-      </div>
-    `;
-    return;
-  }
-  const counts = Object.fromEntries(participants.map(p => [p.id, 0]));
-  Object.values(votes).forEach(t => { if (counts[t] !== undefined) counts[t] += 1; });
+  const counts = Object.fromEntries(participants.map(p => [p.id, 0])); Object.values(votes).forEach(t => { if (counts[t] !== undefined) counts[t] += 1; });
   const total = Object.values(counts).reduce((a, b) => a + b, 0), maxC = Math.max(0, ...Object.values(counts));
   const ranked = participants.map(p => ({ ...p, count: counts[p.id] || 0, pct: total ? Math.round((counts[p.id] / total) * 100) : 0 })).sort((a, b) => b.pct - a.pct);
   const winners = ranked.filter(r => r.count === maxC && maxC > 0);
-  el.innerHTML = `
-    <div class="vote-card">
-      <div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex + 1} / ${questions.length}</span></div>
-      <div class="vote-question" style="font-size:19px;">${esc(qText)}</div>
-      ${winners.length ? `<div class="chart-winner">${winners.map(w => esc(w.name)).join(' & ')} • %${winners[0].pct}</div>` : ''}
-      <div class="bar-chart-box">
-        <div class="bar-chart-grid">${ranked.map(r => `<div class="bar-col"><div class="bar-anchor" style="height:${Math.max(4, r.pct)}%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div>
-        <div class="bar-labels">${ranked.map(r => `<div class="bar-name">${esc(r.name)}</div>`).join('')}</div>
-      </div>
-      <div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" style="width:${r.pct}%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>
-      ${host ? `<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex + 1 < questions.length ? 'Sonraki Soru' : 'Bitir'}</button>` : ''}
-    </div>
-  `;
+  el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span></div><div class="vote-question" style="font-size:19px;">${esc(qText)}</div>${winners.length?`<div class="chart-winner">${winners.map(w=>esc(w.name)).join(' & ')} • %${winners[0].pct}</div>`:''}<div class="bar-chart-box"><div class="bar-chart-grid">${ranked.map(r=>`<div class="bar-col"><div class="bar-anchor" style="height:${Math.max(4,r.pct)}%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div><div class="bar-labels">${ranked.map(r=>`<div class="bar-name">${esc(r.name)}</div>`).join('')}</div></div><div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" style="width:${r.pct}%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>${host?`<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex+1<questions.length?'Sonraki Soru':'Bitir'}</button>`:''}</div>`;
 }
-window.castVote = (targetId) => { if (roomRef && !isVotingResultState(roomData?.gameState)) roomRef.child(`gameState/votes/${myId}`).set(targetId).catch(() => {}); };
-window.nextVoteQuestion = () => { if (!isHost() || !roomRef) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); roomRef.child('gameState').update(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
+window.castVote = (targetId) => { const gs = structuredClone(roomData?.gameState); if (!gs || isVotingResultState(gs)) return; gs.votes = gs.votes || {}; gs.votes[myId] = targetId; saveGameState(gs); };
+window.nextVoteQuestion = () => { if (!isHost()) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); updateGameState(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
 
-/* Quiz */
 function renderQuiz(gs) {
   const el = document.getElementById('quizView'), participants = gs.participants || [], subs = gs.submissions || {}, perP = gs.perPlayer || 2, limit = gs.timeLimit || 25;
   if (gs.phase === 'write') {
     const doneCount = Object.keys(subs).length;
-    if (isHost() && doneCount >= participants.length && participants.length) {
-      el.dataset.writeForm = '';
-      roomRef.child('gameState').update({ questions: Object.values(subs).flat().sort(() => Math.random() - 0.5), phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() });
-      return;
-    }
-    if (subs[myId]) {
-      el.dataset.writeForm = '';
-      el.innerHTML = `<div class="quiz-card" style="text-align:center;">Bekleniyor (${doneCount}/${participants.length})</div>`;
-      return;
-    }
-    if (el.dataset.writeForm === '1') return;
-    el.dataset.writeForm = '1';
-    el.innerHTML = `
-      <div class="quiz-card">
-        ${Array.from({ length: perP }, (_, i) => i + 1).map(i => `
-          <div class="q-block">
-            <div class="q-head">
-              <strong style="font-size:13px;">${i}. Soru</strong>
-              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
-                Doğru Şık
-                <select id="q${i}correct">
-                  <option value="0" selected>A</option>
-                  <option value="1">B</option>
-                  <option value="2">C</option>
-                  <option value="3">D</option>
-                </select>
-              </label>
-            </div>
-            <input id="qq${i}" placeholder="${i}. Soru" />
-            <div class="quiz-opts">
-              <input id="q${i}a" placeholder="A şıkkı" />
-              <input id="q${i}b" placeholder="B şıkkı" />
-              <input id="q${i}c" placeholder="C şıkkı" />
-              <input id="q${i}d" placeholder="D şıkkı" />
-            </div>
-          </div>
-        `).join('')}
-        <button class="btn btn-primary btn-lg" onclick="submitQuizQuestions(${perP})">Gönder</button>
-      </div>
-    `;
+    if (isHost() && doneCount >= participants.length && participants.length) { el.dataset.writeForm = ''; updateGameState({ questions: Object.values(subs).flat().sort(() => Math.random() - 0.5), phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() }); return; }
+    if (subs[myId]) { el.dataset.writeForm = ''; el.innerHTML = `<div class="quiz-card" style="text-align:center;">Bekleniyor (${doneCount}/${participants.length})</div>`; return; }
+    if (el.dataset.writeForm === '1') return; el.dataset.writeForm = '1';
+    el.innerHTML = `<div class="quiz-card">${Array.from({length:perP},(_,i)=>i+1).map(i=>`<div class="q-block"><div class="q-head"><strong>${i}. Soru</strong><label style="font-size:12px;color:var(--muted);">Doğru Şık <select id="q${i}correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label></div><input id="qq${i}" placeholder="${i}. Soru" /><div class="quiz-opts"><input id="q${i}a" placeholder="A şıkkı"/><input id="q${i}b" placeholder="B şıkkı"/><input id="q${i}c" placeholder="C şıkkı"/><input id="q${i}d" placeholder="D şıkkı"/></div></div>`).join('')}<button class="btn btn-primary btn-lg" onclick="submitQuizQuestions(${perP})">Gönder</button></div>`;
     return;
   }
   el.dataset.writeForm = '';
-  if (gs.phase === 'done') {
-    const ranked = participants.map(p => ({ ...p, score: gs.scores?.[p.id] || 0 })).sort((a, b) => b.score - a.score);
-    el.innerHTML = `<div class="quiz-card"><div class="vote-question">Sıralama</div>${ranked.map((r, i) => `<div class="p-row"><span>#${i + 1} ${esc(r.name)}</span><strong>${r.score}</strong></div>`).join('')}${isHost() ? `<button class="btn btn-primary btn-lg" onclick="document.getElementById('backToLobbyBtn').click()">Lobi</button>` : ''}</div>`;
-    return;
-  }
+  if (gs.phase === 'done') { const ranked = participants.map(p => ({ ...p, score: gs.scores?.[p.id] || 0 })).sort((a, b) => b.score - a.score); el.innerHTML = `<div class="quiz-card"><div class="vote-question">Sıralama</div>${ranked.map((r,i)=>`<div class="p-row"><span>#${i+1} ${esc(r.name)}</span><strong>${r.score}</strong></div>`).join('')}</div>`; return; }
   const q = gs.questions[gs.qIndex], ans = gs.answers || {}, myAns = typeof ans[myId] === 'object' ? ans[myId]?.idx : ans[myId];
   if (gs.phase === 'play') {
-    el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex + 1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<button class="q-opt ${myAns === idx ? 'selected' : ''}" ${q.authorId === myId || myAns !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx})">${['A','B','C','D'][idx]}. ${esc(opt)}</button>`).join('')}</div>${isHost() ? `<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>` : ''}</div>`;
+    el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex+1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<button class="q-opt ${myAns===idx?'selected':''}" ${q.authorId===myId||myAns!==undefined?'disabled':''} onclick="answerQuiz(${idx})">${['A','B','C','D'][idx]}. ${esc(opt)}</button>`).join('')}</div>${isHost()?`<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>`:''}</div>`;
     clearInterval(quizTickInterval);
-    const tick = () => {
-      const remain = Math.max(0, limit - (serverNow() - (gs.roundStart || serverNow())) / 1000);
-      const bar = document.getElementById('quizTimerBar'), txt = document.getElementById('quizTimerText');
-      if (bar) bar.style.width = (remain / limit * 100) + '%';
-      if (txt) txt.textContent = `${Math.ceil(remain)} sn`;
-      if (remain <= 0 && isHost() && roomData?.gameState?.phase === 'play') { clearInterval(quizTickInterval); revealQuiz(roomData.gameState); }
-    };
-    tick(); quizTickInterval = setInterval(tick, 200);
-    return;
+    const tick = () => { const remain = Math.max(0, limit - (serverNow() - (gs.roundStart || serverNow())) / 1000); const bar = document.getElementById('quizTimerBar'), txt = document.getElementById('quizTimerText'); if (bar) bar.style.width = (remain / limit * 100) + '%'; if (txt) txt.textContent = `${Math.ceil(remain)} sn`; if (remain <= 0 && isHost() && roomData?.gameState?.phase === 'play') { clearInterval(quizTickInterval); revealQuiz(roomData.gameState); } };
+    tick(); quizTickInterval = setInterval(tick, 200); return;
   }
-  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<div class="q-opt ${idx === q.correctIndex ? 'correct' : ''}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost() ? `<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>` : ''}</div>`;
+  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<div class="q-opt ${idx===q.correctIndex?'correct':''}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost()?`<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>`:''}</div>`;
 }
 window.submitQuizQuestions = (perP) => {
+  const gs = structuredClone(roomData?.gameState); if (!gs) return;
   const me = roomData.players[myId], arr = [];
   for (let i = 1; i <= perP; i++) {
     const text = document.getElementById('qq' + i)?.value.trim();
-    const opts = [
-      document.getElementById(`q${i}a`)?.value.trim(),
-      document.getElementById(`q${i}b`)?.value.trim(),
-      document.getElementById(`q${i}c`)?.value.trim(),
-      document.getElementById(`q${i}d`)?.value.trim()
-    ];
-    const correctIndex = Number(document.getElementById(`q${i}correct`)?.value ?? 0);
+    const opts = [document.getElementById(`q${i}a`)?.value.trim(), document.getElementById(`q${i}b`)?.value.trim(), document.getElementById(`q${i}c`)?.value.trim(), document.getElementById(`q${i}d`)?.value.trim()];
     if (!text || opts.some(x => !x)) return toast('Tüm alanları doldur.', 'err');
-    arr.push({ authorId: myId, authorName: me.name, text, options: opts, correctIndex });
+    arr.push({ authorId: myId, authorName: me.name, text, options: opts, correctIndex: Number(document.getElementById(`q${i}correct`)?.value ?? 0) });
   }
-  roomRef.child(`gameState/submissions/${myId}`).set(arr).catch(() => {});
+  gs.submissions = gs.submissions || {}; gs.submissions[myId] = arr; saveGameState(gs);
 };
-window.answerQuiz = (idx) => { const gs = roomData.gameState, limit = gs.timeLimit || 25, remainRatio = Math.max(0, Math.min(1, (limit - (serverNow() - (gs.roundStart || serverNow())) / 1000) / limit)); roomRef.child(`gameState/answers/${myId}`).set({ idx, remainRatio }).catch(() => {}); };
-window.revealQuiz = (gs) => {
-  const q = gs.questions[gs.qIndex], scores = { ...(gs.scores || {}) };
-  Object.entries(gs.answers || {}).forEach(([pid, val]) => { if ((typeof val === 'object' ? val?.idx : val) === q.correctIndex) scores[pid] = (scores[pid] || 0) + 100; });
-  roomRef.child('gameState').update({ scores, phase: 'reveal' });
-};
-window.nextQuizQ = () => { const gs = roomData.gameState; roomRef.child('gameState').update(gs.qIndex + 1 < gs.questions.length ? { qIndex: gs.qIndex + 1, answers: {}, phase: 'play', roundStart: serverNow() } : { phase: 'done' }); };
+window.answerQuiz = (idx) => { const gs = structuredClone(roomData?.gameState); if (!gs) return; gs.answers = gs.answers || {}; gs.answers[myId] = { idx }; saveGameState(gs); };
+window.revealQuiz = (gs) => { const q = gs.questions[gs.qIndex], scores = { ...(gs.scores || {}) }; Object.entries(gs.answers || {}).forEach(([pid, val]) => { if ((typeof val === 'object' ? val?.idx : val) === q.correctIndex) scores[pid] = (scores[pid] || 0) + 100; }); updateGameState({ scores, phase: 'reveal' }); };
+window.nextQuizQ = () => { const gs = roomData.gameState; updateGameState(gs.qIndex + 1 < gs.questions.length ? { qIndex: gs.qIndex + 1, answers: {}, phase: 'play', roundStart: serverNow() } : { phase: 'done' }); };
 
 initFirebase();
 tryAutoRejoinOnLoad();
