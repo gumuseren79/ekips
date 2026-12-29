@@ -124,7 +124,7 @@
   .tile {
     background: #161c2b; border: 1px solid #263046; border-radius: 6px; padding: 2px 3px;
     display: flex; flex-direction: column; justify-content: space-between; position: relative;
-    overflow: hidden; font-size: 9px; text-align: center;
+    overflow: visible; font-size: 9px; text-align: center;
   }
   .tile.corner { background: #1e263b; border-color: #3a4a6b; }
   .tile.special { background: #192236; }
@@ -137,9 +137,9 @@
   .h-pip { width: 6px; height: 6px; background: #22c55e; border-radius: 1px; border: 1px solid rgba(0,0,0,.35); }
   .h-hotel { padding: 1px 4px; background: #ef4444; color: #fff; font-size: 6.5px; font-weight: 800; border-radius: 2px; letter-spacing: 0.03em; }
   .t-owner { position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; }
-  .t-pawns { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 12px; align-items: center; }
-  .pawn { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.75); animation: pawnBounce 0.35s cubic-bezier(.34,1.56,.64,1); }
-  @keyframes pawnBounce { from { transform: scale(0.35) translateY(-6px); opacity: 0.4; } to { transform: scale(1) translateY(0); opacity: 1; } }
+  .t-pawns { position: absolute; bottom: 2px; left: 2px; right: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 15px; align-items: center; z-index: 12; pointer-events: none; }
+  .pawn { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.5); animation: pawnBounce 0.38s cubic-bezier(.34,1.56,.64,1); flex-shrink: 0; }
+  @keyframes pawnBounce { from { transform: scale(0.35) translateY(-8px); opacity: 0.4; } to { transform: scale(1) translateY(0); opacity: 1; } }
 
   .board-center {
     grid-row: 2 / 9; grid-column: 2 / 11;
@@ -151,7 +151,15 @@
   .pot-display { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.45); color: #86efac; padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
   .turn-banner { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .dice-row { display: flex; gap: 14px; align-items: center; }
-  .die { width: 52px; height: 52px; border-radius: 12px; background: #f8fafc; color: #0f172a; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+  .die { width: 54px; height: 54px; border-radius: 12px; background: #f8fafc; color: #0f172a; font-size: 27px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0,0,0,.45); transition: transform 0.15s ease; }
+  .die.rolling { animation: diceShake 0.22s infinite linear; background: #fef08a; box-shadow: 0 0 22px rgba(251,191,36,.75); }
+  @keyframes diceShake {
+    0% { transform: rotate(-14deg) scale(1.06) translateY(-2px); }
+    25% { transform: rotate(12deg) scale(0.95) translateY(2px); }
+    50% { transform: rotate(-10deg) scale(1.08) translateY(-3px); }
+    75% { transform: rotate(15deg) scale(0.96) translateY(1px); }
+    100% { transform: rotate(-14deg) scale(1.06) translateY(-2px); }
+  }
   .mono-log { width: 100%; flex: 1; min-height: 70px; max-height: 175px; overflow-y: auto; background: rgba(12,15,22,.72); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
   .log-item { border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 3px; }
 
@@ -1084,7 +1092,79 @@ const QUIZ_IDEAS = [
   'Buluşmaya geç kalırsam en sık bahanem nedir?',
   'Gizli yeteneğim aşağıdakilerden hangisidir?',
   'Ağlayacak olsam en çok hangi sahnede ağlarım?',
-  'Sabah ilk baktığım uygulama hangisidir?'
+  'Sabah ilk baktığım uygulama hangisidir?',
+  'Bir günlüğüne görünmez olsam ilk ne yaparım?',
+  'En çok para harcamaya kıydığım şey nedir?',
+  'Gece 3’te canım en çok ne çeker?',
+  'Beni en hızlı ne sinirlendirir?',
+  'Beni en hızlı ne sakinleştirir?',
+  'Çocukluk hayalim olan meslek neydi?',
+  'Tek bir şehre taşınacak olsam neresi olur?',
+  'Hiç bıkmadan tekrar izleyebileceğim film/dizi hangisi?',
+  'Telefonumun şarjı %10’un altına düşünce ilk ne yaparım?',
+  'Bir süper gücüm olsa hangisini seçerdim?',
+  'En garip alışkanlığım hangisidir?',
+  'Yabancı bir ülkede ilk neyi denerim?',
+  'Beni en çok hangi koku mutlu eder?',
+  'Sabah alarmını ortalama kaç kez ertelerim?',
+  'Bir restoranda menüye bakarken en çok neye dikkat ederim?',
+  'Asla yemem dediğim yemek hangisidir?',
+  'Çay/kahve konusunda vazgeçilmez kuralım nedir?',
+  'En kötü yaptığım ev işi hangisidir?',
+  'En iyi yaptığım yemek hangisidir?',
+  'Bir tartışmada ilk nasıl tepki veririm?',
+  'Loto çıksa ilk alacağım şey ne olur?',
+  'Hafta sonu en sevdiğim aktivite nedir?',
+  'Oyun oynarken en çok söylediğim cümle nedir?',
+  'Bir maçı veya oyunu kaybedince ilk ne yaparım?',
+  'En çok hangi hayvanı beslemek isterim?',
+  'Kayseri’de en sevdiğim yer/semt neresidir?',
+  'Yazın mı yoksa kışın mı daha mutlu olurum?',
+  'Yolculukta cam kenarı mı koridor mu tercih ederim?',
+  'Biri bana hediye alacaksa en risksiz seçim ne olur?',
+  'İlk tanışmada insanlarda en çok neye dikkat ederim?',
+  'En çok utandığım okul/iş anısı neyle ilgiliydi?',
+  'Telefonda en çok vakit geçirdiğim sekme/platform hangisi?',
+  'Korku filminde en çok ne zaman gerilirim?',
+  'Düğünde veya eğlencede beni nerede bulursunuz?',
+  'Zombi istilası çıksa yanıma alacağım ilk şey ne olur?',
+  'Bir gün boyunca sadece tek bir içecek içecek olsam hangisi?',
+  'Evde tek başıma olduğumda en çok ne yaparım?',
+  'En sık unuttuğum eşyam hangisidir?',
+  'Alışverişte beni en çok ne ikna eder?',
+  'Buluşmaya giderken hazırlanmam ortalama ne kadar sürer?',
+  'Sınav veya teslim öncesi son gece ne yaparım?',
+  'Bir müzik türünü sonsuza kadar silecek olsam hangisi olur?',
+  'En çok dinlediğim şarkıcı veya grup hangisidir?',
+  'Beni en iyi anlatan tek bir emoji hangisidir?',
+  'En son Google’da arattığım en saçma şey neydi?',
+  'Bir iddiaya girersem en çok neyden dolayı kaybederim?',
+  'Yıllar geçse de vazgeçemediğim huyum nedir?',
+  'Grupta kiminle ıssız adada daha iyi hayatta kalırım?',
+  'İlk maaşımla veya ilk büyük paramla ne yaptım?',
+  'Kendi filmim çekilse türü ne olurdu?',
+  'Sabah uyanınca yaptığım ilk şey nedir?',
+  'Gece uyumadan önce en son yaptığım şey nedir?',
+  'Bana söylendiğinde en çok gıcık olduğum cümle nedir?',
+  'En çok ertelediğim iş hangisidir?',
+  'Spor/egzersiz konusunda en sık bahanem nedir?',
+  'Bir kitap veya film karakteri olsam hangisi olurdum?',
+  'Tatlı mı tuzlu mu daha çok severim?',
+  'Dürümün içinde asla olmasın dediğim şey nedir?',
+  'Acı yemekle aram nasıldır?',
+  'En sevdiğim dondurma aroması hangisidir?',
+  'Kıyafette en çok tercih ettiğim renk hangisidir?',
+  'Birisinin bende ilk fark ettiği özellik genelde nedir?',
+  'Eskiye dair en çok özlediğim şey nedir?',
+  'Ünlü olsam hangi sebeple ünlü olurdum?',
+  'En büyük takıntım/titizliğim nedir?',
+  'Yağmurlu havada ne yapmayı severim?',
+  'İnsanları güldürmek için en çok ne yaparım?',
+  'Telefonda en çok kiminle konuşurum?',
+  'Bilgisayarımda en çok açık kalan uygulama hangisidir?',
+  'Hızlı karar veren biri miyim, çok düşünen mi?',
+  'Sürprizleri sever miyim yoksa önceden bilmek ister miyim?',
+  'Beni bir cümleyle özetleyecek olsan hangisi olurdu?'
 ];
 
 /* =====================================================================
@@ -1732,7 +1812,8 @@ function renderMonopoly(gs) {
     `;
   }
 
-  const canRollNow = isMyTurn && !gs.awaitingAction && (!activeP.inJail || gs.jailPaidThisTurn);
+  const isRolling = !!gs.rolling;
+  const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && (!activeP.inJail || gs.jailPaidThisTurn);
   html += `
     <div class="board-center">
       <div class="pot-display">💰 Addis Ababa Havuzu: ${gs.pot || 0} TL</div>
@@ -1743,16 +1824,20 @@ function renderMonopoly(gs) {
         }
       </div>
       <div class="dice-row">
-        <div class="die">${gs.dice?.[0] || 1}</div>
-        <div class="die">${gs.dice?.[1] || 1}</div>
+        <div id="die0" class="die ${isRolling ? 'rolling' : ''}">${gs.dice?.[0] || 1}</div>
+        <div id="die1" class="die ${isRolling ? 'rolling' : ''}">${gs.dice?.[1] || 1}</div>
       </div>
       <div>
-        ${canRollNow ? `<button class="btn btn-primary btn-lg" style="width:auto;padding:12px 30px;" onclick="rollDice()">🎲 Zar At</button>` : ''}
+        ${isRolling
+          ? `<div style="color:var(--gold);font-weight:800;font-size:14px;">🎲 Zarlar atılıyor...</div>`
+          : (canRollNow ? `<button class="btn btn-primary btn-lg" style="width:auto;padding:12px 30px;" onclick="rollDice()">🎲 Zar At</button>` : '')
+        }
       </div>
       <div class="mono-log">${(gs.lastLog || []).map(l => `<div class="log-item">${esc(l)}</div>`).join('')}</div>
     </div>
   `;
   boardEl.innerHTML = html;
+  syncDiceRollVisual(isRolling);
 
   const sideEl = document.getElementById('monopolySide');
   sideEl.innerHTML = gs.players.map((p, idx) => {
@@ -1893,42 +1978,74 @@ window.waitKomagene = () => {
   saveMono(gs);
 };
 
-window.rollDice = () => {
-  const gs = structuredClone(roomData.gameState);
-  const p = gs.players[gs.turnIndex];
-  if (p.id !== myId || gs.awaitingAction || (p.inJail && !gs.jailPaidThisTurn)) return;
+let diceAnimInterval = null;
+function syncDiceRollVisual(isRolling) {
+  if (isRolling) {
+    if (!diceAnimInterval) {
+      diceAnimInterval = setInterval(() => {
+        const d0 = document.getElementById('die0');
+        const d1 = document.getElementById('die1');
+        if (d0) d0.textContent = 1 + Math.floor(Math.random() * 6);
+        if (d1) d1.textContent = 1 + Math.floor(Math.random() * 6);
+      }, 95);
+    }
+  } else if (diceAnimInterval) {
+    clearInterval(diceAnimInterval);
+    diceAnimInterval = null;
+  }
+}
 
+window.rollDice = () => {
+  const curGs = roomData?.gameState;
+  if (!curGs) return;
+  const curP = curGs.players[curGs.turnIndex];
+  if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || (curP.inJail && !curGs.jailPaidThisTurn)) return;
+
+  // 1) Önce tüm oyuncuların ekranında zar atma animasyonunu başlat
   const d1 = 1 + Math.floor(Math.random() * 6);
   const d2 = 1 + Math.floor(Math.random() * 6);
-  const sum = d1 + d2;
-  const isDouble = d1 === d2;
-  gs.dice = [d1, d2];
-  gs.jailPaidThisTurn = false;
+  roomRef.child('gameState').update({ rolling: true, rollBy: myId, rollStart: serverNow() })
+    .catch(err => toast(explainFbError(err), 'err'));
 
-  if (isDouble) gs.doublesCount = (gs.doublesCount || 0) + 1;
-  else gs.doublesCount = 0;
+  // 2) Animasyon tamamlandıktan sonra (1.15 sn) sonucu yaz ve piyonu hareket ettir
+  setTimeout(() => {
+    if (!roomData?.gameState || roomData.gameState.type !== 'monopoly') return;
+    const gs = structuredClone(roomData.gameState);
+    const p = gs.players[gs.turnIndex];
+    if (!p || p.id !== myId) return;
 
-  if (gs.doublesCount >= 3) {
-    sendToKomagene(gs, p, '3 kez üst üste çift zar');
-    advanceTurn(gs);
-    return saveMono(gs);
-  }
+    gs.rolling = false;
+    gs.rollBy = null;
+    const sum = d1 + d2;
+    const isDouble = d1 === d2;
+    gs.dice = [d1, d2];
+    gs.jailPaidThisTurn = false;
 
-  const prev = p.pos;
-  const next = (prev + sum) % BOARD_TILES.length;
-  p.pos = next;
-  addLog(gs, `${p.name} zar attı: ${d1} + ${d2} = ${sum}${isDouble ? ' (ÇİFT!)' : ''}`);
+    if (isDouble) gs.doublesCount = (gs.doublesCount || 0) + 1;
+    else gs.doublesCount = 0;
 
-  if (next === 0) {
-    p.money += 400;
-    addLog(gs, `${p.name} tam Başlangıç’a geldi! +400 TL.`);
-  } else if (prev > next) {
-    p.money += 200;
-    addLog(gs, `${p.name} Başlangıç’tan geçti! +200 TL.`);
-  }
+    if (gs.doublesCount >= 3) {
+      sendToKomagene(gs, p, '3 kez üst üste çift zar');
+      advanceTurn(gs);
+      return saveMono(gs);
+    }
 
-  resolveLanding(gs, p, BOARD_TILES[next], sum, isDouble);
-  saveMono(gs);
+    const prev = p.pos;
+    const next = (prev + sum) % BOARD_TILES.length;
+    p.pos = next;
+    addLog(gs, `${p.name} zar attı: ${d1} + ${d2} = ${sum}${isDouble ? ' (ÇİFT!)' : ''}`);
+
+    if (next === 0) {
+      p.money += 400;
+      addLog(gs, `${p.name} tam Başlangıç’a geldi! +400 TL.`);
+    } else if (prev > next) {
+      p.money += 200;
+      addLog(gs, `${p.name} Başlangıç’tan geçti! +200 TL.`);
+    }
+
+    resolveLanding(gs, p, BOARD_TILES[next], sum, isDouble);
+    saveMono(gs);
+  }, 1150);
 };
 
 function chargePlayer(gs, p, amount, creditorId, isDouble, reason) {
