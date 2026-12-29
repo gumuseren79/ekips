@@ -166,8 +166,8 @@
   .jail-tag { font-size: 9.5px; background: #7f1d1d; color: #fecaca; padding: 2px 6px; border-radius: 999px; font-weight: 700; }
 
   /* VOTING GAME */
-  #votingView { height: 100%; display: flex; align-items: center; justify-content: center; padding: 10px; overflow-y: auto; }
-  .vote-card { width: 100%; max-width: 820px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+  #votingView { height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
+  .vote-card { width: 100%; max-width: 820px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; margin: auto 0; }
   .vote-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; font-weight: 600; flex-wrap: wrap; gap: 8px; }
   .cat-pill { background: rgba(99,102,241,.16); color: #a5b4fc; border: 1px solid rgba(99,102,241,.35); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
   .vote-question { font-size: 24px; font-weight: 800; text-align: center; line-height: 1.35; color: #fff; padding: 6px 4px; }
@@ -177,17 +177,19 @@
   .vote-btn.picked { border-color: var(--accent-2); background: rgba(34,197,94,.16); }
 
   .chart-winner { background: linear-gradient(90deg, rgba(251,191,36,.18), rgba(99,102,241,.12)); border: 1px solid rgba(251,191,36,.45); border-radius: 14px; padding: 12px 16px; text-align: center; font-weight: 800; font-size: 16px; color: var(--gold); }
-  .bar-chart-box { background: #0e131e; border: 1px solid var(--border); border-radius: 16px; padding: 26px 16px 14px 48px; position: relative; }
-  .bar-chart-grid { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; border-left: 1px solid #334155; border-bottom: 1px solid #334155; padding: 0 10px; }
+  .bar-chart-box { background: #0e131e; border: 1px solid var(--border); border-radius: 16px; padding: 50px 16px 14px 48px; position: relative; }
+  .bar-chart-grid { position: relative; height: 210px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; border-left: 1px solid #334155; border-bottom: 1px solid #334155; padding: 0 10px; }
   .y-line { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(148,163,184,.2); pointer-events: none; }
   .y-label { position: absolute; left: -42px; transform: translateY(-50%); font-size: 10px; color: var(--muted); font-weight: 600; width: 34px; text-align: right; }
-  .bar-col { flex: 1; max-width: 96px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; z-index: 2; }
-  .bar-pct { font-size: 13px; font-weight: 800; margin-bottom: 5px; color: #f8fafc; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
-  .bar-fill { width: 100%; max-width: 60px; border-radius: 8px 8px 2px 2px; transition: height 0.75s cubic-bezier(.22,1,.36,1); min-height: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+  .bar-col { flex: 1; max-width: 96px; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; }
+  .bar-anchor { position: relative; width: 100%; max-width: 60px; min-height: 4px; transition: height 0.65s cubic-bezier(.22,1,.36,1); }
+  .bar-pct { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 800; color: #f8fafc; display: flex; flex-direction: column; align-items: center; line-height: 1.08; white-space: nowrap; }
+  .bar-fill { width: 100%; height: 100%; border-radius: 8px 8px 2px 2px; min-height: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
   .bar-fill.winner { box-shadow: 0 0 22px rgba(251,191,36,.45); border: 1px solid rgba(251,191,36,.85); }
   .bar-labels { display: flex; justify-content: space-around; gap: 12px; padding: 8px 10px 0; }
   .bar-name { flex: 1; max-width: 96px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  .vote-table-wrap { width: 100%; overflow-x: auto; }
   .vote-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .vote-table th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; border-bottom: 1px solid var(--border); }
   .vote-table td { padding: 9px 10px; border-bottom: 1px solid rgba(38,48,70,.5); vertical-align: middle; }
@@ -360,7 +362,7 @@
 const firebaseConfig = {
   apiKey: "AIzaSyAX9_PDVmWV7NxmWEQkaR9ciVVPWHsluK0",
   authDomain: "oyun-d9171.firebaseapp.com",
-  databaseURL: "https://oyun-d9171-default-rtdb.firebaseio.com",
+  databaseURL: "https://oyun-d9171-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "oyun-d9171",
   storageBucket: "oyun-d9171.firebasestorage.app",
   messagingSenderId: "1074946104821",
@@ -571,6 +573,11 @@ let uiTickInterval = null;
 let quizTickInterval = null;
 let cleanupInterval = null;
 let myLocalVoteLock = false;
+let autoVoteResultKey = null;
+let localVoteResultOverrideKey = null;
+let voteAutoFallbackTimer = null;
+let voteAutoHostTimer = null;
+let voteOpeningKey = null;
 
 const urlParams = new URLSearchParams(location.search);
 const urlOda = urlParams.get('oda') ? urlParams.get('oda').trim().toUpperCase().slice(0, 6) : '';
@@ -1325,6 +1332,7 @@ function leaveRoomLocal(msg, forgetRoom = false) {
   clearInterval(uiTickInterval);
   clearInterval(quizTickInterval);
   clearInterval(cleanupInterval);
+  resetVotingUiState();
   if (forgetRoom) {
     clearActiveRoom();
     history.replaceState(null, '', location.pathname);
@@ -1354,6 +1362,7 @@ document.getElementById('copyInviteBtn').onclick = () => {
 
 document.getElementById('backToLobbyBtn').onclick = () => {
   if (!isHost()) return;
+  resetVotingUiState();
   const updates = { phase: 'lobby', countdownEnd: null, gameState: null };
   Object.keys(roomData.players || {}).forEach(pid => {
     updates[`players/${pid}/ready`] = false;
@@ -1364,6 +1373,7 @@ document.getElementById('backToLobbyBtn').onclick = () => {
 
 document.getElementById('resetGameBtn').onclick = () => {
   if (!isHost()) return;
+  resetVotingUiState();
   startSelectedGame();
   hideModal();
 };
@@ -1396,6 +1406,7 @@ function renderAll() {
     document.getElementById('gameShell').classList.remove('hidden');
     renderGameShell();
   } else {
+    resetVotingUiState();
     clearInterval(quizTickInterval);
     const qv = document.getElementById('quizView');
     if (qv) qv.dataset.writeForm = '';
@@ -1570,6 +1581,8 @@ function startSelectedGame() {
       qIndex: 0,
       votes: {},
       phase: 'vote',
+      showChart: false,
+      resultAt: null,
       participants: list.map(p => ({ id: p.id, name: p.name, color: p.color }))
     };
   } else if (game === 'quiz') {
@@ -1594,6 +1607,7 @@ function startSelectedGame() {
     };
   }
 
+  resetVotingUiState();
   roomRef.update({ phase: 'playing', countdownEnd: null, gameState }).catch(err => toast(explainFbError(err), 'err'));
 }
 
@@ -1612,6 +1626,13 @@ function renderGameShell() {
   document.getElementById('quizView').classList.toggle('hidden', gType !== 'quiz');
 
   if (gType !== 'quiz') clearInterval(quizTickInterval);
+  if (gType !== 'monopoly') hideModal();
+  if (gType !== 'voting') {
+    clearTimeout(voteAutoHostTimer);
+    voteAutoHostTimer = null;
+    clearTimeout(voteAutoFallbackTimer);
+    voteAutoFallbackTimer = null;
+  }
   if (gType === 'monopoly' && gs) renderMonopoly(gs);
   if (gType === 'voting' && gs) renderVoting(gs);
   if (gType === 'quiz' && gs) renderQuiz(gs);
@@ -2103,76 +2124,305 @@ window.declareBankruptcy = () => {
 };
 
 /* =====================================================================
-   8) RASTGELE OYLAMA (GRAFİK TABLOSU SONUÇLARI)
+   8) RASTGELE OYLAMA (GRAFİK TABLOSU SONUÇLARI - DÜZELTİLMİŞ)
    ===================================================================== */
+function toList(val) {
+  if (Array.isArray(val)) return val.filter(Boolean);
+  if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
+  return [];
+}
+
+function resetVotingUiState() {
+  myLocalVoteLock = false;
+  autoVoteResultKey = null;
+  localVoteResultOverrideKey = null;
+  voteOpeningKey = null;
+  clearTimeout(voteAutoHostTimer);
+  voteAutoHostTimer = null;
+  clearTimeout(voteAutoFallbackTimer);
+  voteAutoFallbackTimer = null;
+  const vv = document.getElementById('votingView');
+  if (vv) vv.dataset.renderSig = '';
+}
+
+function getVotingParticipants(gs) {
+  const raw = toList(gs?.participants).filter(p => p && p.id);
+  if (raw.length > 0) return raw;
+  return sortedPlayers(roomData?.players).filter(p => p && p.id).map(p => ({
+    id: p.id,
+    name: p.name || 'Oyuncu',
+    color: p.color || '#6366f1'
+  }));
+}
+
+function getVoteRoundKey(gs) {
+  const qIndex = Math.max(0, Number(gs?.qIndex) || 0);
+  return `${roomCode || 'room'}_${qIndex}`;
+}
+
+function isVotingResultState(gs) {
+  if (!gs) return false;
+  return gs.phase === 'result' || gs.phase === 'results' || gs.showChart === true;
+}
+
+function updateVoteOpenButtonState(disabled, label) {
+  const btn = document.getElementById('showVoteChartBtn');
+  if (!btn) return;
+  btn.disabled = !!disabled;
+  if (label) btn.textContent = label;
+}
+
+window.showVoteResults = (opts = {}) => {
+  const auto = !!opts.auto;
+  const allowNonHostFallback = !!opts.allowNonHostFallback;
+
+  if (!roomRef || !roomData?.gameState) {
+    if (!auto) toast('Oda bağlantısı hazır değil. Tekrar dene.', 'err');
+    return;
+  }
+  const gs = roomData.gameState;
+  if (gs.type !== 'voting') return;
+  if (!isHost() && !allowNonHostFallback) {
+    if (!auto) toast('Grafik tablosunu sadece oda yöneticisi açabilir.');
+    return;
+  }
+
+  const roundKey = getVoteRoundKey(gs);
+  if (auto && (autoVoteResultKey === roundKey || myLocalVoteLock)) return;
+  if (voteOpeningKey === roundKey && myLocalVoteLock) return;
+
+  if (!isFirebaseConnected && !auto) {
+    toast('Firebase bağlantısı kopuk görünüyor. Grafik bu ekranda açılıyor, bağlantı gelince diğer oyuncuya aktarılacak.', 'err');
+  }
+
+  if (isVotingResultState(gs)) {
+    localVoteResultOverrideKey = roundKey;
+    renderVoting(gs);
+    return;
+  }
+
+  myLocalVoteLock = true;
+  autoVoteResultKey = roundKey;
+  voteOpeningKey = roundKey;
+  clearTimeout(voteAutoHostTimer);
+  voteAutoHostTimer = null;
+  clearTimeout(voteAutoFallbackTimer);
+  voteAutoFallbackTimer = null;
+
+  if (!auto) {
+    localVoteResultOverrideKey = roundKey;
+    updateVoteOpenButtonState(true, 'Grafik açılıyor...');
+    renderVoting(gs);
+  }
+
+  withTimeout(
+    roomRef.child('gameState').update({
+      phase: 'result',
+      showChart: true,
+      resultAt: serverNow()
+    }),
+    8000,
+    'Grafik açma isteği zaman aşımına uğradı. İnternet veya Firebase kurallarını kontrol et.'
+  )
+    .then(() => {
+      myLocalVoteLock = false;
+      voteOpeningKey = null;
+      if (roomData?.gameState && getVoteRoundKey(roomData.gameState) === roundKey) {
+        roomData.gameState.phase = 'result';
+        roomData.gameState.showChart = true;
+        renderVoting(roomData.gameState);
+      }
+    })
+    .catch((err) => {
+      console.error('Grafik evresi Firebase’e yazılamadı:', err);
+      myLocalVoteLock = false;
+      voteOpeningKey = null;
+      if (autoVoteResultKey === roundKey) autoVoteResultKey = null;
+      if (localVoteResultOverrideKey === roundKey) localVoteResultOverrideKey = null;
+      if (!auto || isHost()) toast(explainFbError(err), 'err');
+      if (roomData?.gameState && getVoteRoundKey(roomData.gameState) === roundKey) {
+        renderVoting(roomData.gameState);
+      }
+      const pList = getVotingParticipants(roomData?.gameState);
+      const vObj = (roomData?.gameState?.votes && typeof roomData.gameState.votes === 'object') ? roomData.gameState.votes : {};
+      const vCount = pList.filter(p => typeof vObj[p.id] === 'string' && vObj[p.id].length > 0).length;
+      updateVoteOpenButtonState(false, `Grafik Tablosunu Şimdi Göster (${vCount}/${pList.length} oy)`);
+    });
+};
+
 function renderVoting(gs) {
   const el = document.getElementById('votingView');
-  const qItem = gs.questions[gs.qIndex];
-  const qText = typeof qItem === 'string' ? qItem : (qItem?.text || '');
-  const qCat = typeof qItem === 'string' ? 'Genel' : (qItem?.cat || 'Genel');
-  const participants = gs.participants || [];
-  const votes = gs.votes || {};
-  const voteCount = Object.keys(votes).length;
-  const myVote = votes[myId];
+  if (!el || !gs) return;
 
-  if (gs.phase === 'done') {
+  const questions = toList(gs.questions);
+  const qIndex = Math.max(0, Number(gs.qIndex) || 0);
+  const participants = getVotingParticipants(gs);
+  const votes = (gs.votes && typeof gs.votes === 'object') ? gs.votes : {};
+  const validVoters = participants.filter(p => typeof votes[p.id] === 'string' && votes[p.id].length > 0);
+  const voteCount = validVoters.length;
+  const myVote = typeof votes[myId] === 'string' ? votes[myId] : '';
+  const roundKey = getVoteRoundKey(gs);
+  const host = isHost();
+  const pctJoined = participants.length ? Math.round((voteCount / participants.length) * 100) : 0;
+
+  if (gs.phase === 'done' || questions.length === 0) {
+    clearTimeout(voteAutoHostTimer);
+    voteAutoHostTimer = null;
+    clearTimeout(voteAutoFallbackTimer);
+    voteAutoFallbackTimer = null;
+    const sig = `done|${host}|${questions.length}`;
+    if (el.dataset.renderSig === sig) return;
+    el.dataset.renderSig = sig;
     el.innerHTML = `
       <div class="vote-card" style="text-align:center;">
-        <div class="vote-question">🎉 Tüm oylama soruları tamamlandı!</div>
+        <div class="vote-question">${questions.length === 0 ? '⚠️ Soru havuzu bulunamadı.' : '🎉 Tüm oylama soruları tamamlandı!'}</div>
         <p style="color:var(--muted);">Yeni oyun seçmek için lobiye dönebilirsiniz.</p>
-        ${isHost() ? `<button class="btn btn-primary" onclick="document.getElementById('backToLobbyBtn').click();">Lobiye Dön</button>` : ''}
+        ${host ? `<button type="button" class="btn btn-primary" id="voteBackToLobbyBtn">Lobiye Dön</button>` : ''}
       </div>
     `;
+    const backBtn = document.getElementById('voteBackToLobbyBtn');
+    if (backBtn) backBtn.onclick = () => document.getElementById('backToLobbyBtn').click();
     return;
   }
 
-  if (gs.phase === 'vote') {
-    if (isHost() && voteCount >= participants.length && participants.length > 0 && !myLocalVoteLock) {
-      myLocalVoteLock = true;
-      roomRef.child('gameState/phase').set('result').finally(() => { myLocalVoteLock = false; });
+  const safeIdx = Math.min(qIndex, questions.length - 1);
+  const qItem = questions[safeIdx];
+  const qText = typeof qItem === 'string' ? qItem : (qItem?.text || '');
+  const qCat = typeof qItem === 'string' ? 'Genel' : (qItem?.cat || 'Genel');
+
+  const isResultPhase = isVotingResultState(gs) || localVoteResultOverrideKey === roundKey;
+
+  if (!isResultPhase) {
+    const allVoted = participants.length > 0 && voteCount >= participants.length;
+    if (allVoted) {
+      if (host) {
+        clearTimeout(voteAutoFallbackTimer);
+        voteAutoFallbackTimer = null;
+        if (autoVoteResultKey !== roundKey && !myLocalVoteLock && !voteAutoHostTimer) {
+          voteAutoHostTimer = setTimeout(() => {
+            voteAutoHostTimer = null;
+            if (!roomData?.gameState) return;
+            if (getVoteRoundKey(roomData.gameState) !== roundKey) return;
+            if (isVotingResultState(roomData.gameState)) return;
+            window.showVoteResults({ auto: true });
+          }, 180);
+        }
+      } else {
+        if (!voteAutoFallbackTimer && autoVoteResultKey !== roundKey) {
+          voteAutoFallbackTimer = setTimeout(() => {
+            voteAutoFallbackTimer = null;
+            if (!roomData?.gameState) return;
+            if (getVoteRoundKey(roomData.gameState) !== roundKey) return;
+            if (isVotingResultState(roomData.gameState)) return;
+            window.showVoteResults({ auto: true, allowNonHostFallback: true });
+          }, 2500);
+        }
+      }
+    } else {
+      clearTimeout(voteAutoHostTimer);
+      voteAutoHostTimer = null;
+      clearTimeout(voteAutoFallbackTimer);
+      voteAutoFallbackTimer = null;
     }
-    el.innerHTML = `
-      <div class="vote-card">
-        <div class="vote-meta">
-          <span class="cat-pill">${esc(qCat)}</span>
-          <span>Soru ${gs.qIndex + 1} / ${gs.questions.length}</span>
-          <span>Katılım: %${participants.length ? Math.round((voteCount / participants.length) * 100) : 0}</span>
+
+    // Düğmeleri sabit tut (Firebase yenilemesinde tıklama kaybolmasını önler)
+    const voteStructSig = `vote|${safeIdx}|${questions.length}|${host}|${participants.map(p => `${p.id}:${p.name || ''}:${p.color || ''}`).join(',')}`;
+    if (el.dataset.renderSig !== voteStructSig) {
+      el.dataset.renderSig = voteStructSig;
+      el.scrollTop = 0;
+      el.innerHTML = `
+        <div class="vote-card">
+          <div class="vote-meta">
+            <span class="cat-pill">${esc(qCat)}</span>
+            <span>Soru ${safeIdx + 1} / ${questions.length}</span>
+            <span id="voteParticipationText">Katılım: ${voteCount}/${participants.length} (%${pctJoined})</span>
+          </div>
+          <div class="vote-question">${esc(qText)}</div>
+          <div class="vote-options" id="voteOptionsGrid">
+            ${participants.map(p => `
+              <button type="button" class="vote-btn ${myVote === p.id ? 'picked' : ''}" data-target-id="${esc(p.id)}">
+                <span class="pawn-dot" style="background:${esc(p.color || '#6366f1')};width:18px;height:18px;"></span>
+                <span>${esc(p.name || 'Oyuncu')}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="voteStatusText" style="text-align:center;font-size:13px;font-weight:600;color:#4ade80;min-height:18px;"></div>
+          ${host ? `<button type="button" id="showVoteChartBtn" class="btn btn-warn">Grafik Tablosunu Şimdi Göster (${voteCount}/${participants.length} oy)</button>` : ''}
         </div>
-        <div class="vote-question">${esc(qText)}</div>
-        <div class="vote-options">
-          ${participants.map(p => `
-            <button class="vote-btn ${myVote === p.id ? 'picked' : ''}" onclick="castVote('${p.id}')">
-              <span class="pawn-dot" style="background:${esc(p.color)};width:18px;height:18px;"></span>
-              <span>${esc(p.name)}</span>
-            </button>
-          `).join('')}
-        </div>
-        ${myVote ? `<div style="text-align:center;color:#4ade80;font-size:13px;font-weight:600;">Tercihin kaydedildi, grafik hazırlanıyor...</div>` : ''}
-        ${isHost() ? `<button class="btn btn-warn" onclick="roomRef.child('gameState/phase').set('result')">Grafik Tablosunu Şimdi Göster</button>` : ''}
-      </div>
-    `;
+      `;
+
+      el.querySelectorAll('.vote-btn[data-target-id]').forEach(btn => {
+        btn.onclick = () => window.castVote(btn.dataset.targetId);
+      });
+      const showBtn = document.getElementById('showVoteChartBtn');
+      if (showBtn) {
+        showBtn.onclick = () => window.showVoteResults({ auto: false });
+      }
+    }
+
+    const partEl = document.getElementById('voteParticipationText');
+    if (partEl) partEl.textContent = `Katılım: ${voteCount}/${participants.length} (%${pctJoined})`;
+
+    el.querySelectorAll('.vote-btn[data-target-id]').forEach(btn => {
+      btn.classList.toggle('picked', myVote === btn.dataset.targetId);
+    });
+
+    if (host && !(voteOpeningKey === roundKey && myLocalVoteLock)) {
+      updateVoteOpenButtonState(false, `Grafik Tablosunu Şimdi Göster (${voteCount}/${participants.length} oy)`);
+    }
+
+    const statusEl = document.getElementById('voteStatusText');
+    if (statusEl) {
+      if (allVoted) {
+        statusEl.style.color = '#fbbf24';
+        statusEl.textContent = 'Tüm oylar tamamlandı! Grafik tablosu açılıyor...';
+      } else if (myVote) {
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = `Tercihin kaydedildi (${voteCount}/${participants.length}). Diğer oyuncu bekleniyor...`;
+      } else {
+        statusEl.style.color = '#93a1be';
+        statusEl.textContent = 'Bir oyuncu seçerek oyunu kullan.';
+      }
+    }
     return;
   }
+
+  clearTimeout(voteAutoHostTimer);
+  voteAutoHostTimer = null;
+  clearTimeout(voteAutoFallbackTimer);
+  voteAutoFallbackTimer = null;
+
+  const sortedVotesKey = Object.keys(votes).sort().map(k => `${k}:${votes[k]}`).join(',');
+  const resultSig = `result|${safeIdx}|${questions.length}|${host}|${sortedVotesKey}|${participants.map(p => `${p.id}:${p.name || ''}:${p.color || ''}`).join(',')}`;
+  if (el.dataset.renderSig === resultSig) return;
+  const wasVoting = (el.dataset.renderSig || '').startsWith('vote|');
+  el.dataset.renderSig = resultSig;
+  if (wasVoting) el.scrollTop = 0;
 
   const counts = Object.fromEntries(participants.map(p => [p.id, 0]));
   const votersByTarget = Object.fromEntries(participants.map(p => [p.id, []]));
   Object.entries(votes).forEach(([voterId, targetId]) => {
-    if (counts[targetId] !== undefined) {
+    if (typeof targetId === 'string' && counts[targetId] !== undefined) {
       counts[targetId] += 1;
       const voter = participants.find(x => x.id === voterId);
       if (voter) votersByTarget[targetId].push(voter);
     }
   });
   const rawTotal = Object.values(counts).reduce((a, b) => a + b, 0);
-  const denom = Math.max(1, rawTotal);
   const maxC = Math.max(0, ...Object.values(counts));
 
-  const ranked = participants.map(p => ({
-    ...p,
-    count: counts[p.id],
-    pct: rawTotal > 0 ? Math.round((counts[p.id] / denom) * 100) : 0,
-    voters: votersByTarget[p.id]
-  })).sort((a, b) => b.pct - a.pct || b.count - a.count);
+  const ranked = participants.map(p => {
+    const count = counts[p.id] || 0;
+    const pct = rawTotal > 0 ? Math.round((count / rawTotal) * 100) : 0;
+    return {
+      ...p,
+      color: p.color || '#6366f1',
+      name: p.name || 'Oyuncu',
+      count,
+      pct,
+      voters: votersByTarget[p.id] || []
+    };
+  }).sort((a, b) => b.pct - a.pct || b.count - a.count);
 
   const winners = ranked.filter(r => r.count === maxC && maxC > 0);
   const winnerBanner = winners.length > 0
@@ -2183,7 +2433,8 @@ function renderVoting(gs) {
     <div class="vote-card">
       <div class="vote-meta">
         <span class="cat-pill">${esc(qCat)}</span>
-        <span>Grafik Sonuç Tablosu • Soru ${gs.qIndex + 1} / ${gs.questions.length}</span>
+        <span>Grafik Sonuç Tablosu • Soru ${safeIdx + 1} / ${questions.length}</span>
+        <span>Toplam Oy: ${rawTotal}/${participants.length}</span>
       </div>
       <div class="vote-question" style="font-size:20px;padding:0;">${esc(qText)}</div>
       <div class="chart-winner">${winnerBanner}</div>
@@ -2194,11 +2445,14 @@ function renderVoting(gs) {
           ${ranked.map(r => {
             const isWin = maxC > 0 && r.count === maxC;
             const barH = Math.max(3, r.pct);
-            const bg = isWin ? `linear-gradient(180deg, #fbbf24 0%, ${r.color} 100%)` : r.color;
+            const safeColor = esc(r.color);
+            const bg = isWin ? `linear-gradient(180deg, #fbbf24 0%, ${safeColor} 100%)` : safeColor;
             return `
               <div class="bar-col">
-                <div class="bar-pct">${isWin ? '<span>👑</span>' : ''}<span>%${r.pct}</span></div>
-                <div class="bar-fill ${isWin ? 'winner' : ''}" style="height:${barH}%;background:${bg};"></div>
+                <div class="bar-anchor" style="height:${barH}%;">
+                  <div class="bar-pct">${isWin ? '<span>👑</span>' : ''}<span>%${r.pct}</span></div>
+                  <div class="bar-fill ${isWin ? 'winner' : ''}" style="background:${bg};"></div>
+                </div>
               </div>
             `;
           }).join('')}
@@ -2208,59 +2462,84 @@ function renderVoting(gs) {
         </div>
       </div>
 
-      <table class="vote-table">
-        <thead>
-          <tr>
-            <th style="width:38px;">#</th>
-            <th>Oyuncu</th>
-            <th>Dağılım Grafiği</th>
-            <th style="width:62px;text-align:right;">Oran</th>
-            <th>Kimler Seçti?</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${ranked.map((r, i) => `
+      <div class="vote-table-wrap">
+        <table class="vote-table">
+          <thead>
             <tr>
-              <td style="font-weight:800;color:${i === 0 && maxC > 0 ? 'var(--gold)' : 'var(--muted)'};">${i + 1}</td>
-              <td style="font-weight:700;white-space:nowrap;">
-                <span class="pawn-dot" style="display:inline-block;width:10px;height:10px;background:${esc(r.color)};margin-right:6px;vertical-align:middle;"></span>
-                ${esc(r.name)}
-              </td>
-              <td>
-                <div class="h-track">
-                  <div class="h-fill" style="width:${r.pct}%;background:${i === 0 && maxC > 0 ? 'var(--gold)' : esc(r.color)};"></div>
-                </div>
-              </td>
-              <td style="text-align:right;font-weight:800;">%${r.pct}</td>
-              <td>
-                <div class="voter-chips">
-                  ${r.voters.length ? r.voters.map(v => `<span class="v-chip" style="border-color:${esc(v.color)}">${esc(v.name)}</span>`).join('') : '<span style="color:var(--muted);font-size:11px;">—</span>'}
-                </div>
-              </td>
+              <th style="width:38px;">#</th>
+              <th>Oyuncu</th>
+              <th>Dağılım Grafiği</th>
+              <th style="width:62px;text-align:right;">Oran</th>
+              <th>Kimler Seçti?</th>
             </tr>
-          `).join('')}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            ${ranked.map((r, i) => `
+              <tr>
+                <td style="font-weight:800;color:${i === 0 && maxC > 0 ? 'var(--gold)' : 'var(--muted)'};">${i + 1}</td>
+                <td style="font-weight:700;white-space:nowrap;">
+                  <span class="pawn-dot" style="display:inline-block;width:10px;height:10px;background:${esc(r.color)};margin-right:6px;vertical-align:middle;"></span>
+                  ${esc(r.name)}
+                </td>
+                <td>
+                  <div class="h-track">
+                    <div class="h-fill" style="width:${r.pct}%;background:${i === 0 && maxC > 0 ? 'var(--gold)' : esc(r.color)};"></div>
+                  </div>
+                </td>
+                <td style="text-align:right;font-weight:800;">%${r.pct}</td>
+                <td>
+                  <div class="voter-chips">
+                    ${r.voters.length ? r.voters.map(v => `<span class="v-chip" style="border-color:${esc(v.color || '#6366f1')}">${esc(v.name || 'Oyuncu')}</span>`).join('') : '<span style="color:var(--muted);font-size:11px;">—</span>'}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
 
-      ${isHost()
-        ? `<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${gs.qIndex + 1 < gs.questions.length ? 'Sonraki Soruya Geç' : 'Oylamayı Bitir'}</button>`
+      ${host
+        ? `<button type="button" id="nextVoteQuestionBtn" class="btn btn-primary btn-lg">${safeIdx + 1 < questions.length ? 'Sonraki Soruya Geç' : 'Oylamayı Bitir'}</button>`
         : `<div style="text-align:center;color:var(--muted);font-size:13px;">Yöneticinin sonraki soruya geçmesi bekleniyor...</div>`
       }
     </div>
   `;
+
+  const nextBtn = document.getElementById('nextVoteQuestionBtn');
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      nextBtn.disabled = true;
+      window.nextVoteQuestion();
+    };
+  }
 }
 
 window.castVote = (targetId) => {
+  if (!roomRef || !roomData?.gameState) return toast('Oda bağlantısı hazır değil.', 'err');
+  if (!targetId) return;
+  if (isVotingResultState(roomData.gameState)) return;
   roomRef.child(`gameState/votes/${myId}`).set(targetId).catch(err => toast(explainFbError(err), 'err'));
 };
+
 window.nextVoteQuestion = () => {
+  if (!roomRef || !roomData?.gameState) return;
   const gs = roomData.gameState;
   if (!isHost()) return;
-  if (gs.qIndex + 1 < gs.questions.length) {
-    roomRef.child('gameState').update({ qIndex: gs.qIndex + 1, votes: {}, phase: 'vote' });
-  } else {
-    roomRef.child('gameState/phase').set('done');
-  }
+  const questions = toList(gs.questions);
+  const curIdx = Math.max(0, Number(gs.qIndex) || 0);
+  resetVotingUiState();
+  const payload = curIdx + 1 < questions.length
+    ? { qIndex: curIdx + 1, votes: null, phase: 'vote', showChart: false, resultAt: null }
+    : { phase: 'done', showChart: false };
+  withTimeout(
+    roomRef.child('gameState').update(payload),
+    8000,
+    'Sonraki soruya geçiş zaman aşımına uğradı.'
+  ).catch(err => {
+    toast(explainFbError(err), 'err');
+    const nextBtn = document.getElementById('nextVoteQuestionBtn');
+    if (nextBtn) nextBtn.disabled = false;
+  });
 };
 
 /* =====================================================================
