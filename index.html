@@ -31,7 +31,7 @@
     font-variant-numeric: tabular-nums;
   }
   body { overflow-x: hidden; }
-  button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+  button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   input, select, textarea {
     font-family: inherit;
@@ -55,8 +55,14 @@
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
   .btn-lg { padding: 12px 18px; font-size: 14.5px; border-radius: 9px; width: 100%; }
 
+  @keyframes screenFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  section:not(.hidden) { animation: screenFade 0.2s ease; }
+
   #toastContainer { position: fixed; top: 14px; right: 14px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
-  .toast { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 10px 13px; border-radius: 8px; font-size: 12.5px; box-shadow: 0 12px 28px rgba(0,0,0,.45); line-height: 1.4; }
+  .toast { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 10px 13px; border-radius: 8px; font-size: 12.5px; box-shadow: 0 12px 28px rgba(0,0,0,.45); line-height: 1.4; animation: screenFade 0.18s ease; }
   .toast.ok { border-left-color: var(--ok); }
   .toast.err { border-left-color: var(--danger); }
 
@@ -66,7 +72,7 @@
 
   /* 1) Entry */
   #entryScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .entry-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .entry-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
   .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
   .brand-mark { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
   .field { display: flex; flex-direction: column; gap: 6px; }
@@ -88,10 +94,12 @@
 
   .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
   @media (max-width: 600px) { .game-grid { grid-template-columns: 1fr; } }
-  .game-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 12px; text-align: left; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
-  .game-card:hover:not(.locked) { border-color: #454f66; }
-  .game-card.selected { border-color: var(--accent); background: rgba(229,169,60,.08); }
+  .game-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 12px; text-align: left; color: var(--text); display: flex; flex-direction: column; gap: 5px; }
+  .game-card:hover:not(.locked) { border-color: #454f66; transform: translateY(-1px); }
+  .game-card.selected { border-color: var(--accent); background: rgba(229,169,60,.1); box-shadow: 0 0 0 1px rgba(229,169,60,.25), 0 8px 20px rgba(229,169,60,.08); }
   .game-card.locked { cursor: default; }
+  .g-head { display: flex; align-items: center; gap: 7px; }
+  .g-icon { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
   .game-card .g-name { font-weight: 700; font-size: 13.5px; }
   .game-card .g-desc { font-size: 11.5px; color: var(--muted); }
 
@@ -100,6 +108,7 @@
 
   .player-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; max-height: 290px; overflow-y: auto; }
   .p-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel-2); border: 1px solid var(--border); padding: 9px 12px; border-radius: 9px; }
+  .p-row.is-ready { border-left: 3px solid var(--ok); }
   .p-row.offline { opacity: 0.55; border-style: dashed; }
   .p-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .pawn-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
@@ -134,6 +143,8 @@
   .tile.corner { background: var(--panel-2); border-color: #364054; }
   .tile.jail-tile { border-color: rgba(239,68,68,.55); }
   .tile.pot-tile { border-color: rgba(34,197,94,.45); }
+  .tile.card-tile { border-color: rgba(229,169,60,.45); background: linear-gradient(180deg, rgba(229,169,60,.08), var(--panel)); }
+  .tile.tax-tile { border-color: rgba(249,115,22,.45); }
   .t-bar { height: 4px; width: 100%; border-radius: 2px; flex-shrink: 0; }
   .t-name { font-weight: 600; line-height: 1.12; color: var(--text); font-size: 8.5px; word-break: break-word; padding: 1px 0; }
   .t-price { font-size: 7.8px; color: var(--muted); font-weight: 600; }
@@ -142,22 +153,26 @@
     display: flex; align-items: center; gap: 1.5px; z-index: 6; pointer-events: none;
     background: rgba(9,11,15,.92); padding: 1px 3px; border-radius: 3px; border: 1px solid var(--border);
   }
-  .b-house { width: 5px; height: 7px; background: var(--ok); border-radius: 1px; }
+  .b-house { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid var(--ok); position: relative; }
   .b-hotel { padding: 0 3px; height: 10px; line-height: 10px; background: var(--danger); color: #fff; font-size: 6.5px; font-weight: 800; border-radius: 2px; }
   .t-owner { position: absolute; top: 6px; left: 2px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--panel); z-index: 5; }
   .t-pawns { position: absolute; bottom: 2px; left: 2px; right: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 14px; align-items: center; z-index: 12; pointer-events: none; }
   .pawn { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.85); transition: transform 0.15s ease; flex-shrink: 0; }
-  .pawn.hopping { transform: scale(1.35) translateY(-5px); z-index: 20; }
+  .pawn.active-pulse { animation: pawnPulse 1.3s infinite ease-in-out; }
+  @keyframes pawnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229,169,60,.85), 0 2px 6px rgba(0,0,0,.85); }
+    50% { box-shadow: 0 0 0 5px rgba(229,169,60,0), 0 2px 6px rgba(0,0,0,.85); }
+  }
   .board-center {
     grid-row: 2 / 9; grid-column: 2 / 11;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    background: radial-gradient(circle at center, #191f2e, var(--panel) 72%); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     gap: 8px; overflow: hidden;
   }
-  .pot-display { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
+  .pot-display { background: var(--panel-2); border: 1px solid rgba(34,197,94,.4); color: #86efac; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
   .turn-banner { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .dice-row { display: flex; gap: 12px; align-items: center; }
-  .die { width: 52px; height: 52px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 25px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .die { width: 52px; height: 52px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 25px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
   .die.rolling { animation: diceShake 0.22s infinite linear; background: var(--accent); color: var(--accent-ink); }
   @keyframes diceShake {
     0% { transform: rotate(-10deg) scale(1.04); }
@@ -165,10 +180,14 @@
     100% { transform: rotate(-10deg) scale(1.04); }
   }
   .mono-log { width: 100%; flex: 1; min-height: 68px; max-height: 165px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
-  .log-item { border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 3px; }
+  .log-item { border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 3px; padding-left: 8px; border-left: 2px solid var(--border); }
+  .log-item.plus { border-left-color: var(--ok); color: #bbf7d0; }
+  .log-item.minus { border-left-color: var(--danger); color: #fecaca; }
+  .log-item.jail { border-left-color: var(--accent); color: #fde68a; }
+
   .mono-side { height: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
   .side-player { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 0; overflow: hidden; }
-  .side-player.active { border-color: var(--accent); }
+  .side-player.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(229,169,60,.3); }
   .side-player.bankrupt { opacity: 0.4; }
   .sp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
   .sp-cash { color: #86efac; font-weight: 700; font-size: 12px; white-space: nowrap; }
@@ -180,17 +199,18 @@
   #votingView { height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
   .vote-card { width: 100%; max-width: 800px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; margin: auto 0; }
   .vote-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12.5px; font-weight: 600; flex-wrap: wrap; gap: 8px; }
-  .cat-pill { background: var(--panel-2); color: var(--accent); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .cat-pill { background: var(--panel-2); color: var(--accent); border: 1px solid rgba(229,169,60,.35); padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
   .vote-question { font-size: 22px; font-weight: 700; text-align: center; line-height: 1.35; padding: 4px; }
   .vote-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
   .vote-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 14px 12px; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-  .vote-btn:hover:not(:disabled) { border-color: var(--accent); }
-  .vote-btn.picked { border-color: var(--ok); background: rgba(34,197,94,.09); }
-  .chart-winner { background: var(--panel-2); border: 1px solid rgba(229,169,60,.45); border-radius: 10px; padding: 10px 14px; text-align: center; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .vote-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .vote-btn.picked { border-color: var(--ok); background: rgba(34,197,94,.12); box-shadow: 0 0 0 1px rgba(34,197,94,.3); }
+  .chart-winner { background: rgba(229,169,60,.1); border: 1px solid rgba(229,169,60,.55); border-radius: 10px; padding: 10px 14px; text-align: center; font-weight: 700; font-size: 15px; color: var(--accent); }
   .bar-chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 44px 14px 12px 44px; position: relative; }
   .bar-chart-grid { position: relative; height: 200px; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0 8px; }
   .bar-col { flex: 1; max-width: 90px; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; }
-  .bar-anchor { position: relative; width: 100%; max-width: 56px; min-height: 4px; transition: height 0.55s ease; }
+  .bar-anchor { position: relative; width: 100%; max-width: 56px; min-height: 4px; transition: height 0.65s cubic-bezier(.22,1,.36,1); }
+  .bar-anchor.winner-col .bar-fill { box-shadow: 0 0 16px rgba(229,169,60,.45); outline: 2px solid var(--accent); }
   .bar-pct { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .bar-fill { width: 100%; height: 100%; border-radius: 6px 6px 2px 2px; min-height: 4px; }
   .bar-labels { display: flex; justify-content: space-around; gap: 10px; padding: 7px 8px 0; }
@@ -199,47 +219,76 @@
   .vote-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .vote-table th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; padding: 7px 9px; border-bottom: 1px solid var(--border); }
   .vote-table td { padding: 8px 9px; border-bottom: 1px solid rgba(37,43,56,.6); vertical-align: middle; }
+  tr.winner-row td { color: var(--accent); font-weight: 700; }
   .h-track { width: 100%; min-width: 100px; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-  .h-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+  .h-fill { height: 100%; border-radius: 999px; transition: width 0.65s cubic-bezier(.22,1,.36,1); }
 
   /* QUIZ */
   #quizView { height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
   .quiz-card { width: 100%; max-width: 720px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
   .q-block { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .q-block:focus-within { border-color: rgba(34,197,94,.45); }
   .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 560px) { .quiz-opts { grid-template-columns: 1fr; } }
   .q-opt { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 12px; font-weight: 600; text-align: left; }
   .q-opt.selected { border-color: var(--accent); background: rgba(229,169,60,.1); }
-  .q-opt.correct { border-color: var(--ok); background: rgba(34,197,94,.16); }
-  .timer-track { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-  .timer-fill { height: 100%; background: var(--accent); transition: width 0.2s linear; }
+  .q-opt.correct { border-color: var(--ok); background: rgba(34,197,94,.18); box-shadow: 0 0 0 1px rgba(34,197,94,.4); }
+  .q-opt.dimmed { opacity: 0.45; }
+  .timer-track { width: 100%; height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .timer-fill { height: 100%; background: var(--accent); transition: width 0.2s linear, background-color 0.25s ease; }
+  .timer-fill.urgent { background: var(--danger); animation: urgentPulse 0.65s infinite alternate; }
+  @keyframes urgentPulse { from { opacity: 1; } to { opacity: 0.45; } }
 
   /* BLIND RANKING */
   #blindRankingView { height: 100%; overflow-y: auto; padding: 10px; display: flex; justify-content: center; align-items: flex-start; }
   .br-wrap { width: 100%; max-width: 980px; display: grid; gap: 12px; margin: auto 0; }
   .br-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
   @media (max-width: 820px) { .br-grid { grid-template-columns: 1fr; } }
-  .br-stage { background: linear-gradient(135deg, #1b2234, #13161d); border: 1px solid rgba(229,169,60,.45); border-radius: 12px; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+  .br-stage { background: linear-gradient(135deg, #1d2538, #13161d); border: 1px solid rgba(229,169,60,.5); border-radius: 12px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 7px; }
   .br-stage-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
-  .br-stage-val { font-size: 26px; font-weight: 800; }
+  .br-stage-val { font-size: 27px; font-weight: 800; animation: stageReveal 0.28s cubic-bezier(.22,1,.36,1); }
+  @keyframes stageReveal {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
   .br-slots { display: flex; flex-direction: column; gap: 8px; }
   .br-slot { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%; text-align: left; color: var(--text); }
-  .br-slot:hover:not(:disabled) { border-color: var(--accent); background: rgba(229,169,60,.08); }
+  .br-slot:hover:not(:disabled) { border-color: var(--accent); background: rgba(229,169,60,.08); transform: translateX(2px); }
   .br-slot-num { height: 34px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; background: rgba(255,255,255,.06); }
+  .br-slot[data-rank="1"] .br-slot-num { background: rgba(229,169,60,.22); color: #fde68a; }
+  .br-slot[data-rank="2"] .br-slot-num { background: rgba(34,197,94,.16); color: #86efac; }
+  .br-slot[data-rank="5"] .br-slot-num { background: rgba(239,68,68,.16); color: #fca5a5; }
   .br-slot-val { font-weight: 700; font-size: 14px; }
   .br-slot-val.empty { color: var(--muted); font-weight: 500; font-style: italic; }
-  .br-lock-notice { font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.35); border-radius: 10px; padding: 9px 12px; }
+  .br-locked-card { border-color: rgba(229,169,60,.65) !important; box-shadow: 0 0 0 1px rgba(229,169,60,.25), 0 14px 32px rgba(0,0,0,.35); }
+  .br-lock-notice { font-size: 13px; color: #fde68a; background: rgba(245,158,11,.13); border: 1px solid rgba(245,158,11,.42); border-radius: 10px; padding: 11px 13px; font-weight: 600; }
 
   /* SOLO TEST PANEL */
   #soloBar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: rgba(229,169,60,.1); border-bottom: 1px solid rgba(229,169,60,.35); padding: 6px 14px; font-size: 12px; }
   .solo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-  /* Modal */
-  #modalOverlay { position: fixed; inset: 0; background: rgba(5,7,10,.78); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .modal-box { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
-  .modal-title { font-size: 17px; font-weight: 700; }
-  .modal-body { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  /* Modal & Kart Sahnesi */
+  #modalOverlay { position: fixed; inset: 0; background: rgba(5,7,10,.82); backdrop-filter: blur(3px); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.6); animation: cardPop 0.22s cubic-bezier(.22,1,.36,1); }
+  .modal-box.event-card { padding: 0; overflow: hidden; border-color: rgba(229,169,60,.55); }
+  .event-banner { padding: 14px 20px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; }
+  .event-banner.kader { background: linear-gradient(90deg, #7c2d12, #b45309); color: #fef3c7; }
+  .event-banner.nasip { background: linear-gradient(90deg, #065f46, #0d9488); color: #ecfdf5; }
+  .event-banner.tax { background: linear-gradient(90deg, #7f1d1d, #dc2626); color: #fef2f2; }
+  .event-body { padding: 24px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .event-title { font-size: 23px; font-weight: 800; line-height: 1.25; }
+  .event-text { font-size: 16.5px; line-height: 1.55; color: var(--text); font-weight: 500; }
+  .event-chip { align-self: center; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--panel-2); border: 1px solid var(--border); }
+  .event-chip.pos { color: #86efac; border-color: rgba(34,197,94,.45); }
+  .event-chip.neg { color: #fca5a5; border-color: rgba(239,68,68,.45); }
+  .event-chip.warn { color: #fde68a; border-color: rgba(245,158,11,.45); }
+  @keyframes cardPop {
+    from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-title { font-size: 18px; font-weight: 700; }
+  .modal-body { font-size: 14px; color: var(--muted); line-height: 1.55; }
   .modal-actions { display: flex; flex-direction: column; gap: 8px; }
   .modal-row { display: flex; gap: 8px; }
   .modal-row .btn { flex: 1; }
@@ -304,19 +353,31 @@
       </div>
       <div class="game-grid" id="gameSelector">
         <button class="game-card" data-game="monopoly">
-          <span class="g-name">Monopoly</span>
+          <div class="g-head">
+            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+            <span class="g-name">Monopoly</span>
+          </div>
           <span class="g-desc">36 kare • Komagene • Havuz</span>
         </button>
         <button class="game-card" data-game="voting">
-          <span class="g-name">Rastgele Oylama</span>
+          <div class="g-head">
+            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11"/><path d="M12 20V5"/><path d="M20 20v-7"/></svg>
+            <span class="g-name">Rastgele Oylama</span>
+          </div>
           <span class="g-desc">Soru havuzu • Grafik tablosu</span>
         </button>
         <button class="game-card" data-game="quiz">
-          <span class="g-name">Parti Yarışması</span>
+          <div class="g-head">
+            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/></svg>
+            <span class="g-name">Parti Yarışması</span>
+          </div>
           <span class="g-desc">Süre bonusu • Jokerler</span>
         </button>
         <button class="game-card" data-game="blindRanking">
-          <span class="g-name">Kör Sıralama</span>
+          <div class="g-head">
+            <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><circle cx="19" cy="18" r="2"/></svg>
+            <span class="g-name">Kör Sıralama</span>
+          </div>
           <span class="g-desc">22 kategori • Tek seçenek • Canlı ayna</span>
         </button>
       </div>
@@ -494,14 +555,27 @@ function randCode() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array
 function sortedPlayers(playersObj) { return Object.values(playersObj || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)); }
 function isHost() { return isSoloMode || !!(roomData && roomData.hostId === myId); }
 function showModal(title, bodyHtml, actionsHtml) {
-  document.getElementById('modalBox').innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`;
+  const box = document.getElementById('modalBox');
+  box.className = 'modal-box';
+  box.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function showEventCardModal({ kind, badge, title, text, chipText, chipClass, actionsHtml }) {
+  const box = document.getElementById('modalBox');
+  box.className = 'modal-box event-card';
+  box.innerHTML = `
+    <div class="event-banner ${kind}"><span>${esc(badge)}</span><span>BİZİM EKİP</span></div>
+    <div class="event-body">
+      <div class="event-title">${esc(title)}</div>
+      <div class="event-text">${esc(text)}</div>
+      ${chipText ? `<div class="event-chip ${chipClass || ''}">${esc(chipText)}</div>` : ''}
+      <div class="modal-actions">${actionsHtml}</div>
+    </div>
+  `;
   document.getElementById('modalOverlay').classList.remove('hidden');
 }
 function hideModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
 
-/* =========================================================
-   VERİ HAVUZLARI
-   ========================================================= */
 const BOARD_TILES = [
   { id: 0, name: 'Başlangıç', type: 'start', r: 9, c: 11 },
   { id: 1, name: 'Eskişehir Bağları', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 10 },
@@ -663,9 +737,6 @@ function pickBlindRankingRound(usedQuestionIds = [], usedOptionKeys = [], recent
   };
 }
 
-/* =========================================================
-   SOLO TEST ALANI (PIN Korumalı, Sadece Yerel)
-   ========================================================= */
 function saveGameState(nextGs) {
   if (isSoloMode) { roomData.gameState = nextGs; renderAll(); return Promise.resolve(); }
   if (!roomRef) return Promise.resolve();
@@ -686,15 +757,12 @@ function enterSoloSandbox() {
     solo_3: { id: 'solo_3', name: 'Test 3 (Bot)', color: PAWN_COLORS[2], ready: true, online: true, joinedAt: 3 },
     solo_4: { id: 'solo_4', name: 'Test 4 (Bot)', color: PAWN_COLORS[3], ready: true, online: true, joinedAt: 4 }
   };
-  myId = 'solo_1';
-  roomCode = 'SOLO';
+  myId = 'solo_1'; roomCode = 'SOLO';
   roomData = { code: 'SOLO', hostId: 'solo_1', phase: 'playing', selectedGame: 'blindRanking', settings: { voteRounds: 10, voteCat: 'ALL', quizTime: 25, quizPerPlayer: 2 }, players: soloPlayers, gameState: null };
-
   const actorSel = document.getElementById('soloActorSelect');
   actorSel.innerHTML = Object.values(soloPlayers).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
   actorSel.value = myId;
   actorSel.onchange = e => { myId = e.target.value; renderAll(); };
-
   document.getElementById('soloBar').classList.remove('hidden');
   document.getElementById('soloGameSelect').value = 'blindRanking';
   startSelectedGame('blindRanking');
@@ -707,8 +775,7 @@ document.getElementById('openSoloBtn').onclick = () => {
     const pin = prompt('Solo Test Alanı için ilk kez özel PIN belirle (en az 4 karakter):');
     if (!pin || pin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err');
     localStorage.setItem(SOLO_PIN_KEY, simpleHash(pin.trim()));
-    toast('Özel PIN kaydedildi.', 'ok');
-    enterSoloSandbox();
+    toast('Özel PIN kaydedildi.', 'ok'); enterSoloSandbox();
   } else {
     const pin = prompt('Solo Test Alanı PIN:');
     if (!pin) return;
@@ -716,27 +783,10 @@ document.getElementById('openSoloBtn').onclick = () => {
     enterSoloSandbox();
   }
 };
-document.getElementById('soloStartGameBtn').onclick = () => {
-  const g = document.getElementById('soloGameSelect').value;
-  roomData.selectedGame = g;
-  startSelectedGame(g);
-};
-document.getElementById('soloResetPinBtn').onclick = () => {
-  const newPin = prompt('Yeni PIN belirle (en az 4 karakter):');
-  if (!newPin || newPin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err');
-  localStorage.setItem(SOLO_PIN_KEY, simpleHash(newPin.trim()));
-  toast('PIN güncellendi.', 'ok');
-};
-document.getElementById('soloExitBtn').onclick = () => {
-  isSoloMode = false;
-  myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid();
-  document.getElementById('soloBar').classList.add('hidden');
-  leaveRoomLocal('Solo Test Alanından çıkıldı.', false);
-};
+document.getElementById('soloStartGameBtn').onclick = () => { const g = document.getElementById('soloGameSelect').value; roomData.selectedGame = g; startSelectedGame(g); };
+document.getElementById('soloResetPinBtn').onclick = () => { const newPin = prompt('Yeni PIN belirle (en az 4 karakter):'); if (!newPin || newPin.trim().length < 4) return toast('En az 4 karakterli PIN gir.', 'err'); localStorage.setItem(SOLO_PIN_KEY, simpleHash(newPin.trim())); toast('PIN güncellendi.', 'ok'); };
+document.getElementById('soloExitBtn').onclick = () => { isSoloMode = false; myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid(); document.getElementById('soloBar').classList.add('hidden'); leaveRoomLocal('Solo Test Alanından çıkıldı.', false); };
 
-/* =========================================================
-   FIREBASE ODA YÖNETİMİ
-   ========================================================= */
 function attachRoomListeners(code, name, color) {
   if (roomRef) roomRef.off();
   roomCode = code; roomRef = db.ref('rooms/' + code); hasSeenSelf = false; saveActiveRoom(code);
@@ -891,7 +941,7 @@ function renderLobby() {
     settingsEl.innerHTML = `<span>1.500 TL başlangıç</span><span>•</span><span>Komagene 100 TL / 3 tur</span>`;
   }
 
-  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>`:''}</div></div>`).join('');
+  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.ready&&p.online!==false?'is-ready':''} ${p.online===false?'offline':''}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${p.id}')">At</button>`:''}</div></div>`).join('');
   const me = roomData.players?.[myId], rBtn = document.getElementById('readyToggleBtn');
   rBtn.textContent = me?.ready ? 'Hazırı İptal Et' : 'Hazır'; rBtn.className = me?.ready ? 'btn btn-lg' : 'btn btn-primary btn-lg';
 
@@ -949,9 +999,7 @@ function renderGameShell() {
   if (gType === 'blindRanking' && gs) renderBlindRanking(gs);
 }
 
-/* =========================================================
-   KÖR SIRALAMA MOTORU
-   ========================================================= */
+/* KÖR SIRALAMA */
 function renderBlindRanking(gs) {
   const el = document.getElementById('blindRankingView');
   const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
@@ -974,17 +1022,17 @@ function renderBlindRanking(gs) {
       </div>
 
       <div class="br-grid">
-        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:12px;">
           <div class="vote-meta">
-            <span>${isLocked ? 'Kilitli Liste (5/5)' : `Adım ${Math.min((r.currentIndex || 0) + 1, 5)} / 5`}</span>
+            <span>${isLocked ? 'Liste Tamamlandı (5/5)' : `Adım ${Math.min((r.currentIndex || 0) + 1, 5)} / 5`}</span>
             <span>Sahnede: ${esc(activeP?.name || '')}</span>
           </div>
           <div class="vote-question" style="text-align:left; font-size:21px; padding:0;">${esc(r.question)}</div>
           <div class="br-stage">
-            <div class="br-stage-label">Şu An Açılan Tek Seçenek</div>
-            <div class="br-stage-val">${esc(currentOpt)}</div>
+            <div class="br-stage-label">${isLocked ? 'Kilitli Sonuç Kartı' : 'Şu An Açılan Tek Seçenek'}</div>
+            <div class="br-stage-val" key="${r.currentIndex}_${currentOpt}">${esc(currentOpt)}</div>
           </div>
-          ${isLocked ? `<div class="br-lock-notice">5/5 sıralama tamamlandı ve liste kilitlendi. Sonraki oyuncuya geçme yetkisi yalnızca yöneticide.</div>` : ''}
+          ${isLocked ? `<div class="br-lock-notice">5/5 sıralama kilitlendi. Sonraki oyuncuya geçme yetkisi yalnızca yöneticide.</div>` : ''}
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
             <span style="font-size:12px; color:var(--muted);">${host ? 'Yönetici Kontrolleri' : 'Sadece yönetici sonraki oyuncuya geçebilir.'}</span>
             <div style="display:flex; gap:8px;">
@@ -994,7 +1042,7 @@ function renderBlindRanking(gs) {
           </div>
         </div>
 
-        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card ${isLocked ? 'br-locked-card' : ''}" style="display:flex; flex-direction:column; gap:10px;">
           <div class="section-title" style="margin-bottom:2px;">
             <span>Canlı Ayna — ${esc(activeP?.name || '')}</span>
             <span>1–5</span>
@@ -1004,7 +1052,7 @@ function renderBlindRanking(gs) {
               const val = slots[num];
               const canClick = isMyTurn && !val;
               return `
-                <button class="br-slot" ${canClick ? '' : 'disabled'} onclick="brPlaceSlot(${num})">
+                <button class="br-slot" data-rank="${num}" ${canClick ? '' : 'disabled'} onclick="brPlaceSlot(${num})">
                   <div class="br-slot-num">${num}</div>
                   <div class="br-slot-val ${val ? '' : 'empty'}">${val ? esc(val) : 'Boş slot'}</div>
                   <span style="font-size:11px;color:var(--muted);">${val ? 'Kilitli' : (canClick ? 'Yerleştir' : '')}</span>
@@ -1030,43 +1078,38 @@ window.brPlaceSlot = (slotNum) => {
   if (!currentOpt) return;
   slots[slotNum] = currentOpt;
   const nextIndex = (gs.round.currentIndex || 0) + 1;
-  gs.round.slots = slots;
-  gs.round.currentIndex = nextIndex;
-  gs.round.status = nextIndex >= 5 ? 'locked_result' : 'playing';
+  gs.round.slots = slots; gs.round.currentIndex = nextIndex; gs.round.status = nextIndex >= 5 ? 'locked_result' : 'playing';
   saveGameState(gs);
 };
-
 window.brHostNextPlayer = () => {
   if (!isHost()) return;
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs || gs.type !== 'blindRanking') return;
+  const gs = structuredClone(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return;
   const participants = toList(gs.participants).length ? toList(gs.participants) : sortedPlayers(roomData.players);
-  const nextIdx = ((gs.activePlayerIndex || 0) + 1) % participants.length;
   const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
-  gs.activePlayerIndex = nextIdx;
+  gs.activePlayerIndex = ((gs.activePlayerIndex || 0) + 1) % participants.length;
   gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
   gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
   gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
-  gs.round = nextRound;
-  saveGameState(gs);
+  gs.round = nextRound; saveGameState(gs);
 };
-
 window.brHostReroll = () => {
   if (!isHost()) return;
-  const gs = structuredClone(roomData?.gameState);
-  if (!gs || gs.type !== 'blindRanking') return;
+  const gs = structuredClone(roomData?.gameState); if (!gs || gs.type !== 'blindRanking') return;
   const nextRound = pickBlindRankingRound(gs.usedQuestionIds || [], gs.usedOptionKeys || [], gs.recentCategories || []);
   gs.usedQuestionIds = [...(gs.usedQuestionIds || []).slice(-35), nextRound.questionId];
   gs.usedOptionKeys = [...(gs.usedOptionKeys || []).slice(-160), ...nextRound.deck.map(o => `${nextRound.questionId}:${o}`)];
   gs.recentCategories = [...(gs.recentCategories || []).slice(-2), nextRound.category];
-  gs.round = nextRound;
-  saveGameState(gs);
+  gs.round = nextRound; saveGameState(gs);
 };
 
-/* =========================================================
-   MONOPOLY MOTORU
-   ========================================================= */
+/* MONOPOLY */
 function addLog(gs, txt) { gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35); }
+function logClass(txt) {
+  if (txt.includes('Komagene')) return 'jail';
+  if (txt.includes('+') || txt.includes('aldı') || txt.includes('kurdu')) return 'plus';
+  if (txt.includes('-') || txt.includes('Vergi')) return 'minus';
+  return '';
+}
 function tileBaseRent(tile) { return Math.max(15, Math.round((tile.price || 100) * 0.25)); }
 function tileHouseCost(tile) { return Math.max(30, Math.round((tile.price || 100) * 0.5)); }
 function tileSellValue(tile, houses = 0) { return Math.round(((tile.price || 0) + houses * tileHouseCost(tile)) * 0.5); }
@@ -1126,10 +1169,13 @@ function renderMonopoly(gs) {
     const cls = ['tile'];
     if (t.id === 0 || t.id === 10 || t.id === 20 || t.id === 29) cls.push('corner');
     if (t.type === 'jail') cls.push('jail-tile'); if (t.type === 'pot') cls.push('pot-tile');
-    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
+    if (t.type === 'kader' || t.type === 'nasip') cls.push('card-tile');
+    if (t.type === 'tax') cls.push('tax-tile');
+    const ownerStyle = ownerP ? `box-shadow:inset 0 0 0 2px ${ownerP.color};` : '';
+    html += `<div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};${ownerStyle}">${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own?renderBuildingBadgesHtml(own.houses||0):''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP?.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}"></span>`).join('')}</div></div>`;
   }
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
-  html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item">${esc(l)}</div>`).join('')}</div></div>`;
+  html += `<div class="board-center"><div class="pot-display">Havuz: ${gs.pot||0} TL</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:12px;height:12px;"></span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
   boardEl.innerHTML = html;
   syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`);
   if (isMoving && activeP) observeRemoteStepWalk(gs);
@@ -1137,11 +1183,22 @@ function renderMonopoly(gs) {
 
   if (gs.winnerId) { const w = gs.players.find(p => p.id === gs.winnerId); showModal('Oyun Bitti', `<strong>${esc(w?.name||'')}</strong> kazandı.`, isHost() ? `<button class="btn btn-primary" onclick="startSelectedGame();hideModal();">Yeniden Başlat</button>` : ''); return; }
   if (isMyTurn && !isRolling && !isMoving) {
-    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) { const done = activeP.jailTurns || 0; showModal('Komagene', `${done}/3 tur. 100 TL ödeyip çıkabilir veya bekleyebilirsin.`, `<button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':`Bekle (${done+1}/3)`}</button>`); return; }
+    if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) { const done = activeP.jailTurns || 0; showEventCardModal({ kind: 'tax', badge: 'KOMAGENE', title: 'Sıra Sende', text: `${done}/3 tur bekledin. 100 TL ödeyerek çıkabilir veya sıranı geçebilirsin.`, chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':`Bekle (${done+1}/3)`}</button></div>` }); return; }
     const act = gs.awaitingAction;
     if (act?.type === 'buy') { const tile = BOARD_TILES[act.tileId]; showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=tile.price?'':'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
     if (act?.type === 'upgrade') { const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile); showModal(esc(tile.name), `${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`); return; }
-    if (act?.type === 'card') { showModal(esc(act.title), esc(act.text), `<button class="btn btn-primary" onclick="dismissCard()">Tamam</button>`); return; }
+    if (act?.type === 'card') {
+      const c = act.card || {};
+      const isKader = act.title === 'Kader';
+      const chip = c.jail ? 'KOMAGENE' : (c.cash ? `${c.cash > 0 ? '+' : ''}${c.cash} TL` : '');
+      const chipCls = c.jail ? 'warn' : (c.cash > 0 ? 'pos' : 'neg');
+      showEventCardModal({ kind: isKader ? 'kader' : 'nasip', badge: isKader ? 'KADER KARTI' : 'NASİP KISMET', title: act.title, text: act.text, chipText: chip, chipClass: chipCls, actionsHtml: `<button class="btn btn-primary btn-lg" onclick="dismissCard()">Kartı Uygula</button>` });
+      return;
+    }
+    if (act?.type === 'tax') {
+      showEventCardModal({ kind: 'tax', badge: 'VERGİ & ÖDEME', title: act.title || 'Vergi', text: act.text || `${act.amount} TL vergi ödemen gerekiyor.`, chipText: `-${act.amount} TL HAVUZ`, chipClass: 'neg', actionsHtml: `<button class="btn btn-primary btn-lg" onclick="confirmTax()">Öde</button>` });
+      return;
+    }
     if (act?.type === 'debt') { const myProps = BOARD_TILES.filter(t => ownMap[t.id]?.ownerId === activeP.id); showModal('Bakiye Yetersiz', `Borç: ${act.amount} TL`, myProps.map(t=>`<button class="btn" onclick="sellPropForDebt(${t.id})">${esc(t.name)} Sat (+${tileSellValue(t, ownMap[t.id]?.houses||0)} TL)</button>`).join('') + `<button class="btn btn-ghost-danger" onclick="declareBankruptcy()">İflas Et</button>`); return; }
   }
   hideModal();
@@ -1188,7 +1245,7 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   if (tile.type === 'start' || tile.type === 'jail') { if (!isDouble) advanceTurn(gs); return; }
   if (tile.type === 'gotojail') { sendToKomagene(gs, p, 'çiğköfte'); advanceTurn(gs); return; }
   if (tile.type === 'pot') { p.money += (gs.pot || 0); gs.pot = 0; if (!isDouble) advanceTurn(gs); return; }
-  if (tile.type === 'tax') return chargePlayer(gs, p, tile.amount, null, isDouble, tile.name);
+  if (tile.type === 'tax') { gs.awaitingAction = { type: 'tax', title: tile.name, text: `${tile.name} için ${tile.amount} TL vergi ödemen gerekiyor.`, amount: tile.amount, isDouble: !!isDouble }; return; }
   if (tile.type === 'kader' || tile.type === 'nasip') { const deck = tile.type === 'kader' ? KADER_CARDS : NASIP_CARDS; const card = deck[Math.floor(Math.random() * deck.length)]; gs.awaitingAction = { type: 'card', title: tile.type === 'kader' ? 'Kader' : 'Nasip Kısmet', text: card.text, card, isDouble: !!isDouble }; return; }
   gs.ownership = gs.ownership || {}; const own = gs.ownership[tile.id];
   if (!own) { if (isPurchasableTile(tile)) gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble: !!isDouble }; else if (!isDouble) advanceTurn(gs); return; }
@@ -1196,6 +1253,13 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   const owner = gs.players.find(x => x.id === own.ownerId); if (owner?.inJail) { if (!isDouble) advanceTurn(gs); return; }
   chargePlayer(gs, p, calcRent(gs, tile, diceSum), own.ownerId, isDouble, tile.name);
 }
+window.confirmTax = () => {
+  const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction;
+  if (!p || p.id !== myId || act?.type !== 'tax') return;
+  gs.awaitingAction = null; hideModal();
+  chargePlayer(gs, p, act.amount, null, act.isDouble, act.title || 'Vergi');
+  saveMono(gs);
+};
 window.buyProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId]; if (!p || p.id !== myId || !isPurchasableTile(tile) || gs.ownership?.[tileId] || p.money < tile.price) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= tile.price; gs.ownership = gs.ownership || {}; gs.ownership[tileId] = { ownerId: p.id, houses: 0 }; addLog(gs, `${p.name}, ${tile.name} aldı.`); gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
 window.upgradeProperty = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], tile = BOARD_TILES[tileId], own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return; const cost = tileHouseCost(tile); if (p.money < cost) return; const isDouble = !!gs.awaitingAction?.isDouble; p.money -= cost; own.houses = (own.houses || 0) + 1; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
 window.skipAction = (isDouble) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
@@ -1203,9 +1267,7 @@ window.dismissCard = () => { const gs = structuredClone(roomData?.gameState), p 
 window.sellPropForDebt = (tileId) => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex], act = gs?.awaitingAction, own = gs?.ownership?.[tileId]; if (!p || p.id !== myId || !act || !own || own.ownerId !== p.id) return; p.money += tileSellValue(BOARD_TILES[tileId], own.houses || 0); delete gs.ownership[tileId]; if (p.money >= act.amount) { gs.awaitingAction = null; chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); hideModal(); } saveMono(gs); };
 window.declareBankruptcy = () => { const gs = structuredClone(roomData?.gameState), p = gs?.players[gs.turnIndex]; if (!p || p.id !== myId) return; p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; }); gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs); };
 
-/* =========================================================
-   OYLAMA & QUIZ
-   ========================================================= */
+/* OYLAMA & QUIZ */
 function toList(val) { return Array.isArray(val) ? val.filter(Boolean) : (val && typeof val === 'object' ? Object.values(val).filter(Boolean) : []); }
 function resetVotingUiState() { myLocalVoteLock = false; autoVoteResultKey = null; localVoteResultOverrideKey = null; clearTimeout(voteAutoHostTimer); clearTimeout(voteAutoFallbackTimer); }
 function getVotingParticipants(gs) { const raw = toList(gs?.participants).filter(p => p?.id); return raw.length ? raw : sortedPlayers(roomData?.players); }
@@ -1229,14 +1291,18 @@ function renderVoting(gs) {
   const qItem = questions[Math.min(qIndex, questions.length - 1)], qText = typeof qItem === 'string' ? qItem : qItem.text, qCat = typeof qItem === 'string' ? 'Genel' : qItem.cat;
   if (!(isVotingResultState(gs) || localVoteResultOverrideKey === roundKey)) {
     if (participants.length && voteCount >= participants.length && host && autoVoteResultKey !== roundKey && !voteAutoHostTimer) voteAutoHostTimer = setTimeout(() => { voteAutoHostTimer = null; window.showVoteResults({ auto: true }); }, 180);
-    el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span><span>${voteCount}/${participants.length}</span></div><div class="vote-question">${esc(qText)}</div><div class="vote-options">${participants.map(p=>`<button class="vote-btn ${myVote===p.id?'picked':''}" onclick="castVote('${esc(p.id)}')"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span></button>`).join('')}</div>${host?`<button class="btn btn-primary" onclick="showVoteResults()">Sonuçları Göster</button>`:''}</div>`;
+    el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span><span>${voteCount}/${participants.length}</span></div><div class="vote-question">${esc(qText)}</div><div class="vote-options">${participants.map(p=>`<button class="vote-btn ${myVote===p.id?'picked':''}" onclick="castVote('${esc(p.id)}')"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${myVote===p.id?'<span style="font-size:10px;color:#86efac;">Oy verildi</span>':''}</button>`).join('')}</div>${host?`<button class="btn btn-primary" onclick="showVoteResults()">Sonuçları Göster</button>`:''}</div>`;
     return;
   }
   const counts = Object.fromEntries(participants.map(p => [p.id, 0])); Object.values(votes).forEach(t => { if (counts[t] !== undefined) counts[t] += 1; });
   const total = Object.values(counts).reduce((a, b) => a + b, 0), maxC = Math.max(0, ...Object.values(counts));
   const ranked = participants.map(p => ({ ...p, count: counts[p.id] || 0, pct: total ? Math.round((counts[p.id] / total) * 100) : 0 })).sort((a, b) => b.pct - a.pct);
-  const winners = ranked.filter(r => r.count === maxC && maxC > 0);
-  el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span></div><div class="vote-question" style="font-size:19px;">${esc(qText)}</div>${winners.length?`<div class="chart-winner">${winners.map(w=>esc(w.name)).join(' & ')} • %${winners[0].pct}</div>`:''}<div class="bar-chart-box"><div class="bar-chart-grid">${ranked.map(r=>`<div class="bar-col"><div class="bar-anchor" style="height:${Math.max(4,r.pct)}%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div><div class="bar-labels">${ranked.map(r=>`<div class="bar-name">${esc(r.name)}</div>`).join('')}</div></div><div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" style="width:${r.pct}%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>${host?`<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex+1<questions.length?'Sonraki Soru':'Bitir'}</button>`:''}</div>`;
+  const winners = ranked.filter(r => r.count === maxC && maxC > 0), winnerIds = new Set(winners.map(w => w.id));
+  el.innerHTML = `<div class="vote-card"><div class="vote-meta"><span class="cat-pill">${esc(qCat)}</span><span>${qIndex+1}/${questions.length}</span></div><div class="vote-question" style="font-size:19px;">${esc(qText)}</div>${winners.length?`<div class="chart-winner">👑 ${winners.map(w=>esc(w.name)).join(' & ')} • %${winners[0].pct}</div>`:''}<div class="bar-chart-box"><div class="bar-chart-grid">${ranked.map(r=>`<div class="bar-col"><div class="bar-anchor ${winnerIds.has(r.id)?'winner-col':''}" data-h="${Math.max(4,r.pct)}" style="height:4%;"><div class="bar-pct">%${r.pct}</div><div class="bar-fill" style="background:${esc(r.color)};"></div></div></div>`).join('')}</div><div class="bar-labels">${ranked.map(r=>`<div class="bar-name">${esc(r.name)}</div>`).join('')}</div></div><div class="vote-table-wrap"><table class="vote-table"><thead><tr><th>#</th><th>Oyuncu</th><th>Oran</th><th style="text-align:right;">%</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr class="${winnerIds.has(r.id)?'winner-row':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td><div class="h-track"><div class="h-fill" data-w="${r.pct}" style="width:0%;background:${esc(r.color)};"></div></div></td><td style="text-align:right;font-weight:700;">%${r.pct}</td></tr>`).join('')}</tbody></table></div>${host?`<button class="btn btn-primary btn-lg" onclick="nextVoteQuestion()">${qIndex+1<questions.length?'Sonraki Soru':'Bitir'}</button>`:''}</div>`;
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bar-anchor').forEach(a => { a.style.height = a.dataset.h + '%'; });
+    el.querySelectorAll('.h-fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
 }
 window.castVote = (targetId) => { const gs = structuredClone(roomData?.gameState); if (!gs || isVotingResultState(gs)) return; gs.votes = gs.votes || {}; gs.votes[myId] = targetId; saveGameState(gs); };
 window.nextVoteQuestion = () => { if (!isHost()) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); updateGameState(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
@@ -1257,10 +1323,10 @@ function renderQuiz(gs) {
   if (gs.phase === 'play') {
     el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex+1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<button class="q-opt ${myAns===idx?'selected':''}" ${q.authorId===myId||myAns!==undefined?'disabled':''} onclick="answerQuiz(${idx})">${['A','B','C','D'][idx]}. ${esc(opt)}</button>`).join('')}</div>${isHost()?`<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>`:''}</div>`;
     clearInterval(quizTickInterval);
-    const tick = () => { const remain = Math.max(0, limit - (serverNow() - (gs.roundStart || serverNow())) / 1000); const bar = document.getElementById('quizTimerBar'), txt = document.getElementById('quizTimerText'); if (bar) bar.style.width = (remain / limit * 100) + '%'; if (txt) txt.textContent = `${Math.ceil(remain)} sn`; if (remain <= 0 && isHost() && roomData?.gameState?.phase === 'play') { clearInterval(quizTickInterval); revealQuiz(roomData.gameState); } };
+    const tick = () => { const remain = Math.max(0, limit - (serverNow() - (gs.roundStart || serverNow())) / 1000); const bar = document.getElementById('quizTimerBar'), txt = document.getElementById('quizTimerText'); if (bar) { bar.style.width = (remain / limit * 100) + '%'; bar.classList.toggle('urgent', remain <= 5 && remain > 0); } if (txt) txt.textContent = `${Math.ceil(remain)} sn`; if (remain <= 0 && isHost() && roomData?.gameState?.phase === 'play') { clearInterval(quizTickInterval); revealQuiz(roomData.gameState); } };
     tick(); quizTickInterval = setInterval(tick, 200); return;
   }
-  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<div class="q-opt ${idx===q.correctIndex?'correct':''}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost()?`<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>`:''}</div>`;
+  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt,idx)=>`<div class="q-opt ${idx===q.correctIndex?'correct':'dimmed'}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost()?`<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>`:''}</div>`;
 }
 window.submitQuizQuestions = (perP) => {
   const gs = structuredClone(roomData?.gameState); if (!gs) return;
