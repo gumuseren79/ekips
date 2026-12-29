@@ -46,23 +46,28 @@
   .toast.ok { border-left-color: var(--accent-2); }
   .toast.err { border-left-color: var(--danger); }
 
+  .conn-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(245,158,11,.14); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); white-space: nowrap; }
+  .conn-badge.ok { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(34,197,94,.38); }
+  .conn-badge.err { background: rgba(239,68,68,.16); color: #fca5a5; border-color: rgba(239,68,68,.42); }
+  .conn-diag { background: rgba(127,29,29,.28); border: 1px solid rgba(239,68,68,.45); color: #fecaca; border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45; display: flex; flex-direction: column; gap: 8px; }
+  .conn-diag-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
   /* 1) Entry Screen */
   #entryScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .entry-card { width: 100%; max-width: 440px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .entry-card { width: 100%; max-width: 450px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand .conn-badge { margin-left: auto; }
   .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); flex-shrink: 0; }
-  .conn-badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(147,161,190,.12); color: var(--muted); border: 1px solid var(--border); }
-  .conn-badge.ok { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(34,197,94,.38); }
-  .conn-badge.err { background: rgba(239,68,68,.15); color: #fca5a5; border-color: rgba(239,68,68,.4); }
-  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 24px; line-height: 1.5; }
-  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .subtitle { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
   .field label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 16px 0; }
+  .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 4px 0; }
   .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
   .join-row { display: flex; gap: 8px; }
   .join-row input { flex: 1; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; text-align: center; }
+  .profile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; flex-wrap: wrap; }
 
-  /* 2) Lobby Screen - ONLY screen shown after entering a room */
+  /* 2) Lobby Screen */
   #lobbyScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .lobby-wrap { width: 100%; max-width: 1020px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
   @media (max-width: 820px) { .lobby-wrap { grid-template-columns: 1fr; } }
@@ -87,6 +92,7 @@
 
   .player-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; max-height: 300px; overflow-y: auto; }
   .p-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel-2); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; }
+  .p-row.offline { opacity: 0.6; border-style: dashed; }
   .p-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .pawn-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,.18); }
   .p-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -94,11 +100,12 @@
   .tag-host { background: rgba(251,191,36,.16); color: var(--gold); border: 1px solid rgba(251,191,36,.35); }
   .tag-ready { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.35); }
   .tag-wait { background: rgba(147,161,190,.12); color: var(--muted); border: 1px solid var(--border); }
+  .tag-off { background: rgba(239,68,68,.16); color: #fca5a5; border: 1px solid rgba(239,68,68,.38); }
 
   .countdown-bar { background: rgba(34,197,94,.15); border: 1px solid rgba(34,197,94,.5); color: #86efac; border-radius: 12px; padding: 12px; text-align: center; font-weight: 800; font-size: 15px; margin-bottom: 12px; }
   .wait-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.4; }
 
-  /* 3) Game Shell (NO game-switching tabs) */
+  /* 3) Game Shell */
   #gameShell { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
   .topbar { height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--border); gap: 10px; }
   .topbar-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
@@ -110,31 +117,14 @@
   @media (max-width: 1024px) { #monopolyView { grid-template-columns: 1fr; overflow-y: auto; } }
   .board-wrap { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
   .board {
-    width: 100%;
-    height: 100%;
-    max-width: 1120px;
-    max-height: 760px;
-    display: grid;
-    grid-template-columns: repeat(11, 1fr);
-    grid-template-rows: repeat(9, 1fr);
-    gap: 3px;
-    background: #0a0d14;
-    padding: 4px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
+    width: 100%; height: 100%; max-width: 1120px; max-height: 760px;
+    display: grid; grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(9, 1fr);
+    gap: 3px; background: #0a0d14; padding: 4px; border-radius: 14px; border: 1px solid var(--border);
   }
   .tile {
-    background: #161c2b;
-    border: 1px solid #263046;
-    border-radius: 6px;
-    padding: 2px 3px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    font-size: 9px;
-    text-align: center;
+    background: #161c2b; border: 1px solid #263046; border-radius: 6px; padding: 2px 3px;
+    display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    overflow: hidden; font-size: 9px; text-align: center;
   }
   .tile.corner { background: #1e263b; border-color: #3a4a6b; }
   .tile.special { background: #192236; }
@@ -152,18 +142,11 @@
   @keyframes pawnBounce { from { transform: scale(0.35) translateY(-6px); opacity: 0.4; } to { transform: scale(1) translateY(0); opacity: 1; } }
 
   .board-center {
-    grid-row: 2 / 9;
-    grid-column: 2 / 11;
+    grid-row: 2 / 9; grid-column: 2 / 11;
     background: radial-gradient(circle at top, #182034 0%, #0f1420 100%);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    overflow: hidden;
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    gap: 8px; overflow: hidden;
   }
   .pot-display { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.45); color: #86efac; padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
   .turn-banner { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -193,7 +176,6 @@
   .vote-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(99,102,241,.14); }
   .vote-btn.picked { border-color: var(--accent-2); background: rgba(34,197,94,.16); }
 
-  /* Graphical Vote Result Chart & Table */
   .chart-winner { background: linear-gradient(90deg, rgba(251,191,36,.18), rgba(99,102,241,.12)); border: 1px solid rgba(251,191,36,.45); border-radius: 14px; padding: 12px 16px; text-align: center; font-weight: 800; font-size: 16px; color: var(--gold); }
   .bar-chart-box { background: #0e131e; border: 1px solid var(--border); border-radius: 16px; padding: 26px 16px 14px 48px; position: relative; }
   .bar-chart-grid { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; border-left: 1px solid #334155; border-bottom: 1px solid #334155; padding: 0 10px; }
@@ -248,9 +230,17 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span>Bizim Ekip</span>
-      <span id="connStatus" class="conn-badge">Bağlanıyor...</span>
+      <span id="connStatusEntry" class="conn-badge">Bağlanıyor...</span>
     </div>
     <p class="subtitle">Odaya gir, sadece lobi açılsın. Herkes <strong>Hazır</strong> verdiğinde oyun herkesi otomatik başlatıp içeri atsın.</p>
+
+    <div id="connDiagEntry" class="conn-diag hidden">
+      <div id="connDiagEntryText">Firebase bağlantısı kurulamadı.</div>
+      <div class="conn-diag-row">
+        <button id="retryConnEntryBtn" class="btn btn-sm btn-warn">Tekrar Bağlan</button>
+      </div>
+    </div>
+
     <div class="field">
       <label>Oyuncu Adın</label>
       <input id="playerNameInput" type="text" maxlength="18" placeholder="Örn: Eren" autocomplete="off" />
@@ -261,6 +251,11 @@
       <input id="roomCodeInput" type="text" maxlength="6" placeholder="ODA KODU" autocomplete="off" />
       <button id="joinRoomBtn" class="btn btn-success">Katıl</button>
     </div>
+
+    <div class="profile-foot">
+      <span id="activeProfileHint">Kalıcı Profil Aktif</span>
+      <button id="newTestProfileBtn" type="button" class="btn btn-sm">Farklı Test Profili</button>
+    </div>
   </div>
 </section>
 
@@ -269,13 +264,24 @@
   <div class="lobby-wrap">
     <div class="card lobby-head">
       <div>
-        <div class="brand" style="font-size:20px;margin-bottom:2px;"><span class="brand-dot"></span> Bizim Ekip Lobisi</div>
+        <div class="brand" style="font-size:20px;margin-bottom:2px;">
+          <span class="brand-dot"></span>
+          <span>Bizim Ekip Lobisi</span>
+          <span id="connStatusLobby" class="conn-badge">Bağlanıyor...</span>
+        </div>
         <div style="font-size:12px;color:var(--muted);">Herkes hazır olduğunda 3 saniye içinde otomatik oyuna geçilir.</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="room-badge">ODA: <span id="lobbyRoomCode" class="room-code-txt">----</span></div>
         <button id="copyInviteBtn" class="btn btn-sm">Linki Kopyala</button>
         <button id="leaveRoomBtn" class="btn btn-sm btn-danger">Odadan Çık</button>
+      </div>
+    </div>
+
+    <div id="connDiagLobby" class="conn-diag hidden" style="grid-column:1 / -1;">
+      <div id="connDiagLobbyText">Firebase bağlantısı koptu. Yeniden bağlanılıyor...</div>
+      <div class="conn-diag-row">
+        <button id="retryConnLobbyBtn" class="btn btn-sm btn-warn">Tekrar Bağlan</button>
       </div>
     </div>
 
@@ -312,7 +318,7 @@
       <div id="lobbyPlayers" class="player-list"></div>
       <div id="countdownBanner" class="countdown-bar hidden"></div>
       <button id="readyToggleBtn" class="btn btn-success btn-lg">Hazır Ol</button>
-      <div class="wait-note">Başlamak için en az 2 oyuncu ve herkesin hazır vermesi gerekir.</div>
+      <div class="wait-note">Başlamak için en az 2 oyuncu ve herkesin hazır vermesi gerekir. F5 attığında aynı profille bu odaya otomatik dönersin.</div>
     </div>
   </div>
 </section>
@@ -324,6 +330,7 @@
       <span class="brand-dot"></span>
       <span id="activeGameTitle">Oyun</span>
       <span style="color:var(--muted);font-weight:500;">• Oda: <span id="topRoomCode"></span></span>
+      <span id="connStatusGame" class="conn-badge">Bağlanıyor...</span>
     </div>
     <div class="topbar-right">
       <button id="resetGameBtn" class="btn btn-sm hidden">Sıfırdan Başlat</button>
@@ -348,7 +355,7 @@
 
 <script>
 /* =====================================================================
-   1) FIREBASE BAĞLANTISI (oyun-d9171)
+   1) FIREBASE BAĞLANTISI (oyun-d9171) + GERÇEK ZAMANLI TEŞHİS
    ===================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyAX9_PDVmWV7NxmWEQkaR9ciVVPWHsluK0",
@@ -362,35 +369,196 @@ const firebaseConfig = {
 };
 
 let db = null;
-const connBadge = document.getElementById('connStatus');
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-  db.ref('.info/connected').on('value', snap => {
-    if (snap.val() === true) {
-      connBadge.textContent = 'Bulut Aktif';
-      connBadge.className = 'conn-badge ok';
-    } else {
-      connBadge.textContent = 'Bağlantı Yok';
-      connBadge.className = 'conn-badge err';
-    }
-  });
-} catch (err) {
-  console.error(err);
-  connBadge.textContent = 'Başlatma Hatası';
-  connBadge.className = 'conn-badge err';
+let serverOffset = 0;
+let connFailTimer = null;
+let isFirebaseConnected = false;
+
+function serverNow() {
+  return Date.now() + serverOffset;
 }
+
+function setConnBadges(cls, label) {
+  ['connStatusEntry', 'connStatusLobby', 'connStatusGame'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = label;
+    el.className = 'conn-badge' + (cls ? ' ' + cls : '');
+  });
+}
+
+function showConnDiag(msg) {
+  ['connDiagEntry', 'connDiagLobby'].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.classList.remove('hidden');
+  });
+  const t1 = document.getElementById('connDiagEntryText');
+  const t2 = document.getElementById('connDiagLobbyText');
+  if (t1) t1.textContent = msg;
+  if (t2) t2.textContent = msg;
+}
+
+function hideConnDiag() {
+  ['connDiagEntry', 'connDiagLobby'].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.classList.add('hidden');
+  });
+}
+
+function withTimeout(promise, ms = 9000, label = 'İşlem zaman aşımına uğradı. İnternet veya Firebase kurallarını kontrol et.') {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))
+  ]);
+}
+
+function explainFbError(err) {
+  const txt = String(err?.code || err?.message || err || '');
+  if (txt.includes('PERMISSION_DENIED')) {
+    return 'Firebase izin hatası (PERMISSION_DENIED). Realtime Database Kurallar (.read/.write) süresi dolmuş veya kapalı olabilir.';
+  }
+  if (txt.includes('API key') || txt.includes('api-key')) {
+    return 'Firebase API anahtarı geçersiz veya kısıtlanmış görünüyor.';
+  }
+  if (txt.includes('network') || txt.includes('offline')) {
+    return 'Ağ bağlantısı kurulamadı. Reklam engelleyici, VPN veya güvenlik duvarını kontrol et.';
+  }
+  return 'Bağlantı hatası: ' + txt;
+}
+
+function initFirebase() {
+  if (typeof firebase === 'undefined' || !firebase.database) {
+    setConnBadges('err', 'SDK Yüklenemedi');
+    showConnDiag('Firebase kütüphanesi yüklenemedi. İnternet bağlantını veya tarayıcıdaki reklam engelleyiciyi (gstatic.com) kontrol edip sayfayı yenile.');
+    return;
+  }
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+
+    db.ref('.info/serverTimeOffset').on('value', s => {
+      serverOffset = s.val() || 0;
+    });
+
+    db.ref('.info/connected').on('value', snap => {
+      if (snap.val() === true) {
+        isFirebaseConnected = true;
+        clearTimeout(connFailTimer);
+        connFailTimer = null;
+        setConnBadges('ok', 'Bulut Aktif');
+        hideConnDiag();
+      } else {
+        isFirebaseConnected = false;
+        if (!connFailTimer) {
+          setConnBadges('', 'Bağlanıyor...');
+          connFailTimer = setTimeout(() => {
+            if (!isFirebaseConnected) {
+              setConnBadges('err', 'Bağlantı Yok');
+              showConnDiag('5 saniyedir Firebase sunucusuna (oyun-d9171) ulaşılamıyor. İnternetini, VPN/reklam engelleyiciyi veya Firebase Realtime Database kurallarını kontrol et.');
+            }
+          }, 5000);
+        }
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    setConnBadges('err', 'Başlatma Hatası');
+    showConnDiag(explainFbError(err));
+  }
+}
+
+async function retryConnection() {
+  if (!db) {
+    initFirebase();
+    return;
+  }
+  clearTimeout(connFailTimer);
+  connFailTimer = null;
+  setConnBadges('', 'Bağlanıyor...');
+  try {
+    db.goOffline();
+    setTimeout(() => db.goOnline(), 150);
+    await withTimeout(db.ref('_conn_check').once('value'), 6000, 'Sunucu yanıt vermedi (ağ veya WebSocket engeli).');
+    toast('Firebase bağlantısı doğrulandı!', 'ok');
+  } catch (err) {
+    setConnBadges('err', 'Bağlantı Yok');
+    showConnDiag(explainFbError(err));
+    toast(explainFbError(err), 'err');
+  }
+}
+
+document.getElementById('retryConnEntryBtn').onclick = retryConnection;
+document.getElementById('retryConnLobbyBtn').onclick = retryConnection;
 
 /* =====================================================================
-   2) KİMLİK, YARDIMCILAR VE DURUM
+   2) KALICI PROFİL (F5'TE AYNI PROFİL) & YARDIMCILAR
    ===================================================================== */
 const PAWN_COLORS = ['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#f97316'];
+const OFFLINE_CLEANUP_MS = 30000;
 
-let myId = sessionStorage.getItem('bizim_ekip_uid');
-if (!myId) {
-  myId = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-  sessionStorage.setItem('bizim_ekip_uid', myId);
+function readPermanentUid() {
+  let uid = localStorage.getItem('bizim_ekip_uid');
+  if (!uid) {
+    uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem('bizim_ekip_uid', uid);
+  }
+  return uid;
 }
+
+let isTestTab = !!sessionStorage.getItem('bizim_ekip_test_uid');
+let myId = isTestTab ? sessionStorage.getItem('bizim_ekip_test_uid') : readPermanentUid();
+
+function getSavedName() {
+  return isTestTab
+    ? (sessionStorage.getItem('bizim_ekip_test_name') || '')
+    : (localStorage.getItem('bizim_ekip_name') || '');
+}
+function saveName(name) {
+  if (isTestTab) sessionStorage.setItem('bizim_ekip_test_name', name);
+  else localStorage.setItem('bizim_ekip_name', name);
+}
+function saveActiveRoom(code) {
+  sessionStorage.setItem('bizim_ekip_active_room', code);
+  if (!isTestTab) localStorage.setItem('bizim_ekip_last_room', code);
+}
+function clearActiveRoom() {
+  sessionStorage.removeItem('bizim_ekip_active_room');
+  if (!isTestTab) localStorage.removeItem('bizim_ekip_last_room');
+}
+function getLastRoom() {
+  return sessionStorage.getItem('bizim_ekip_active_room') || (!isTestTab ? localStorage.getItem('bizim_ekip_last_room') : null);
+}
+function updateProfileHint() {
+  const el = document.getElementById('activeProfileHint');
+  const btn = document.getElementById('newTestProfileBtn');
+  if (!el || !btn) return;
+  if (isTestTab) {
+    el.textContent = 'Test Profili (bu sekme • #' + myId.slice(-4) + ')';
+    btn.textContent = 'Ana Profile Dön';
+  } else {
+    el.textContent = 'Kalıcı Profil (#' + myId.slice(-4) + ')';
+    btn.textContent = 'Farklı Test Profili';
+  }
+}
+
+document.getElementById('newTestProfileBtn').onclick = () => {
+  if (isTestTab) {
+    sessionStorage.removeItem('bizim_ekip_test_uid');
+    sessionStorage.removeItem('bizim_ekip_test_name');
+    isTestTab = false;
+    myId = readPermanentUid();
+    document.getElementById('playerNameInput').value = getSavedName();
+    toast('Kalıcı ana profiline dönüldü.', 'ok');
+  } else {
+    const tuid = 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    sessionStorage.setItem('bizim_ekip_test_uid', tuid);
+    sessionStorage.removeItem('bizim_ekip_active_room');
+    isTestTab = true;
+    myId = tuid;
+    document.getElementById('playerNameInput').value = '';
+    toast('Bu sekme için ayrı test profili açıldı.');
+  }
+  updateProfileHint();
+};
 
 let roomCode = null;
 let roomRef = null;
@@ -401,14 +569,14 @@ let hasSeenSelf = false;
 let hostCountdownTimer = null;
 let uiTickInterval = null;
 let quizTickInterval = null;
+let cleanupInterval = null;
 let myLocalVoteLock = false;
 
 const urlParams = new URLSearchParams(location.search);
-if (urlParams.get('oda')) {
-  document.getElementById('roomCodeInput').value = urlParams.get('oda').toUpperCase().slice(0, 6);
-}
-const savedName = sessionStorage.getItem('bizim_ekip_name') || '';
-if (savedName) document.getElementById('playerNameInput').value = savedName;
+const urlOda = urlParams.get('oda') ? urlParams.get('oda').trim().toUpperCase().slice(0, 6) : '';
+if (urlOda) document.getElementById('roomCodeInput').value = urlOda;
+if (getSavedName()) document.getElementById('playerNameInput').value = getSavedName();
+updateProfileHint();
 
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -418,14 +586,7 @@ function toast(msg, type = '') {
   el.className = 'toast ' + type;
   el.textContent = msg;
   document.getElementById('toastContainer').appendChild(el);
-  setTimeout(() => el.remove(), 4000);
-}
-function explainFbError(err) {
-  const code = err?.code || '';
-  if (code === 'PERMISSION_DENIED' || String(err).includes('PERMISSION_DENIED')) {
-    return 'Firebase izin hatası (PERMISSION_DENIED). Realtime Database kurallarınızı kontrol edin.';
-  }
-  return 'Bağlantı hatası: ' + (err?.message || err);
+  setTimeout(() => el.remove(), 4200);
 }
 function randCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -620,7 +781,7 @@ const VOTING_BY_CAT = {
     'Korkunç bir oyunda en çok kim çığlık atar?',
     'En çok mikrofonu açık unutan kim?',
     'Oyunda "sesim geliyor mu?" diye en çok soran kim?',
-    'Klüşeyi bırakıp en saçma taktiği deneyen kim?',
+    'Klişeyi bırakıp en saçma taktiği deneyen kim?',
     'Yeni çıkan oyunu ilk gün satın alan kim?',
     'Oyunu alıp 2 saat oynadıktan sonra bırakan kim?',
     'En çok FPS değerine takılan kim?',
@@ -920,25 +1081,47 @@ const QUIZ_IDEAS = [
 ];
 
 /* =====================================================================
-   5) ODA OLUŞTURMA / KATILMA / ANLIK SENKRONİZASYON
+   5) ODA OLUŞTURMA / KATILMA / F5 OTOMATİK DÖNÜŞ & BAĞLANTI
    ===================================================================== */
 function attachRoomListeners(code, name, color) {
+  if (roomRef) roomRef.off();
   roomCode = code;
   roomRef = db.ref('rooms/' + code);
   hasSeenSelf = false;
+  saveActiveRoom(code);
+
   const myPlayerRef = roomRef.child('players/' + myId);
 
   if (connectedRef && connectedHandler) connectedRef.off('value', connectedHandler);
   connectedRef = db.ref('.info/connected');
   connectedHandler = (snap) => {
     if (snap.val() === true && roomRef) {
-      myPlayerRef.onDisconnect().remove();
-      myPlayerRef.update({
-        id: myId,
-        name: name,
-        color: color,
-        joinedAt: firebase.database.ServerValue.TIMESTAMP
+      // F5'te silmek yerine çevrimdışı işaretle (30 sn koruma)
+      myPlayerRef.onDisconnect().update({
+        online: false,
+        lastSeen: firebase.database.ServerValue.TIMESTAMP
       });
+      // Mevcut slotu ezmeden sadece online bilgisini güncelle
+      myPlayerRef.once('value').then(ps => {
+        if (ps.exists()) {
+          myPlayerRef.update({
+            id: myId,
+            name: name,
+            online: true,
+            lastSeen: firebase.database.ServerValue.TIMESTAMP
+          });
+        } else {
+          myPlayerRef.set({
+            id: myId,
+            name: name,
+            color: color,
+            ready: false,
+            online: true,
+            joinedAt: firebase.database.ServerValue.TIMESTAMP,
+            lastSeen: firebase.database.ServerValue.TIMESTAMP
+          });
+        }
+      }).catch(err => console.error(err));
     }
   };
   connectedRef.on('value', connectedHandler);
@@ -946,13 +1129,13 @@ function attachRoomListeners(code, name, color) {
   roomRef.on('value', snap => {
     const val = snap.val();
     if (!val) {
-      leaveRoomLocal('Oda kapandı veya silindi.');
+      leaveRoomLocal('Oda kapandı veya silindi.', true);
       return;
     }
     if (val.players && val.players[myId]) {
       hasSeenSelf = true;
     } else if (hasSeenSelf) {
-      leaveRoomLocal('Odadan çıkarıldın.');
+      leaveRoomLocal('Odadan çıkarıldın.', true);
       return;
     }
     roomData = val;
@@ -960,28 +1143,115 @@ function attachRoomListeners(code, name, color) {
     renderAll();
   }, err => {
     console.error(err);
+    showConnDiag(explainFbError(err));
     toast(explainFbError(err), 'err');
   });
 
+  clearInterval(cleanupInterval);
+  cleanupInterval = setInterval(cleanupGhostPlayers, 5000);
+
   history.replaceState(null, '', location.pathname + '?oda=' + code);
+}
+
+function cleanupGhostPlayers() {
+  if (!roomData || !roomData.players || !roomRef) return;
+  if (roomData.phase !== 'lobby') return; // Oyun sırasında oyuncuyu koru
+  if (!isHost()) return;
+  const now = serverNow();
+  Object.values(roomData.players).forEach(p => {
+    if (p.id === myId) return;
+    if (p.online === false && p.lastSeen && (now - p.lastSeen > OFFLINE_CLEANUP_MS)) {
+      roomRef.child('players/' + p.id).remove().catch(() => {});
+    }
+  });
 }
 
 function ensureHostAlive() {
   if (!roomData || !roomData.players) return;
   const list = sortedPlayers(roomData.players);
   if (list.length === 0) return;
-  if (!roomData.hostId || !roomData.players[roomData.hostId]) {
-    if (list[0].id === myId) {
+
+  const hostP = roomData.hostId ? roomData.players[roomData.hostId] : null;
+  const hostGone = !hostP;
+  const hostLongOffline = hostP && hostP.online === false && hostP.lastSeen && (serverNow() - hostP.lastSeen > OFFLINE_CLEANUP_MS);
+
+  if (hostGone || hostLongOffline) {
+    const nextOnline = list.find(p => p.online !== false) || list[0];
+    if (nextOnline && nextOnline.id === myId) {
       roomRef.child('hostId').set(myId).catch(err => toast(explainFbError(err), 'err'));
     }
   }
 }
 
+async function joinOrReconnectRoom(code, name, isAuto = false) {
+  const snap = await withTimeout(db.ref('rooms/' + code).once('value'), 9000);
+  if (!snap.exists()) {
+    if (isAuto) {
+      clearActiveRoom();
+      return false;
+    }
+    toast('Bu kodla bir oda bulunamadı.', 'err');
+    return false;
+  }
+
+  const existing = snap.val();
+  const existingMe = existing.players?.[myId];
+
+  let playerColor = existingMe?.color;
+  if (!playerColor) {
+    const usedColors = new Set(Object.values(existing.players || {}).map(p => p.color));
+    playerColor = PAWN_COLORS.find(c => !usedColors.has(c)) || PAWN_COLORS[Math.floor(Math.random() * PAWN_COLORS.length)];
+  }
+
+  // Aynı profil zaten odadaysa rengi, hazır durumunu, joinedAt'i ve hostId'yi KORU
+  if (existingMe) {
+    await withTimeout(db.ref('rooms/' + code + '/players/' + myId).update({
+      id: myId,
+      name: name || existingMe.name,
+      online: true,
+      lastSeen: firebase.database.ServerValue.TIMESTAMP
+    }), 9000);
+    attachRoomListeners(code, name || existingMe.name, playerColor);
+    if (isAuto) toast(code + ' odasına aynı profille geri bağlandın!', 'ok');
+    else toast(code + ' odasına geri bağlandın!', 'ok');
+  } else {
+    await withTimeout(db.ref('rooms/' + code + '/players/' + myId).set({
+      id: myId,
+      name,
+      color: playerColor,
+      ready: false,
+      online: true,
+      joinedAt: firebase.database.ServerValue.TIMESTAMP,
+      lastSeen: firebase.database.ServerValue.TIMESTAMP
+    }), 9000);
+    attachRoomListeners(code, name, playerColor);
+    toast(code + ' odasına katıldın!', 'ok');
+  }
+  return true;
+}
+
+async function tryAutoRejoinOnLoad() {
+  if (!db) return;
+  const savedName = getSavedName();
+  const lastRoom = getLastRoom();
+  // Öncelik: URL'de farklı bir oda varsa kullanıcıyı direkt o odaya zorlama (sadece aynı oda veya son odaysa dön)
+  const targetRoom = (urlOda && lastRoom && urlOda === lastRoom)
+    ? urlOda
+    : (!urlOda && lastRoom ? lastRoom : null);
+
+  if (!targetRoom || !savedName) return;
+  try {
+    await joinOrReconnectRoom(targetRoom, savedName, true);
+  } catch (err) {
+    console.warn('Otomatik dönüş atlandı:', err);
+  }
+}
+
 document.getElementById('createRoomBtn').onclick = async () => {
-  if (!db) return toast('Firebase başlatılamadı.', 'err');
+  if (!db) return showConnDiag('Firebase başlatılamadı.');
   const name = document.getElementById('playerNameInput').value.trim();
   if (!name) return toast('Önce oyuncu adını yaz.', 'err');
-  sessionStorage.setItem('bizim_ekip_name', name);
+  saveName(name);
 
   const btn = document.getElementById('createRoomBtn');
   btn.disabled = true;
@@ -989,7 +1259,7 @@ document.getElementById('createRoomBtn').onclick = async () => {
   try {
     const code = randCode();
     const color = PAWN_COLORS[0];
-    await db.ref('rooms/' + code).set({
+    await withTimeout(db.ref('rooms/' + code).set({
       code,
       hostId: myId,
       phase: 'lobby',
@@ -998,13 +1268,22 @@ document.getElementById('createRoomBtn').onclick = async () => {
       countdownEnd: null,
       createdAt: firebase.database.ServerValue.TIMESTAMP,
       players: {
-        [myId]: { id: myId, name, color, ready: false, joinedAt: firebase.database.ServerValue.TIMESTAMP }
+        [myId]: {
+          id: myId,
+          name,
+          color,
+          ready: false,
+          online: true,
+          joinedAt: firebase.database.ServerValue.TIMESTAMP,
+          lastSeen: firebase.database.ServerValue.TIMESTAMP
+        }
       }
-    });
+    }), 9000);
     attachRoomListeners(code, name, color);
     toast('Oda oluşturuldu: ' + code, 'ok');
   } catch (err) {
     console.error(err);
+    showConnDiag(explainFbError(err));
     toast(explainFbError(err), 'err');
   } finally {
     btn.disabled = false;
@@ -1013,42 +1292,27 @@ document.getElementById('createRoomBtn').onclick = async () => {
 };
 
 document.getElementById('joinRoomBtn').onclick = async () => {
-  if (!db) return toast('Firebase başlatılamadı.', 'err');
+  if (!db) return showConnDiag('Firebase başlatılamadı.');
   const name = document.getElementById('playerNameInput').value.trim();
   const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
   if (!name) return toast('Önce oyuncu adını yaz.', 'err');
   if (code.length < 3) return toast('Geçerli bir oda kodu gir.', 'err');
-  sessionStorage.setItem('bizim_ekip_name', name);
+  saveName(name);
 
   const btn = document.getElementById('joinRoomBtn');
   btn.disabled = true;
   try {
-    const snap = await db.ref('rooms/' + code).once('value');
-    if (!snap.exists()) return toast('Bu kodla bir oda bulunamadı.', 'err');
-
-    const existing = snap.val();
-    const usedColors = new Set(Object.values(existing.players || {}).map(p => p.color));
-    const color = PAWN_COLORS.find(c => !usedColors.has(c)) || PAWN_COLORS[Math.floor(Math.random() * PAWN_COLORS.length)];
-    const playerColor = existing.players?.[myId]?.color || color;
-
-    await db.ref('rooms/' + code + '/players/' + myId).set({
-      id: myId,
-      name,
-      color: playerColor,
-      ready: false,
-      joinedAt: firebase.database.ServerValue.TIMESTAMP
-    });
-    attachRoomListeners(code, name, playerColor);
-    toast(code + ' odasına katıldın!', 'ok');
+    await joinOrReconnectRoom(code, name, false);
   } catch (err) {
     console.error(err);
+    showConnDiag(explainFbError(err));
     toast(explainFbError(err), 'err');
   } finally {
     btn.disabled = false;
   }
 };
 
-function leaveRoomLocal(msg) {
+function leaveRoomLocal(msg, forgetRoom = false) {
   if (connectedRef && connectedHandler) {
     connectedRef.off('value', connectedHandler);
     connectedHandler = null;
@@ -1060,6 +1324,11 @@ function leaveRoomLocal(msg) {
   clearTimeout(hostCountdownTimer);
   clearInterval(uiTickInterval);
   clearInterval(quizTickInterval);
+  clearInterval(cleanupInterval);
+  if (forgetRoom) {
+    clearActiveRoom();
+    history.replaceState(null, '', location.pathname);
+  }
   roomRef = null;
   roomCode = null;
   roomData = null;
@@ -1075,7 +1344,7 @@ function leaveRoomLocal(msg) {
 
 document.getElementById('leaveRoomBtn').onclick = () => {
   if (roomRef) roomRef.child('players/' + myId).remove().catch(() => {});
-  leaveRoomLocal('Odadan ayrıldın.');
+  leaveRoomLocal('Odadan ayrıldın.', true);
 };
 
 document.getElementById('copyInviteBtn').onclick = () => {
@@ -1141,7 +1410,7 @@ function renderLobby() {
   const list = sortedPlayers(roomData.players);
   const selected = roomData.selectedGame || 'monopoly';
   const host = isHost();
-  const readyCount = list.filter(p => p.ready).length;
+  const readyCount = list.filter(p => p.ready && p.online !== false).length;
 
   document.getElementById('lobbyRoomCode').textContent = roomData.code;
   document.getElementById('readyCounter').textContent = `${readyCount}/${list.length} Hazır`;
@@ -1193,19 +1462,25 @@ function renderLobby() {
     settingsEl.innerHTML = `<span>🎲 Başlangıç: <strong>1.500 TL</strong> • Başlangıç'a tam geliş: <strong>+400 TL</strong> • Komagene: <strong>100 TL öde çık</strong> veya <strong>3 tur 0 TL bekle</strong></span>`;
   }
 
-  document.getElementById('lobbyPlayers').innerHTML = list.map(p => `
-    <div class="p-row">
-      <div class="p-left">
-        <span class="pawn-dot" style="background:${esc(p.color)}"></span>
-        <span class="p-name">${esc(p.name)}${p.id === myId ? ' (Sen)' : ''}</span>
-        ${p.id === roomData.hostId ? '<span class="tag tag-host">Yönetici</span>' : ''}
+  document.getElementById('lobbyPlayers').innerHTML = list.map(p => {
+    const off = p.online === false;
+    return `
+      <div class="p-row ${off ? 'offline' : ''}">
+        <div class="p-left">
+          <span class="pawn-dot" style="background:${esc(p.color)}"></span>
+          <span class="p-name">${esc(p.name)}${p.id === myId ? ' (Sen)' : ''}</span>
+          ${p.id === roomData.hostId ? '<span class="tag tag-host">Yönetici</span>' : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          ${off
+            ? '<span class="tag tag-off">Yeniden Bağlanıyor</span>'
+            : `<span class="tag ${p.ready ? 'tag-ready' : 'tag-wait'}">${p.ready ? 'Hazır ✓' : 'Bekliyor'}</span>`
+          }
+          ${host && p.id !== myId ? `<button class="btn btn-sm btn-danger" onclick="kickPlayer('${p.id}')">At</button>` : ''}
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span class="tag ${p.ready ? 'tag-ready' : 'tag-wait'}">${p.ready ? 'Hazır ✓' : 'Bekliyor'}</span>
-        ${host && p.id !== myId ? `<button class="btn btn-sm btn-danger" onclick="kickPlayer('${p.id}')">At</button>` : ''}
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   const me = roomData.players?.[myId];
   const rBtn = document.getElementById('readyToggleBtn');
@@ -1217,12 +1492,12 @@ function renderLobby() {
     rBtn.className = 'btn btn-success btn-lg';
   }
 
-  const allReady = list.length >= 2 && list.every(p => p.ready);
+  const allReady = list.length >= 2 && list.every(p => p.ready && p.online !== false);
   const banner = document.getElementById('countdownBanner');
 
   if (host) {
     if (allReady && !roomData.countdownEnd) {
-      roomRef.child('countdownEnd').set(Date.now() + 3000);
+      roomRef.child('countdownEnd').set(serverNow() + 3000);
     } else if (!allReady && roomData.countdownEnd) {
       roomRef.child('countdownEnd').set(null);
       clearTimeout(hostCountdownTimer);
@@ -1233,7 +1508,7 @@ function renderLobby() {
   if (allReady && roomData.countdownEnd) {
     banner.classList.remove('hidden');
     const tick = () => {
-      const left = Math.max(0, Math.ceil((roomData.countdownEnd - Date.now()) / 1000));
+      const left = Math.max(0, Math.ceil((roomData.countdownEnd - serverNow()) / 1000));
       banner.textContent = left > 0 ? `Herkes hazır! Oyun ${left} saniye içinde başlıyor...` : 'Oyun başlatılıyor...';
     };
     tick();
@@ -1241,7 +1516,7 @@ function renderLobby() {
 
     if (host) {
       clearTimeout(hostCountdownTimer);
-      const waitMs = Math.max(0, roomData.countdownEnd - Date.now());
+      const waitMs = Math.max(0, roomData.countdownEnd - serverNow());
       hostCountdownTimer = setTimeout(() => {
         if (roomData && roomData.phase === 'lobby') startSelectedGame();
       }, waitMs);
@@ -1315,7 +1590,7 @@ function startSelectedGame() {
       active2x: {},
       eliminated: {},
       participants: list.map(p => ({ id: p.id, name: p.name, color: p.color })),
-      roundStart: Date.now()
+      roundStart: serverNow()
     };
   }
 
@@ -1343,7 +1618,7 @@ function renderGameShell() {
 }
 
 /* =====================================================================
-   7) KAYSERİ MONOPOLY (KOMAGENE 0 TL BEKLEME DÜZELTMESİ DAHİL)
+   7) KAYSERİ MONOPOLY (KOMAGENE 0 TL BEKLEME DÜZELTMESİ)
    ===================================================================== */
 function addLog(gs, txt) {
   gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35);
@@ -1828,7 +2103,7 @@ window.declareBankruptcy = () => {
 };
 
 /* =====================================================================
-   8) RASTGELE OYLAMA (GRAFİK TABLOSU SONUÇLARI - "1 OY / 2 OY" YOK)
+   8) RASTGELE OYLAMA (GRAFİK TABLOSU SONUÇLARI)
    ===================================================================== */
 function renderVoting(gs) {
   const el = document.getElementById('votingView');
@@ -1879,7 +2154,6 @@ function renderVoting(gs) {
     return;
   }
 
-  // Sonuç: Dikey Sütun Grafik + Yatay Yüzdelik Grafik Tablosu
   const counts = Object.fromEntries(participants.map(p => [p.id, 0]));
   const votersByTarget = Object.fromEntries(participants.map(p => [p.id, []]));
   Object.entries(votes).forEach(([voterId, targetId]) => {
@@ -1990,7 +2264,7 @@ window.nextVoteQuestion = () => {
 };
 
 /* =====================================================================
-   9) PARTİ BİLGİ YARIŞMASI (SÜRE BONUSU + YAZIM KORUMASI)
+   9) PARTİ BİLGİ YARIŞMASI
    ===================================================================== */
 function renderQuiz(gs) {
   const el = document.getElementById('quizView');
@@ -2005,7 +2279,7 @@ function renderQuiz(gs) {
     if (isHost() && doneCount >= participants.length && participants.length > 0) {
       const allQs = Object.values(subs).flat().sort(() => Math.random() - 0.5);
       el.dataset.writeForm = '';
-      roomRef.child('gameState').update({ questions: allQs, phase: 'play', qIndex: 0, answers: {}, roundStart: Date.now() });
+      roomRef.child('gameState').update({ questions: allQs, phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() });
       return;
     }
 
@@ -2020,7 +2294,6 @@ function renderQuiz(gs) {
       return;
     }
 
-    // Yazarken başka oyuncu gönderirse inputlar silinmesin
     if (el.dataset.writeForm === '1') {
       const ctr = document.getElementById('quizWriteCounter');
       if (ctr) ctr.textContent = `Hazır: ${doneCount}/${participants.length}`;
@@ -2132,7 +2405,7 @@ function renderQuiz(gs) {
 
     clearInterval(quizTickInterval);
     const tick = () => {
-      const elapsed = (Date.now() - (gs.roundStart || Date.now())) / 1000;
+      const elapsed = (serverNow() - (gs.roundStart || serverNow())) / 1000;
       const remain = Math.max(0, limit - elapsed);
       const pct = Math.max(0, Math.min(100, (remain / limit) * 100));
       const bar = document.getElementById('quizTimerBar');
@@ -2192,7 +2465,7 @@ window.submitQuizQuestions = (perP) => {
 window.answerQuiz = (idx) => {
   const gs = roomData.gameState;
   const limit = gs.timeLimit || 25;
-  const elapsed = (Date.now() - (gs.roundStart || Date.now())) / 1000;
+  const elapsed = (serverNow() - (gs.roundStart || serverNow())) / 1000;
   const remainRatio = Math.max(0, Math.min(1, (limit - elapsed) / limit));
   roomRef.child(`gameState/answers/${myId}`).set({ idx, remainRatio }).catch(err => toast(explainFbError(err), 'err'));
 };
@@ -2229,11 +2502,15 @@ window.revealQuiz = (gs) => {
 window.nextQuizQ = () => {
   const gs = roomData.gameState;
   if (gs.qIndex + 1 < gs.questions.length) {
-    roomRef.child('gameState').update({ qIndex: gs.qIndex + 1, answers: {}, eliminated: {}, phase: 'play', roundStart: Date.now() });
+    roomRef.child('gameState').update({ qIndex: gs.qIndex + 1, answers: {}, eliminated: {}, phase: 'play', roundStart: serverNow() });
   } else {
     roomRef.child('gameState/phase').set('done');
   }
 };
+
+// Başlat
+initFirebase();
+tryAutoRejoinOnLoad();
 </script>
 </body>
 </html>
