@@ -28,6 +28,9 @@
   .btn:hover:not(:disabled) { border-color: #3f475a; background: #202533; }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn-primary:hover:not(:disabled) { background: #f0b84d; border-color: #f0b84d; }
+  .btn-can-afford { background: #222938; border-color: rgba(229,169,60,.55); color: #f9fafb; }
+  .btn-can-afford:hover:not(:disabled) { border-color: var(--accent); background: #2a3244; }
+  .btn-cant-afford, .btn-cant-afford:disabled { opacity: 0.28; filter: grayscale(0.75); background: #12151c; border-color: #202530; color: #6b7280; cursor: not-allowed; }
   .btn-ghost-danger { background: transparent; border-color: rgba(239,68,68,.35); color: #fca5a5; }
   .btn-ghost-danger:hover:not(:disabled) { background: rgba(239,68,68,.12); }
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
@@ -409,27 +412,47 @@ const BOARD_TILES = [
 const KADER_CARDS = [
   { text: 'Doğukan Doğan hesabı yine tek başına ödedi. +150 TL.', cash: 150 },
   { text: 'Batuhan Gümüş buluşmaya geç kaldı, beklerken çay ısmarladın. -100 TL.', cash: -100 },
-  { text: 'Hamdi Koparan planı tam vaktinde organize etti. +100 TL.', cash: 100 },
-  { text: 'BatuhanMR son videosunda seni etiketledi. +200 TL.', cash: 200 },
-  { text: 'Canın aniden bol acılı çiğköfte çekti, Komagene’ye.', jail: true },
-  { text: 'Eren Gümüş ekip fonundan ödül ayırdı. +120 TL.', cash: 120 },
-  { text: 'Pastırma alışverişi bütçeyi aştı. -120 TL.', cash: -120 },
-  { text: 'Erciyes’te para düşürdün. -80 TL.', cash: -80 },
-  { text: 'Meydanda ikram denk geldi. +90 TL.', cash: 90 },
-  { text: 'Gece yarısı Komagene’ye düştün.', jail: true }
+  { text: 'Hamdi Koparan ekip buluşmasını organize etti, primin yattı. +100 TL.', cash: 100 },
+  { text: 'BatuhanMR son videosunda seni övdü, izlenme payı geldi. +200 TL.', cash: 200 },
+  { text: 'Canın aniden Komagene çiğköfte çekti, doğruca Komagene’ye.', jail: true },
+  { text: 'Eren Gümüş sınav arası ekip kasasından pay verdi. +120 TL.', cash: 120 },
+  { text: 'Emir Arslantürk bahsi yine ters köşe oldu, masraf sana kaldı. -120 TL.', cash: -120 },
+  { text: 'Addis Ababa kahve kuyruğunda cüzdanın hafifledi. -80 TL.', cash: -80 },
+  { text: 'İzmir gezisinden hatıra bütçesi arttı. +90 TL.', cash: 90 },
+  { text: 'Gece yarısı Komagene’ye düştün, 3 tur bekleyeceksin.', jail: true },
+  { text: 'Age of Tournaments turnuvasında ilk 3’e girdin. +160 TL.', cash: 160 },
+  { text: 'Ashes of Torment sunucu bakımı yüzünden ek mesai çıktı. -90 TL.', cash: -90 },
+  { text: 'Eren Gümüş kova waffle ısmarladı, tatlı masrafı çıkmadı. +75 TL.', cash: 75 },
+  { text: 'Doğukan Doğan “benden” dedi, taksi ücreti cebinde kaldı. +110 TL.', cash: 110 },
+  { text: 'Hamdi Koparan kampanya kodunu paylaştı. +85 TL.', cash: 85 },
+  { text: 'Batuhan Gümüş yavaş yediği için otopark cezası yazıldı. -110 TL.', cash: -110 },
+  { text: 'BatuhanMR yayın bağışından ekip payı düştü. +140 TL.', cash: 140 },
+  { text: 'Emir Arslantürk ile iddiaya girdin ve kaybettin. -130 TL.', cash: -130 },
+  { text: 'Kayseri Forum’da çekilişten hediye çeki çıktı. +125 TL.', cash: 125 },
+  { text: 'Komagene sosu fazla kaçtı, Komagene’ye gönderildin.', jail: true }
 ];
 
 const NASIP_CARDS = [
-  { id: 1, text: 'Onaylanan 1/20 kartı. +100 TL.', cash: 100 }, { id: 2, text: 'Hamdi Koparan’a AGD ödeme yaptı. +150 TL.', cash: 150 },
-  { id: 3, text: 'Başlangıç karesine gittin. +200 TL.', goStart: true, cash: 200 }, { id: 4, text: 'Otopark cezası. -100 TL.', cash: -100 },
-  { id: 5, text: 'Batuhan Gümüş, Ashes of Torment’i Steam’de yayınladı. +130 TL.', cash: 130 }, { id: 6, text: 'Komagene’den ikram çiğköfte çıktı. +50 TL.', cash: 50 },
-  { id: 7, text: 'Bayramda harçlık toplandı. +120 TL.', cash: 120 }, { id: 8, text: 'Montun cebinde nakit bulundu. +100 TL.', cash: 100 },
-  { id: 9, text: 'Eren Gümüş herkese kova waffle ısmarladı. +75 TL.', cash: 75 }, { id: 10, text: 'BatuhanMR YouTube gelir payı. +140 TL.', cash: 140 },
-  { id: 11, text: 'AquaPomo erken erişim ödülü. +90 TL.', cash: 90 }, { id: 12, text: 'Batuhan Gümüş ev yemeği ikramı. +60 TL.', cash: 60 },
-  { id: 13, text: 'Koparan’tik’te gramofon satışı. +110 TL.', cash: 110 }, { id: 14, text: 'Komagene ikramı, cüzdan korundu. +50 TL.', cash: 50 },
-  { id: 15, text: 'Addis Ababa’da kahve kampanyası. +160 TL.', cash: 160 }, { id: 16, text: 'Doğukan Doğan kart puanı aktarımı. +120 TL.', cash: 120 },
-  { id: 17, text: 'Komagene özel menü indirimi. +70 TL.', cash: 70 }, { id: 18, text: 'Hamdi Koparan kampanya kodu kazancı. +85 TL.', cash: 85 },
-  { id: 19, text: 'Eren Gümüş kupon payı. +95 TL.', cash: 95 }, { id: 20, text: 'Kayseri Forum piyango bileti. +200 TL.', cash: 200 }
+  { id: 1, text: 'Nasip Kısmet 1: Ekip şansın açıldı. +100 TL.', cash: 100 },
+  { id: 2, text: 'Hamdi Koparan’a AGD ödeme yaptı, bereketi vurdu. +150 TL.', cash: 150 },
+  { id: 3, text: 'Başlangıç karesine gittin, ikramiye cebinde. +200 TL.', goStart: true, cash: 200 },
+  { id: 4, text: 'İzmir dönüşü otopark cezası kesildi. -100 TL.', cash: -100 },
+  { id: 5, text: 'Batuhan Gümüş, Ashes of Torment’i Steam’de yayınladı. +130 TL.', cash: 130 },
+  { id: 6, text: 'Komagene’den ikram çiğköfte çıktı. +50 TL.', cash: 50 },
+  { id: 7, text: 'Bayramda harçlık toplandı. +120 TL.', cash: 120 },
+  { id: 8, text: 'Montun cebinde unutulmuş nakit bulundu. +100 TL.', cash: 100 },
+  { id: 9, text: 'Eren Gümüş herkese kova waffle ısmarladı. +75 TL.', cash: 75 },
+  { id: 10, text: 'BatuhanMR YouTube gelir payı. +140 TL.', cash: 140 },
+  { id: 11, text: 'AquaPomo erken erişim ödülü. +90 TL.', cash: 90 },
+  { id: 12, text: 'Batuhan Gümüş ev yemeği ikramı. +60 TL.', cash: 60 },
+  { id: 13, text: 'Koparan’tik’te gramofon satışı. +110 TL.', cash: 110 },
+  { id: 14, text: 'Age of Tournaments final ödülü. +175 TL.', cash: 175 },
+  { id: 15, text: 'Addis Ababa’da kahve kampanyası. +160 TL.', cash: 160 },
+  { id: 16, text: 'Doğukan Doğan kart puanı aktarımı. +120 TL.', cash: 120 },
+  { id: 17, text: 'Emir Arslantürk sürpriz kupon tutturdu, payın geldi. +135 TL.', cash: 135 },
+  { id: 18, text: 'Hamdi Koparan kampanya kodu kazancı. +85 TL.', cash: 85 },
+  { id: 19, text: 'Eren Gümüş kupon payı. +95 TL.', cash: 95 },
+  { id: 20, text: 'Kayseri Forum piyango bileti. +200 TL.', cash: 200 }
 ];
 
 const VOTING_BY_CAT = {
@@ -690,6 +713,7 @@ function tileHouseCost(tile) { return Math.max(30, Math.round((tile.price || 100
 function tileBuyoutPrice(tile, houses = 0) { return (tile.price || 0) + (houses || 0) * tileHouseCost(tile); }
 function tileSellValue(tile, houses = 0) { return Math.round(tileBuyoutPrice(tile, houses) * 0.5); }
 function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'station' || tile.type === 'utility'); }
+function affordClass(money, cost, primary = false) { return money >= cost ? (primary ? 'btn-primary' : 'btn-can-afford') : 'btn-cant-afford'; }
 function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id]; if (!own) return 0;
   if (tile.type === 'station') return 50 * BOARD_TILES.filter(t => t.type === 'station' && gs.ownership?.[t.id]?.ownerId === own.ownerId).length;
@@ -759,15 +783,23 @@ function renderMonopoly(gs) {
   if (isMyTurn && !isRolling && !isMoving) {
     if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) {
       const done = activeP.jailTurns || 0;
-      showEventCardModal({ kind: 'tax', badge: 'KOMAGENE CEZASI', title: `${done}/3 Tur Bekleme`, text: done >= 2 ? '3. turunu tamamladın. Ücretsiz çıkıp sonraki tur devam edebilirsin veya 100 TL ödeyerek hemen zar atabilirsin.' : '100 TL ödeyerek hemen çıkıp zar atabilir veya bu turu pas geçip bekleyebilirsin.', chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde &amp; Oyna</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':'Bekle ('+(done+1)+'/3)'}</button></div>` });
+      showEventCardModal({ kind: 'tax', badge: 'KOMAGENE CEZASI', title: `${done}/3 Tur Bekleme`, text: done >= 2 ? '3. turunu tamamladın. Ücretsiz çıkıp sonraki tur devam edebilirsin veya 100 TL ödeyerek hemen zar atabilirsin.' : '100 TL ödeyerek hemen çıkıp zar atabilir veya bu turu pas geçip bekleyebilirsin.', chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,100,true)}" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde &amp; Oyna</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':'Bekle ('+(done+1)+'/3)'}</button></div>` });
       return;
     }
     const act = gs.awaitingAction;
     if (act?.type === 'buy') {
       const tile = BOARD_TILES[act.tileId], hCost = tileHouseCost(tile), canHouses = tile.type === 'prop';
       const p0 = tile.price, p1 = p0 + hCost, p2 = p0 + 2 * hCost, p3 = p0 + 3 * hCost;
-      showModal(esc(tile.name), `Arsa: <strong>${p0} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`,
-        (canHouses ? `<div class="buy-grid"><button class="btn btn-primary" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button><button class="btn" ${activeP.money>=p1?'':'disabled'} onclick="buyProperty(${tile.id},1)">+1 Ev (${p1})</button><button class="btn" ${activeP.money>=p2?'':'disabled'} onclick="buyProperty(${tile.id},2)">+2 Ev (${p2})</button><button class="btn" ${activeP.money>=p3?'':'disabled'} onclick="buyProperty(${tile.id},3)">+3 Ev (${p3})</button></div>` : `<button class="btn btn-primary btn-lg" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Satın Al (${p0} TL)</button>`) + `<button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button>`
+      showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`,
+        (canHouses
+          ? `<div class="buy-grid">
+              <button class="btn ${affordClass(activeP.money,p0,true)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button>
+              <button class="btn ${affordClass(activeP.money,p1)}" ${activeP.money>=p1?'':'disabled'} onclick="buyProperty(${tile.id},1)">+1 Ev (${p1})</button>
+              <button class="btn ${affordClass(activeP.money,p2)}" ${activeP.money>=p2?'':'disabled'} onclick="buyProperty(${tile.id},2)">+2 Ev (${p2})</button>
+              <button class="btn ${affordClass(activeP.money,p3)}" ${activeP.money>=p3?'':'disabled'} onclick="buyProperty(${tile.id},3)">+3 Ev (${p3})</button>
+            </div>`
+          : `<button class="btn btn-lg ${affordClass(activeP.money,p0,true)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Satın Al (${p0} TL)</button>`)
+        + `<button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button>`
       );
       return;
     }
@@ -775,12 +807,12 @@ function renderMonopoly(gs) {
       const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile.id] || {}, ownerP = gs.players.find(p => p.id === own.ownerId);
       const price = act.buyoutPrice || tileBuyoutPrice(tile, own.houses || 0);
       const bText = own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : '');
-      showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu kareyi${bText} ${price} TL karşılığında devralabilirsin. Devralırsan üzerindeki ev/oteller yıkılır.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
+      showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu kareyi${bText} ${price} TL karşılığında devralabilirsin. Devralırsan üzerindeki ev/oteller yıkılır.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,price,true)}" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
       return;
     }
     if (act?.type === 'upgrade') {
       const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile);
-      showModal(esc(tile.name), `${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
+      showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • ${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn ${affordClass(activeP.money,hCost,true)}" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
       return;
     }
     if (act?.type === 'card') {
