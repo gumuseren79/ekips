@@ -138,7 +138,10 @@
   .h-hotel { padding: 1px 4px; background: #ef4444; color: #fff; font-size: 6.5px; font-weight: 800; border-radius: 2px; letter-spacing: 0.03em; }
   .t-owner { position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; }
   .t-pawns { position: absolute; bottom: 2px; left: 2px; right: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 15px; align-items: center; z-index: 12; pointer-events: none; }
-  .pawn { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.5); animation: pawnBounce 0.38s cubic-bezier(.34,1.56,.64,1); flex-shrink: 0; }
+  .pawn { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.5); transition: transform 0.16s ease; flex-shrink: 0; }
+  .pawn.hopping { transform: scale(1.38) translateY(-5px); box-shadow: 0 0 14px #fff, 0 4px 10px rgba(0,0,0,.9); z-index: 20; }
+  .tile.path-active { border-color: #fbbf24 !important; box-shadow: inset 0 0 0 2px rgba(251,191,36,.8), 0 0 12px rgba(251,191,36,.45); z-index: 8; }
+  .tile.target-land { border-color: #22c55e !important; box-shadow: inset 0 0 0 2px rgba(34,197,94,.9), 0 0 14px rgba(34,197,94,.55); z-index: 9; }
   @keyframes pawnBounce { from { transform: scale(0.35) translateY(-8px); opacity: 0.4; } to { transform: scale(1) translateY(0); opacity: 1; } }
 
   .board-center {
@@ -1799,7 +1802,7 @@ function renderMonopoly(gs) {
     }
 
     html += `
-      <div class="${cls.join(' ')}" style="grid-row:${t.r};grid-column:${t.c};">
+      <div class="${cls.join(' ')}" data-tile-id="${t.id}" style="grid-row:${t.r};grid-column:${t.c};">
         ${t.color ? `<div class="t-bar" style="background:${t.color}"></div>` : ''}
         ${ownerP ? `<span class="t-owner" style="background:${esc(ownerP.color)}" title="${esc(ownerP.name)}"></span>` : ''}
         <div class="t-name">${t.icon ? t.icon + ' ' : ''}${esc(t.name)}</div>
@@ -1807,13 +1810,14 @@ function renderMonopoly(gs) {
           ? `<div class="t-price" style="color:#4ade80;font-weight:800;">${gs.pot || 0} TL</div>`
           : (t.price ? `<div class="t-price">${t.price} TL</div>` : (t.amount ? `<div class="t-price" style="color:#fca5a5;">-${t.amount} TL</div>` : ''))}
         <div class="t-houses">${housesHtml}</div>
-        <div class="t-pawns">${pawnsHere.map(p => `<span class="pawn" style="background:${esc(p.color)}" title="${esc(p.name)}"></span>`).join('')}</div>
+        <div class="t-pawns" data-pawns-for="${t.id}">${pawnsHere.map(p => `<span class="pawn" data-pawn-id="${esc(p.id)}" style="background:${esc(p.color)}" title="${esc(p.name)}"></span>`).join('')}</div>
       </div>
     `;
   }
 
   const isRolling = !!gs.rolling;
-  const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && (!activeP.inJail || gs.jailPaidThisTurn);
+  const isMoving = !!gs.moving;
+  const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
   html += `
     <div class="board-center">
       <div class="pot-display">💰 Addis Ababa Havuzu: ${gs.pot || 0} TL</div>
@@ -1830,7 +1834,10 @@ function renderMonopoly(gs) {
       <div>
         ${isRolling
           ? `<div style="color:var(--gold);font-weight:800;font-size:14px;">🎲 Zarlar atılıyor...</div>`
-          : (canRollNow ? `<button class="btn btn-primary btn-lg" style="width:auto;padding:12px 30px;" onclick="rollDice()">🎲 Zar At</button>` : '')
+          : (isMoving
+              ? `<div id="moveStatusText" style="color:#4ade80;font-weight:800;font-size:14px;">🚶 ${esc(activeP.name)} ilerliyor...</div>`
+              : (canRollNow ? `<button class="btn btn-primary btn-lg" style="width:auto;padding:12px 30px;" onclick="rollDice()">🎲 Zar At</button>` : '')
+            )
         }
       </div>
       <div class="mono-log">${(gs.lastLog || []).map(l => `<div class="log-item">${esc(l)}</div>`).join('')}</div>
@@ -1838,6 +1845,12 @@ function renderMonopoly(gs) {
   `;
   boardEl.innerHTML = html;
   syncDiceRollVisual(isRolling);
+  if (isMoving && activeP) {
+    const activeTileEl = boardEl.querySelector(`[data-tile-id="${activeP.pos}"]`);
+    if (activeTileEl) activeTileEl.classList.add('path-active');
+    const activePawnEl = boardEl.querySelector(`[data-pawn-id="${CSS.escape ? CSS.escape(activeP.id) : activeP.id}"]`);
+    if (activePawnEl) activePawnEl.classList.add('hopping');
+  }
 
   const sideEl = document.getElementById('monopolySide');
   sideEl.innerHTML = gs.players.map((p, idx) => {
@@ -1999,15 +2012,15 @@ window.rollDice = () => {
   const curGs = roomData?.gameState;
   if (!curGs) return;
   const curP = curGs.players[curGs.turnIndex];
-  if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || (curP.inJail && !curGs.jailPaidThisTurn)) return;
+  if (!curP || curP.id !== myId || curGs.awaitingAction || curGs.rolling || curGs.moving || (curP.inJail && !curGs.jailPaidThisTurn)) return;
 
   // 1) Önce tüm oyuncuların ekranında zar atma animasyonunu başlat
   const d1 = 1 + Math.floor(Math.random() * 6);
   const d2 = 1 + Math.floor(Math.random() * 6);
-  roomRef.child('gameState').update({ rolling: true, rollBy: myId, rollStart: serverNow() })
+  roomRef.child('gameState').update({ rolling: true, moving: false, rollBy: myId, rollStart: serverNow() })
     .catch(err => toast(explainFbError(err), 'err'));
 
-  // 2) Animasyon tamamlandıktan sonra (1.15 sn) sonucu yaz ve piyonu hareket ettir
+  // 2) Zar animasyonu bitince (1.15 sn) zar sonucunu ekranda göster, ardından kare kare ilerlet
   setTimeout(() => {
     if (!roomData?.gameState || roomData.gameState.type !== 'monopoly') return;
     const gs = structuredClone(roomData.gameState);
@@ -2025,26 +2038,62 @@ window.rollDice = () => {
     else gs.doublesCount = 0;
 
     if (gs.doublesCount >= 3) {
+      gs.moving = false;
       sendToKomagene(gs, p, '3 kez üst üste çift zar');
       advanceTurn(gs);
       return saveMono(gs);
     }
 
-    const prev = p.pos;
-    const next = (prev + sum) % BOARD_TILES.length;
-    p.pos = next;
+    const startPos = p.pos;
+    const totalSteps = sum;
+    gs.moving = true;
     addLog(gs, `${p.name} zar attı: ${d1} + ${d2} = ${sum}${isDouble ? ' (ÇİFT!)' : ''}`);
-
-    if (next === 0) {
-      p.money += 400;
-      addLog(gs, `${p.name} tam Başlangıç’a geldi! +400 TL.`);
-    } else if (prev > next) {
-      p.money += 200;
-      addLog(gs, `${p.name} Başlangıç’tan geçti! +200 TL.`);
-    }
-
-    resolveLanding(gs, p, BOARD_TILES[next], sum, isDouble);
     saveMono(gs);
+
+    // 3) Piyonu her 220 ms'de bir kare ilerlet (tüm oyuncular görür)
+    let step = 0;
+    const moveTimer = setInterval(() => {
+      if (!roomData?.gameState || roomData.gameState.type !== 'monopoly') {
+        clearInterval(moveTimer);
+        return;
+      }
+      step++;
+      const stepGs = structuredClone(roomData.gameState);
+      const mp = stepGs.players[stepGs.turnIndex];
+      if (!mp || mp.id !== myId) {
+        clearInterval(moveTimer);
+        return;
+      }
+      mp.pos = (startPos + step) % BOARD_TILES.length;
+
+      // Geçiş bonusu sadece Başlangıç'a ulaşıldığında bir kez
+      if (step < totalSteps && mp.pos === 0) {
+        mp.money += 200;
+        addLog(stepGs, `${mp.name} Başlangıç’tan geçti! +200 TL.`);
+      }
+
+      if (step >= totalSteps) {
+        clearInterval(moveTimer);
+        const finalPos = mp.pos;
+        if (finalPos === 0) {
+          mp.money += 400;
+          addLog(stepGs, `${mp.name} tam Başlangıç’a geldi! +400 TL.`);
+        }
+        // Hedef kareyi 450 ms gösterdikten sonra kare aksiyonunu (satın alma/kira/kart) aç
+        saveMono(stepGs);
+        setTimeout(() => {
+          if (!roomData?.gameState || roomData.gameState.type !== 'monopoly') return;
+          const endGs = structuredClone(roomData.gameState);
+          const ep = endGs.players[endGs.turnIndex];
+          if (!ep || ep.id !== myId) return;
+          endGs.moving = false;
+          resolveLanding(endGs, ep, BOARD_TILES[finalPos], sum, isDouble);
+          saveMono(endGs);
+        }, 450);
+      } else {
+        saveMono(stepGs);
+      }
+    }, 220);
   }, 1150);
 };
 
