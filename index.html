@@ -216,6 +216,7 @@
   #quizView { height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
   .quiz-card { width: 100%; max-width: 720px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
   .q-block { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 560px) { .quiz-opts { grid-template-columns: 1fr; } }
   .q-opt { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 12px; font-weight: 600; text-align: left; }
@@ -293,12 +294,12 @@
       </div>
       <div class="game-grid" id="gameSelector">
         <button class="game-card" data-game="monopoly">
-          <span class="g-name">Kayseri Monopoly</span>
+          <span class="g-name">Monopoly</span>
           <span class="g-desc">36 kare • Komagene • Havuz</span>
         </button>
         <button class="game-card" data-game="voting">
           <span class="g-name">Rastgele Oylama</span>
-          <span class="g-desc">360 soru • Grafik tablosu</span>
+          <span class="g-desc">Soru havuzu • Grafik tablosu</span>
         </button>
         <button class="game-card" data-game="quiz">
           <span class="g-name">Parti Yarışması</span>
@@ -775,15 +776,15 @@ document.getElementById('copyInviteBtn').onclick = () => {
   navigator.clipboard?.writeText(link).then(() => toast('Link kopyalandı.', 'ok')).catch(() => toast(link));
 };
 document.getElementById('backToLobbyBtn').onclick = () => {
-  if (!isHost()) return;
+  if (!isHost() || !roomRef) return;
   resetVotingUiState();
   const updates = { phase: 'lobby', countdownEnd: null, gameState: null };
-  Object.keys(roomData.players || {}).forEach(pid => { updates[`players/${pid}/ready`] = false; });
+  Object.keys(roomData?.players || {}).forEach(pid => { updates[`players/${pid}/ready`] = false; });
   roomRef.update(updates).catch(() => {});
   hideModal();
 };
 document.getElementById('resetGameBtn').onclick = () => {
-  if (!isHost()) return;
+  if (!isHost() || !roomRef) return;
   resetVotingUiState();
   startSelectedGame();
   hideModal();
@@ -791,13 +792,13 @@ document.getElementById('resetGameBtn').onclick = () => {
 
 document.querySelectorAll('#gameSelector .game-card').forEach(btn => {
   btn.onclick = () => {
-    if (!isHost()) return;
+    if (!isHost() || !roomRef) return;
     roomRef.update({ selectedGame: btn.dataset.game, countdownEnd: null }).catch(() => {});
   };
 });
 document.getElementById('readyToggleBtn').onclick = () => {
   const me = roomData?.players?.[myId];
-  if (me) roomRef.child(`players/${myId}/ready`).set(!me.ready).catch(() => {});
+  if (me && roomRef) roomRef.child(`players/${myId}/ready`).set(!me.ready).catch(() => {});
 };
 
 function renderAll() {
@@ -811,6 +812,7 @@ function renderAll() {
   } else {
     resetVotingUiState(); clearInterval(quizTickInterval); clearTimeout(rollFinishTimer);
     stopDiceAnim(); activeMoveRunnerId = null; visualPawnOverride = null; hideModal();
+    const qv = document.getElementById('quizView'); if (qv) qv.dataset.writeForm = '';
     document.getElementById('gameShell').classList.add('hidden');
     document.getElementById('lobbyScreen').classList.remove('hidden');
     renderLobby();
@@ -903,7 +905,7 @@ function renderLobby() {
   }
 }
 
-window.kickPlayer = (pid) => { if (isHost()) roomRef.child('players/' + pid).remove(); };
+window.kickPlayer = (pid) => { if (isHost() && roomRef) roomRef.child('players/' + pid).remove(); };
 
 function startSelectedGame() {
   const game = roomData.selectedGame || 'monopoly';
@@ -942,7 +944,7 @@ function startSelectedGame() {
 function renderGameShell() {
   const gs = roomData.gameState;
   const gType = gs?.type || roomData.selectedGame;
-  const titles = { monopoly: 'Kayseri Monopoly', voting: 'Rastgele Oylama', quiz: 'Parti Yarışması' };
+  const titles = { monopoly: 'Monopoly', voting: 'Rastgele Oylama', quiz: 'Parti Yarışması' };
   document.getElementById('activeGameTitle').textContent = titles[gType] || 'Oyun';
   document.getElementById('topRoomCode').textContent = roomData.code;
   document.getElementById('backToLobbyBtn').classList.toggle('hidden', !isHost());
@@ -963,6 +965,7 @@ function addLog(gs, txt) { gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35
 function tileBaseRent(tile) { return Math.max(15, Math.round((tile.price || 100) * 0.25)); }
 function tileHouseCost(tile) { return Math.max(30, Math.round((tile.price || 100) * 0.5)); }
 function tileSellValue(tile, houses = 0) { return Math.round(((tile.price || 0) + houses * tileHouseCost(tile)) * 0.5); }
+function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'station' || tile.type === 'utility'); }
 function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id];
   if (!own) return 0;
@@ -982,7 +985,10 @@ function advanceTurn(gs) {
   while (gs.players[next].bankrupt && guard < gs.players.length) { next = (next + 1) % gs.players.length; guard++; }
   gs.turnIndex = next;
 }
-function saveMono(gs) { return roomRef.child('gameState').set(gs).catch(() => {}); }
+function saveMono(gs) {
+  if (!roomRef) return Promise.resolve();
+  return roomRef.child('gameState').set(gs).catch(err => toast(explainFbError(err), 'err'));
+}
 function stopDiceAnim() { if (diceAnimInterval) { clearInterval(diceAnimInterval); diceAnimInterval = null; } lastDiceAnimKey = ''; }
 function syncDiceRollVisual(isRolling, rollKey) {
   const d0 = document.getElementById('die0'), d1 = document.getElementById('die1');
@@ -1094,12 +1100,14 @@ function renderMonopoly(gs) {
     const act = gs.awaitingAction;
     if (act?.type === 'buy') {
       const tile = BOARD_TILES[act.tileId];
-      showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= tile.price ? '' : 'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${act.isDouble})">Geç</button></div>`);
+      const dbl = act.isDouble ? 'true' : 'false';
+      showModal(esc(tile.name), `${tile.price} TL • Kira: ${tileBaseRent(tile)} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= tile.price ? '' : 'disabled'} onclick="buyProperty(${tile.id})">Satın Al</button><button class="btn" onclick="skipAction(${dbl})">Geç</button></div>`);
       return;
     }
     if (act?.type === 'upgrade') {
       const tile = BOARD_TILES[act.tileId], own = gs.ownership[tile.id], hCost = tileHouseCost(tile);
-      showModal(esc(tile.name), `${own.houses === 3 ? 'Otel' : `Ev ${own.houses + 1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= hCost ? '' : 'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble})">Geç</button></div>`);
+      const dbl = act.isDouble ? 'true' : 'false';
+      showModal(esc(tile.name), `${own.houses === 3 ? 'Otel' : `Ev ${own.houses + 1}/3`} • ${hCost} TL`, `<div class="modal-row"><button class="btn btn-primary" ${activeP.money >= hCost ? '' : 'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${dbl})">Geç</button></div>`);
       return;
     }
     if (act?.type === 'card') {
@@ -1116,7 +1124,7 @@ function renderMonopoly(gs) {
 }
 
 window.payKomagene = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; if (p.id !== myId || p.money < 100) return; p.money -= 100; gs.pot = (gs.pot || 0) + 100; p.inJail = false; p.jailTurns = 0; gs.jailPaidThisTurn = true; addLog(gs, `${p.name} 100 TL ödeyerek çıktı.`); hideModal(); saveMono(gs); };
-window.waitKomagene = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; } addLog(gs, `${p.name} bekledi (${p.jailTurns}/3).`); hideModal(); advanceTurn(gs); saveMono(gs); };
+window.waitKomagene = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; if (p.id !== myId) return; p.jailTurns = (p.jailTurns || 0) + 1; if (p.jailTurns >= 3) { p.inJail = false; p.jailTurns = 0; } addLog(gs, `${p.name} bekledi (${p.jailTurns}/3).`); hideModal(); advanceTurn(gs); saveMono(gs); };
 
 window.rollDice = () => {
   const curGs = roomData?.gameState; const curP = curGs?.players[curGs.turnIndex];
@@ -1172,14 +1180,18 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   if (tile.type === 'kader' || tile.type === 'nasip') {
     const deck = tile.type === 'kader' ? KADER_CARDS : NASIP_CARDS;
     const card = deck[Math.floor(Math.random() * deck.length)];
-    gs.awaitingAction = { type: 'card', title: tile.type === 'kader' ? 'Kader' : 'Nasip Kısmet', text: card.text, card, isDouble };
+    gs.awaitingAction = { type: 'card', title: tile.type === 'kader' ? 'Kader' : 'Nasip Kısmet', text: card.text, card, isDouble: !!isDouble };
     return;
   }
   gs.ownership = gs.ownership || {};
   const own = gs.ownership[tile.id];
-  if (!own) { gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble }; return; }
+  if (!own) {
+    if (isPurchasableTile(tile)) gs.awaitingAction = { type: 'buy', tileId: tile.id, isDouble: !!isDouble };
+    else if (!isDouble) advanceTurn(gs);
+    return;
+  }
   if (own.ownerId === p.id) {
-    if (tile.type === 'prop' && (own.houses || 0) < 4) gs.awaitingAction = { type: 'upgrade', tileId: tile.id, isDouble };
+    if (tile.type === 'prop' && (own.houses || 0) < 4) gs.awaitingAction = { type: 'upgrade', tileId: tile.id, isDouble: !!isDouble };
     else if (!isDouble) advanceTurn(gs);
     return;
   }
@@ -1188,19 +1200,107 @@ function resolveLanding(gs, p, tile, diceSum, isDouble) {
   chargePlayer(gs, p, calcRent(gs, tile, diceSum), own.ownerId, isDouble, tile.name);
 }
 
-window.buyProperty = (tileId) => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; const tile = BOARD_TILES[tileId]; if (p.money < tile.price) return; p.money -= tile.price; gs.ownership[tileId] = { ownerId: p.id, houses: 0 }; if (!gs.awaitingAction?.isDouble) advanceTurn(gs); gs.awaitingAction = null; hideModal(); saveMono(gs); };
-window.upgradeProperty = (tileId) => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; const cost = tileHouseCost(BOARD_TILES[tileId]); if (p.money < cost) return; p.money -= cost; gs.ownership[tileId].houses += 1; if (!gs.awaitingAction?.isDouble) advanceTurn(gs); gs.awaitingAction = null; hideModal(); saveMono(gs); };
-window.skipAction = (isDouble) => { const gs = structuredClone(roomData.gameState); gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs); };
+window.buyProperty = (tileId) => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  const tile = BOARD_TILES[tileId];
+  if (!p || p.id !== myId || !isPurchasableTile(tile)) return;
+  gs.ownership = gs.ownership || {};
+  if (gs.ownership[tileId]) return toast('Bu kare zaten alınmış.', 'err');
+  if (p.money < tile.price) return toast('Yeterli bakiye yok.', 'err');
+  const isDouble = !!gs.awaitingAction?.isDouble;
+  p.money -= tile.price;
+  gs.ownership[tileId] = { ownerId: p.id, houses: 0 };
+  addLog(gs, `${p.name}, ${tile.name} kareyi ${tile.price} TL’ye aldı.`);
+  gs.awaitingAction = null;
+  if (!isDouble) advanceTurn(gs);
+  else addLog(gs, `${p.name} çift attığı için tekrar zar atabilir.`);
+  hideModal();
+  saveMono(gs);
+};
+
+window.upgradeProperty = (tileId) => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  const tile = BOARD_TILES[tileId];
+  gs.ownership = gs.ownership || {};
+  const own = gs.ownership[tileId];
+  if (!p || p.id !== myId || !own || own.ownerId !== p.id || (own.houses || 0) >= 4) return;
+  const cost = tileHouseCost(tile);
+  if (p.money < cost) return toast('Yeterli bakiye yok.', 'err');
+  const isDouble = !!gs.awaitingAction?.isDouble;
+  p.money -= cost;
+  own.houses = (own.houses || 0) + 1;
+  addLog(gs, `${p.name}, ${tile.name} üzerine ${own.houses >= 4 ? 'otel' : own.houses + '. ev'} kurdu.`);
+  gs.awaitingAction = null;
+  if (!isDouble) advanceTurn(gs);
+  else addLog(gs, `${p.name} çift attığı için tekrar zar atabilir.`);
+  hideModal();
+  saveMono(gs);
+};
+
+window.skipAction = (isDouble) => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  if (!p || p.id !== myId) return;
+  gs.awaitingAction = null;
+  if (!isDouble) advanceTurn(gs);
+  hideModal();
+  saveMono(gs);
+};
+
 window.dismissCard = () => {
-  const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; const act = gs.awaitingAction; const card = act.card; gs.awaitingAction = null; hideModal();
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  const act = gs.awaitingAction;
+  if (!p || p.id !== myId || !act?.card) return;
+  const card = act.card;
+  gs.awaitingAction = null;
+  hideModal();
   if (card.jail) { sendToKomagene(gs, p, 'kart'); advanceTurn(gs); }
   else if (card.goStart) { p.pos = 0; p.money += (card.cash ?? 200); if (!act.isDouble) advanceTurn(gs); }
   else if (card.cash > 0) { p.money += card.cash; if (!act.isDouble) advanceTurn(gs); }
   else if (card.cash < 0) chargePlayer(gs, p, Math.abs(card.cash), null, act.isDouble, 'kart');
   saveMono(gs);
 };
-window.sellPropForDebt = (tileId) => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; const act = gs.awaitingAction; const val = tileSellValue(BOARD_TILES[tileId], gs.ownership[tileId]?.houses || 0); p.money += val; delete gs.ownership[tileId]; if (p.money >= act.amount) { gs.awaitingAction = null; chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason); } saveMono(gs); };
-window.declareBankruptcy = () => { const gs = structuredClone(roomData.gameState); const p = gs.players[gs.turnIndex]; p.bankrupt = true; p.money = 0; Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; }); gs.awaitingAction = null; advanceTurn(gs); hideModal(); saveMono(gs); };
+
+window.sellPropForDebt = (tileId) => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  const act = gs.awaitingAction;
+  if (!p || p.id !== myId || !act) return;
+  gs.ownership = gs.ownership || {};
+  const own = gs.ownership[tileId];
+  if (!own || own.ownerId !== p.id) return;
+  const val = tileSellValue(BOARD_TILES[tileId], own.houses || 0);
+  p.money += val;
+  delete gs.ownership[tileId];
+  addLog(gs, `${p.name}, ${BOARD_TILES[tileId].name} kareyi ${val} TL’ye sattı.`);
+  if (p.money >= act.amount) {
+    gs.awaitingAction = null;
+    chargePlayer(gs, p, act.amount, act.creditorId, act.isDouble, act.reason);
+    hideModal();
+  }
+  saveMono(gs);
+};
+
+window.declareBankruptcy = () => {
+  const gs = structuredClone(roomData?.gameState);
+  if (!gs) return;
+  const p = gs.players[gs.turnIndex];
+  if (!p || p.id !== myId) return;
+  p.bankrupt = true; p.money = 0;
+  Object.keys(gs.ownership || {}).forEach(k => { if (gs.ownership[k].ownerId === p.id) delete gs.ownership[k]; });
+  gs.awaitingAction = null;
+  advanceTurn(gs);
+  hideModal();
+  saveMono(gs);
+};
 
 /* Oylama */
 function toList(val) { return Array.isArray(val) ? val.filter(Boolean) : (val && typeof val === 'object' ? Object.values(val).filter(Boolean) : []); }
@@ -1264,8 +1364,8 @@ function renderVoting(gs) {
     </div>
   `;
 }
-window.castVote = (targetId) => { if (!isVotingResultState(roomData?.gameState)) roomRef.child(`gameState/votes/${myId}`).set(targetId).catch(() => {}); };
-window.nextVoteQuestion = () => { if (!isHost()) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); roomRef.child('gameState').update(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
+window.castVote = (targetId) => { if (roomRef && !isVotingResultState(roomData?.gameState)) roomRef.child(`gameState/votes/${myId}`).set(targetId).catch(() => {}); };
+window.nextVoteQuestion = () => { if (!isHost() || !roomRef) return; const gs = roomData.gameState, qs = toList(gs.questions); resetVotingUiState(); roomRef.child('gameState').update(gs.qIndex + 1 < qs.length ? { qIndex: gs.qIndex + 1, votes: null, phase: 'vote', showChart: false } : { phase: 'done', showChart: false }); };
 
 /* Quiz */
 function renderQuiz(gs) {
@@ -1277,12 +1377,44 @@ function renderQuiz(gs) {
       roomRef.child('gameState').update({ questions: Object.values(subs).flat().sort(() => Math.random() - 0.5), phase: 'play', qIndex: 0, answers: {}, roundStart: serverNow() });
       return;
     }
-    if (subs[myId]) { el.innerHTML = `<div class="quiz-card" style="text-align:center;">Bekleniyor (${doneCount}/${participants.length})</div>`; return; }
+    if (subs[myId]) {
+      el.dataset.writeForm = '';
+      el.innerHTML = `<div class="quiz-card" style="text-align:center;">Bekleniyor (${doneCount}/${participants.length})</div>`;
+      return;
+    }
     if (el.dataset.writeForm === '1') return;
     el.dataset.writeForm = '1';
-    el.innerHTML = `<div class="quiz-card">${Array.from({ length: perP }, (_, i) => i + 1).map(i => `<div class="q-block"><input id="qq${i}" placeholder="${i}. Soru" /><div class="quiz-opts"><input id="q${i}a" placeholder="Doğru" /><input id="q${i}b" placeholder="Şık 2" /><input id="q${i}c" placeholder="Şık 3" /><input id="q${i}d" placeholder="Şık 4" /></div></div>`).join('')}<button class="btn btn-primary btn-lg" onclick="submitQuizQuestions(${perP})">Gönder</button></div>`;
+    el.innerHTML = `
+      <div class="quiz-card">
+        ${Array.from({ length: perP }, (_, i) => i + 1).map(i => `
+          <div class="q-block">
+            <div class="q-head">
+              <strong style="font-size:13px;">${i}. Soru</strong>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
+                Doğru Şık
+                <select id="q${i}correct">
+                  <option value="0" selected>A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </label>
+            </div>
+            <input id="qq${i}" placeholder="${i}. Soru" />
+            <div class="quiz-opts">
+              <input id="q${i}a" placeholder="A şıkkı" />
+              <input id="q${i}b" placeholder="B şıkkı" />
+              <input id="q${i}c" placeholder="C şıkkı" />
+              <input id="q${i}d" placeholder="D şıkkı" />
+            </div>
+          </div>
+        `).join('')}
+        <button class="btn btn-primary btn-lg" onclick="submitQuizQuestions(${perP})">Gönder</button>
+      </div>
+    `;
     return;
   }
+  el.dataset.writeForm = '';
   if (gs.phase === 'done') {
     const ranked = participants.map(p => ({ ...p, score: gs.scores?.[p.id] || 0 })).sort((a, b) => b.score - a.score);
     el.innerHTML = `<div class="quiz-card"><div class="vote-question">Sıralama</div>${ranked.map((r, i) => `<div class="p-row"><span>#${i + 1} ${esc(r.name)}</span><strong>${r.score}</strong></div>`).join('')}${isHost() ? `<button class="btn btn-primary btn-lg" onclick="document.getElementById('backToLobbyBtn').click()">Lobi</button>` : ''}</div>`;
@@ -1290,7 +1422,7 @@ function renderQuiz(gs) {
   }
   const q = gs.questions[gs.qIndex], ans = gs.answers || {}, myAns = typeof ans[myId] === 'object' ? ans[myId]?.idx : ans[myId];
   if (gs.phase === 'play') {
-    el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex + 1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<button class="q-opt ${myAns === idx ? 'selected' : ''}" ${q.authorId === myId || myAns !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx})">${esc(opt)}</button>`).join('')}</div>${isHost() ? `<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>` : ''}</div>`;
+    el.innerHTML = `<div class="quiz-card"><div class="vote-meta"><span>${gs.qIndex + 1}/${gs.questions.length} • ${esc(q.authorName)}</span><span id="quizTimerText">${limit} sn</span></div><div class="timer-track"><div id="quizTimerBar" class="timer-fill" style="width:100%;"></div></div><div class="vote-question" style="font-size:20px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<button class="q-opt ${myAns === idx ? 'selected' : ''}" ${q.authorId === myId || myAns !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx})">${['A','B','C','D'][idx]}. ${esc(opt)}</button>`).join('')}</div>${isHost() ? `<button class="btn btn-sm" onclick="revealQuiz(roomData.gameState)">Aç</button>` : ''}</div>`;
     clearInterval(quizTickInterval);
     const tick = () => {
       const remain = Math.max(0, limit - (serverNow() - (gs.roundStart || serverNow())) / 1000);
@@ -1302,15 +1434,21 @@ function renderQuiz(gs) {
     tick(); quizTickInterval = setInterval(tick, 200);
     return;
   }
-  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<div class="q-opt ${idx === q.correctIndex ? 'correct' : ''}">${esc(opt)}</div>`).join('')}</div>${isHost() ? `<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>` : ''}</div>`;
+  el.innerHTML = `<div class="quiz-card"><div class="vote-question" style="font-size:19px;">${esc(q.text)}</div><div class="quiz-opts">${q.options.map((opt, idx) => `<div class="q-opt ${idx === q.correctIndex ? 'correct' : ''}">${['A','B','C','D'][idx]}. ${esc(opt)}</div>`).join('')}</div>${isHost() ? `<button class="btn btn-primary btn-lg" onclick="nextQuizQ()">Devam</button>` : ''}</div>`;
 }
 window.submitQuizQuestions = (perP) => {
   const me = roomData.players[myId], arr = [];
   for (let i = 1; i <= perP; i++) {
-    const text = document.getElementById('qq' + i)?.value.trim(), a = document.getElementById(`q${i}a`)?.value.trim(), b = document.getElementById(`q${i}b`)?.value.trim(), c = document.getElementById(`q${i}c`)?.value.trim(), d = document.getElementById(`q${i}d`)?.value.trim();
-    if (!text || !a || !b || !c || !d) return toast('Tüm alanları doldur.', 'err');
-    const raw = [{ text: a, ok: true }, { text: b, ok: false }, { text: c, ok: false }, { text: d, ok: false }].sort(() => Math.random() - 0.5);
-    arr.push({ authorId: myId, authorName: me.name, text, options: raw.map(x => x.text), correctIndex: raw.findIndex(x => x.ok) });
+    const text = document.getElementById('qq' + i)?.value.trim();
+    const opts = [
+      document.getElementById(`q${i}a`)?.value.trim(),
+      document.getElementById(`q${i}b`)?.value.trim(),
+      document.getElementById(`q${i}c`)?.value.trim(),
+      document.getElementById(`q${i}d`)?.value.trim()
+    ];
+    const correctIndex = Number(document.getElementById(`q${i}correct`)?.value ?? 0);
+    if (!text || opts.some(x => !x)) return toast('Tüm alanları doldur.', 'err');
+    arr.push({ authorId: myId, authorName: me.name, text, options: opts, correctIndex });
   }
   roomRef.child(`gameState/submissions/${myId}`).set(arr).catch(() => {});
 };
