@@ -37,9 +37,11 @@
   .btn:hover:not(:disabled) { border-color: #3f475a; background: #202533; }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-  .btn-can-afford { background: #222938; border-color: rgba(229,169,60,.55); color: #f9fafb; }
-  .btn-can-afford:hover:not(:disabled) { border-color: var(--accent); background: #2a3244; }
-  .btn-cant-afford, .btn-cant-afford:disabled { opacity: 0.28; filter: grayscale(0.75); background: #12151c; border-color: #202530; color: #6b7280; cursor: not-allowed; }
+  /* Satın alma seçeneklerinde paranın yettiği tüm butonlar aynı renk */
+  .btn-can-afford { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-can-afford:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  /* Paranın yetmediği seçenekler soluk ve tıklanamaz */
+  .btn-cant-afford, .btn-cant-afford:disabled { opacity: 0.26; filter: grayscale(0.85); background: #12151c; border-color: #202530; color: #6b7280; cursor: not-allowed; }
   .btn-ghost-danger { background: transparent; border-color: rgba(239,68,68,.35); color: #fca5a5; }
   .btn-ghost-danger:hover:not(:disabled) { background: rgba(239,68,68,.12); }
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
@@ -147,7 +149,8 @@
   .tile.corner { background: var(--panel-2); border-color: #364054; }
   .tile.jail-tile { border-color: rgba(239,68,68,.65); box-shadow: inset 0 0 0 1px rgba(239,68,68,.25); }
   .tile.pot-tile { border-color: rgba(34,197,94,.65); box-shadow: inset 0 0 0 1px rgba(34,197,94,.25); }
-  .tile.card-tile { border-color: rgba(229,169,60,.55); background: linear-gradient(180deg, rgba(229,169,60,.11), var(--panel)); }
+  .tile.kader-tile { border-color: rgba(245,158,11,.7); background: linear-gradient(180deg, rgba(180,83,9,.28), var(--panel)); }
+  .tile.nasip-tile { border-color: rgba(16,185,129,.7); background: linear-gradient(180deg, rgba(6,95,70,.32), var(--panel)); }
   .tile.tax-tile { border-color: rgba(249,115,22,.55); }
   .tile.color-set { box-shadow: inset 0 0 0 2px var(--lm-color, #e5a93c), 0 0 10px color-mix(in srgb, var(--lm-color, #e5a93c) 45%, transparent) !important; }
   .tile.landmark-tile, .tile.mall-tile {
@@ -165,6 +168,9 @@
     background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px);
   }
   .t-svg { width: 16px; height: 16px; margin: 1px auto 0; color: var(--lm-color, var(--accent)); flex-shrink: 0; }
+  .t-card-tag { font-size: 7px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 4px; border-radius: 3px; align-self: center; }
+  .t-card-tag.kader { background: rgba(245,158,11,.22); color: #fde68a; border: 1px solid rgba(245,158,11,.45); }
+  .t-card-tag.nasip { background: rgba(16,185,129,.2); color: #a7f3d0; border: 1px solid rgba(16,185,129,.45); }
   .tile-tip {
     display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
     background: #0c0e12; color: var(--text); border: 1px solid var(--border);
@@ -188,6 +194,19 @@
   .pot-display { background: var(--panel-2); border: 1px solid rgba(34,197,94,.4); color: #86efac; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
   .event-strip { background: rgba(229,169,60,.12); border: 1px solid rgba(229,169,60,.38); color: #fde68a; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .turn-banner { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .dice-zone { display: flex; align-items: center; justify-content: center; gap: 22px; width: 100%; }
+  .card-deck {
+    width: 112px; min-height: 76px; border-radius: 10px; padding: 8px 9px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    text-align: center; position: relative; border: 1.5px solid var(--border);
+    box-shadow: 3px 3px 0 rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card-deck.nasip { background: linear-gradient(145deg, #065f46, #0d9488); border-color: rgba(52,211,153,.65); color: #ecfdf5; }
+  .card-deck.kader { background: linear-gradient(145deg, #7c2d12, #b45309); border-color: rgba(251,191,36,.65); color: #fef3c7; }
+  .card-deck.deck-active { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(229,169,60,.55); }
+  .deck-title { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.15; }
+  .deck-sub { font-size: 9.5px; opacity: 0.85; font-weight: 600; }
   .dice-row { display: flex; gap: 12px; align-items: center; }
   .die { width: 52px; height: 52px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 25px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
   .die.rolling { animation: diceShake 0.22s infinite linear; background: var(--accent); color: var(--accent-ink); }
@@ -287,7 +306,7 @@
   .event-banner.landmark { background: linear-gradient(90deg, #1e293b, #475569); color: #f8fafc; }
   .event-body { padding: 24px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
   .event-title { font-size: 23px; font-weight: 800; line-height: 1.25; }
-  .event-text { font-size: 16.5px; line-height: 1.55; color: var(--text); font-weight: 500; }
+  .event-text { font-size: 15.5px; line-height: 1.55; color: var(--text); font-weight: 500; }
   .event-chip { align-self: center; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--panel-2); border: 1px solid var(--border); }
   .event-chip.pos { color: #86efac; border-color: rgba(34,197,94,.45); }
   .event-chip.neg { color: #fca5a5; border-color: rgba(239,68,68,.45); }
@@ -551,10 +570,20 @@ function randCode() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array
 function sortedPlayers(playersObj) { return Object.values(playersObj || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)); }
 function isHost() { return isSoloMode || !!(roomData && roomData.hostId === myId); }
 function showModal(title, bodyHtml, actionsHtml) { const box = document.getElementById('modalBox'); box.className = 'modal-box'; box.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${bodyHtml}</div><div class="modal-actions">${actionsHtml}</div>`; document.getElementById('modalOverlay').classList.remove('hidden'); }
-function showEventCardModal({ kind, badge, serial, title, text, chipText, chipClass, actionsHtml }) { const box = document.getElementById('modalBox'); box.className = 'modal-box event-card'; box.innerHTML = `<div class="event-banner ${kind}"><span>${esc(badge)}</span><span>${esc(serial || 'BİZİM EKİP')}</span></div><div class="event-body"><div class="event-title">${esc(title)}</div><div class="event-text">${esc(text)}</div>${chipText ? `<div class="event-chip ${chipClass || ''}">${esc(chipText)}</div>` : ''}<div class="modal-actions">${actionsHtml}</div></div>`; document.getElementById('modalOverlay').classList.remove('hidden'); }
+function showEventCardModal({ kind, badge, serial, title, text, html, chipText, chipClass, actionsHtml }) {
+  const box = document.getElementById('modalBox');
+  box.className = 'modal-box event-card';
+  const bodyContent = html !== undefined ? html : esc(text || '');
+  box.innerHTML = `<div class="event-banner ${kind}"><span>${esc(badge)}</span><span>${esc(serial || 'BİZİM EKİP')}</span></div><div class="event-body"><div class="event-title">${esc(title)}</div><div class="event-text">${bodyContent}</div>${chipText ? `<div class="event-chip ${chipClass || ''}">${esc(chipText)}</div>` : ''}<div class="modal-actions">${actionsHtml}</div></div>`;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
 function hideModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
 
 const LANDMARK_SVGS = {
+  2: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fbbf24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor"/></svg>`,
+  14: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#34d399"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg>`,
+  23: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fbbf24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor"/></svg>`,
+  32: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#34d399"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/></svg>`,
   5: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M8 16l-2 4m10-4 2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg>`,
   17: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
   26: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v6c0 2.2 4 4 9 4s9-1.8 9-4V8M7 12v4m5-3v5m5-6v4"/></svg>`,
@@ -1016,7 +1045,7 @@ function tileHouseCost(tile, gs = null, ownerId = null) {
 function tileBuyoutPrice(tile, houses = 0) { return (tile.price || 0) + (houses || 0) * tileHouseCost(tile); }
 function tileSellValue(tile, houses = 0) { return Math.round(tileBuyoutPrice(tile, houses) * 0.5); }
 function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'landmark' || tile.type === 'mall' || tile.type === 'station' || tile.type === 'utility'); }
-function affordClass(money, cost, primary = false) { return money >= cost ? (primary ? 'btn-primary' : 'btn-can-afford') : 'btn-cant-afford'; }
+function affordClass(money, cost) { return money >= cost ? 'btn-can-afford' : 'btn-cant-afford'; }
 function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id]; if (!own) return 0;
   if (tile.type === 'landmark') {
@@ -1093,6 +1122,10 @@ window.openTilePreview = (tileId) => {
             <div class="preview-kv"><span>Sahip</span><strong>${ownerP ? esc(ownerP.name) : 'Boş'}</strong></div>`;
   } else if (t.type === 'tax') {
     rows = `<div class="preview-kv"><span>Vergi</span><strong>-${t.amount} TL (Havuza)</strong></div>`;
+  } else if (t.type === 'kader') {
+    rows = `<div class="preview-kv"><span>Kart Karesi</span><strong>Kader destesi (20 kart)</strong></div>`;
+  } else if (t.type === 'nasip') {
+    rows = `<div class="preview-kv"><span>Kart Karesi</span><strong>Nasip Kısmet destesi (20 kart)</strong></div>`;
   } else {
     rows = `<div class="preview-kv"><span>Özel Kare</span><strong>${esc(t.name)}</strong></div>`;
   }
@@ -1112,7 +1145,8 @@ function renderMonopoly(gs) {
     if (t.id === 0 || t.id === 10 || t.id === 18 || t.id === 28) cls.push('corner');
     if (t.type === 'jail') cls.push('jail-tile');
     if (t.type === 'pot') cls.push('pot-tile');
-    if (t.type === 'kader' || t.type === 'nasip') cls.push('card-tile');
+    if (t.type === 'kader') cls.push('kader-tile');
+    if (t.type === 'nasip') cls.push('nasip-tile');
     if (t.type === 'tax') cls.push('tax-tile');
     if (t.type === 'landmark') {
       cls.push('landmark-tile');
@@ -1128,11 +1162,14 @@ function renderMonopoly(gs) {
     if (ownerP && !cls.includes('color-set') && !cls.includes('lm-set')) styleParts.push(`box-shadow:inset 0 0 0 2px ${ownerP.color}`);
     const tipTxt = isPurchasableTile(t)
       ? `${t.name} • ${t.price} TL${ownerP ? ` • Sahip: ${ownerP.name}` : ' • Boş'}`
-      : (t.type === 'tax' ? `${t.name} • -${t.amount} TL` : t.name);
-    html += `<div class="${cls.join(' ')}" data-tile-id="${t.id}" onclick="openTilePreview(${t.id})" style="${styleParts.join(';')}"><div class="tile-tip">${esc(tipTxt)}</div>${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own && t.type === 'prop' ? renderBuildingBadgesHtml(own.houses||0) : ''}${LANDMARK_SVGS[t.id] || ''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}">${esc((p.name||'?')[0].toUpperCase())}</span>`).join('')}</div></div>`;
+      : (t.type === 'tax' ? `${t.name} • -${t.amount} TL` : (t.type === 'kader' ? 'Kader • Kart Çek' : (t.type === 'nasip' ? 'Nasip Kısmet • Kart Çek' : t.name)));
+    const extraBadge = t.type === 'kader' ? `<span class="t-card-tag kader">Kart Çek</span>` : (t.type === 'nasip' ? `<span class="t-card-tag nasip">Kart Çek</span>` : '');
+    html += `<div class="${cls.join(' ')}" data-tile-id="${t.id}" onclick="openTilePreview(${t.id})" style="${styleParts.join(';')}"><div class="tile-tip">${esc(tipTxt)}</div>${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own && t.type === 'prop' ? renderBuildingBadgesHtml(own.houses||0) : ''}${LANDMARK_SVGS[t.id] || ''}<div class="t-name">${esc(t.name)}</div>${extraBadge}${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}">${esc((p.name||'?')[0].toUpperCase())}</span>`).join('')}</div></div>`;
   }
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
-  html += `<div class="board-center"><div class="center-top"><div class="pot-display">Havuz: ${gs.pot||0} TL</div>${gs.lastHighlight?`<div class="event-strip">${esc(gs.lastHighlight)}</div>`:''}</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:14px;height:14px;">${esc((activeP.name||'?')[0].toUpperCase())}</span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">Komagene ${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
+  const nasipActive = gs.awaitingAction?.type === 'card' && gs.awaitingAction?.title === 'Nasip Kısmet';
+  const kaderActive = gs.awaitingAction?.type === 'card' && gs.awaitingAction?.title === 'Kader';
+  html += `<div class="board-center"><div class="center-top"><div class="pot-display">Havuz: ${gs.pot||0} TL</div>${gs.lastHighlight?`<div class="event-strip">${esc(gs.lastHighlight)}</div>`:''}</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:14px;height:14px;">${esc((activeP.name||'?')[0].toUpperCase())}</span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">Komagene ${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-zone"><div class="card-deck nasip ${nasipActive?'deck-active':''}" title="Nasip Kısmet Destesi (${NASIP_CARDS.length} kart)"><div class="deck-title">Nasip<br/>Kısmet</div><div class="deck-sub">${NASIP_CARDS.length} Kart</div></div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div class="card-deck kader ${kaderActive?'deck-active':''}" title="Kader Destesi (${KADER_CARDS.length} kart)"><div class="deck-title">Kader<br/>Kartları</div><div class="deck-sub">${KADER_CARDS.length} Kart</div></div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
   boardEl.innerHTML = html; syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`); if (isMoving && activeP) observeRemoteStepWalk(gs);
   if (gs.fx) triggerBoardFx(gs.fx);
   document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => `<div class="side-player ${idx===gs.turnIndex&&!gs.winnerId?'active':''} ${p.bankrupt?'bankrupt':''}"><div class="sp-head"><span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${p.inJail?`<span class="jail-tag">${p.jailTurns}/3</span>`:''}</span><span class="sp-cash">${p.bankrupt?'İFLAS':p.money+' TL'}</span></div><div class="sp-props">${BOARD_TILES.filter(t=>ownMap[t.id]?.ownerId===p.id).map(t=>`<span class="prop-chip" style="border-left-color:${t.color||'#64748b'}">${t.type==='landmark'?'★ ':(t.type==='mall'?'◆ ':'')}${esc(t.name)}</span>`).join('')}</div></div>`).join('');
@@ -1141,7 +1178,7 @@ function renderMonopoly(gs) {
   if (isMyTurn && !isRolling && !isMoving) {
     if (activeP.inJail && !gs.jailPaidThisTurn && !gs.awaitingAction) {
       const done = activeP.jailTurns || 0;
-      showEventCardModal({ kind: 'tax', badge: 'KOMAGENE CEZASI', serial: `${done}/3 TUR`, title: `${done}/3 Tur Bekleme`, text: done >= 2 ? '3. turunu tamamladın. Ücretsiz çıkıp sonraki tur devam edebilirsin veya 100 TL ödeyerek hemen zar atabilirsin.' : '100 TL ödeyerek hemen çıkıp zar atabilir veya bu turu pas geçip bekleyebilirsin.', chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,100,true)}" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde &amp; Oyna</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':'Bekle ('+(done+1)+'/3)'}</button></div>` });
+      showEventCardModal({ kind: 'tax', badge: 'KOMAGENE CEZASI', serial: `${done}/3 TUR`, title: `${done}/3 Tur Bekleme`, text: done >= 2 ? '3. turunu tamamladın. Ücretsiz çıkıp sonraki tur devam edebilirsin veya 100 TL ödeyerek hemen zar atabilirsin.' : '100 TL ödeyerek hemen çıkıp zar atabilir veya bu turu pas geçip bekleyebilirsin.', chipText: '100 TL HAVUZ', chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,100)}" ${activeP.money>=100?'':'disabled'} onclick="payKomagene()">100 TL Öde &amp; Oyna</button><button class="btn" onclick="waitKomagene()">${done>=2?'Ücretsiz Çık':'Bekle ('+(done+1)+'/3)'}</button></div>` });
       return;
     }
     const act = gs.awaitingAction;
@@ -1149,21 +1186,21 @@ function renderMonopoly(gs) {
       const tile = BOARD_TILES[act.tileId]; if (!tile) return;
       const isLandmark = tile.type === 'landmark', isMall = tile.type === 'mall', canHouses = tile.type === 'prop';
       const hCost = tileHouseCost(tile, gs, activeP.id), p0 = tile.price, p1 = p0 + hCost, p2 = p0 + 2 * hCost, p3 = p0 + 3 * hCost;
-      const desc = isLandmark
+      const descHtml = isLandmark
         ? `Paran: <strong>${activeP.money} TL</strong> • <strong>ÖZEL MÜLK</strong><br/>Kira: 1 adet 50 • 2 adet 100 • 3 adet 200 • 4/4: 700 TL (2×)`
         : (isMall
           ? `Paran: <strong>${activeP.money} TL</strong> • <strong>AVM ÖZEL MÜLK</strong><br/>Kira: 1 adet 100 • 2/2 Set: 250 TL`
           : `Paran: <strong>${activeP.money} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`);
       showEventCardModal({
-        kind: (isLandmark || isMall) ? 'landmark' : 'nasip', badge: isLandmark ? 'ÖZEL MÜLK FIRSATI' : (isMall ? 'AVM FIRSATI' : 'SATIN ALMA'), serial: `#${tile.id}`, title: tile.name, text: desc, chipText: `${p0} TL`, chipClass: 'pos',
+        kind: (isLandmark || isMall) ? 'landmark' : 'nasip', badge: isLandmark ? 'ÖZEL MÜLK FIRSATI' : (isMall ? 'AVM FIRSATI' : 'SATIN ALMA'), serial: `#${tile.id}`, title: tile.name, html: descHtml, chipText: `${p0} TL`, chipClass: 'pos',
         actionsHtml: (canHouses
           ? `<div class="buy-grid">
-              <button class="btn ${affordClass(activeP.money,p0,true)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button>
+              <button class="btn ${affordClass(activeP.money,p0)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button>
               <button class="btn ${affordClass(activeP.money,p1)}" ${activeP.money>=p1?'':'disabled'} onclick="buyProperty(${tile.id},1)">+1 Ev (${p1})</button>
               <button class="btn ${affordClass(activeP.money,p2)}" ${activeP.money>=p2?'':'disabled'} onclick="buyProperty(${tile.id},2)">+2 Ev (${p2})</button>
               <button class="btn ${affordClass(activeP.money,p3)}" ${activeP.money>=p3?'':'disabled'} onclick="buyProperty(${tile.id},3)">+3 Ev (${p3})</button>
             </div>`
-          : `<button class="btn btn-lg ${affordClass(activeP.money,p0,true)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Satın Al (${p0} TL)</button>`)
+          : `<button class="btn btn-lg ${affordClass(activeP.money,p0)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Satın Al (${p0} TL)</button>`)
         + `<button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button>`
       });
       return;
@@ -1173,14 +1210,14 @@ function renderMonopoly(gs) {
       if (!tile) return;
       const price = act.buyoutPrice || tileBuyoutPrice(tile, own.houses || 0);
       const bText = (tile.type === 'landmark' || tile.type === 'mall') ? ' özel mülkünü' : (own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : ''));
-      showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', serial: `#${tile.id}`, title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu${bText} ${price} TL karşılığında devralabilirsin.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,price,true)}" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
+      showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', serial: `#${tile.id}`, title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu${bText} ${price} TL karşılığında devralabilirsin.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,price)}" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
       return;
     }
     if (act?.type === 'upgrade') {
       const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile?.id]; if (!tile || !own) return;
       const hCost = tileHouseCost(tile, gs, activeP.id);
       const hasSet = hasFullColorSet(gs, tile.color, activeP.id);
-      showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • ${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL ${hasSet?'(Set indirimi -%25)':''}`, `<div class="modal-row"><button class="btn ${affordClass(activeP.money,hCost,true)}" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
+      showModal(esc(tile.name), `Paran: <strong>${activeP.money} TL</strong> • ${own.houses===3?'Otel':`Ev ${own.houses+1}/3`} • ${hCost} TL ${hasSet?'(Set indirimi -%25)':''}`, `<div class="modal-row"><button class="btn ${affordClass(activeP.money,hCost)}" ${activeP.money>=hCost?'':'disabled'} onclick="upgradeProperty(${tile.id})">Kur</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>`);
       return;
     }
     if (act?.type === 'card') {
