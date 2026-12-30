@@ -150,29 +150,21 @@
   .tile.card-tile { border-color: rgba(229,169,60,.55); background: linear-gradient(180deg, rgba(229,169,60,.11), var(--panel)); }
   .tile.tax-tile { border-color: rgba(249,115,22,.55); }
   .tile.color-set { box-shadow: inset 0 0 0 2px var(--lm-color, #e5a93c), 0 0 10px color-mix(in srgb, var(--lm-color, #e5a93c) 45%, transparent) !important; }
-  .tile.landmark-tile {
+  .tile.landmark-tile, .tile.mall-tile {
     border-style: dashed;
     border-width: 1.5px;
     border-color: var(--lm-color, #e5a93c);
     background: radial-gradient(circle at top, color-mix(in srgb, var(--lm-color, #e5a93c) 22%, transparent), var(--panel) 78%);
   }
-  .tile.landmark-tile.lm-set {
+  .tile.landmark-tile.lm-set, .tile.mall-tile.lm-set {
     border-style: solid;
     box-shadow: inset 0 0 0 2px var(--lm-color, #e5a93c), 0 0 14px color-mix(in srgb, var(--lm-color, #e5a93c) 55%, transparent) !important;
   }
-  .tile.landmark-tile .t-bar {
+  .tile.landmark-tile .t-bar, .tile.mall-tile .t-bar {
     height: 6px;
     background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px);
   }
   .t-svg { width: 16px; height: 16px; margin: 1px auto 0; color: var(--lm-color, var(--accent)); flex-shrink: 0; }
-  .t-badge {
-    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    font-size: 6.4px; font-weight: 800; letter-spacing: 0.06em;
-    padding: 0.5px 5px; border-radius: 999px;
-    background: #0c0e12; color: var(--lm-color, #fde68a);
-    border: 1px solid var(--lm-color, #e5a93c);
-    z-index: 8; pointer-events: none; white-space: nowrap;
-  }
   .tile-tip {
     display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
     background: #0c0e12; color: var(--text); border: 1px solid var(--border);
@@ -349,7 +341,7 @@
     <div class="card">
       <div class="section-title"><span>Mod</span><span id="hostSelectHint"></span></div>
       <div class="game-grid" id="gameSelector">
-        <button class="game-card" data-game="monopoly"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span class="g-name">Monopoly</span></div><span class="g-desc">36 kare • 4 Özel Mülk • Renk Seti</span></button>
+        <button class="game-card" data-game="monopoly"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span class="g-name">Monopoly</span></div><span class="g-desc">36 kare • 4 Özel Mülk • 2 AVM</span></button>
         <button class="game-card" data-game="voting"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11"/><path d="M12 20V5"/><path d="M20 20v-7"/></svg><span class="g-name">Rastgele Oylama</span></div><span class="g-desc">Genel + İkilem + Ekip • Grafik</span></button>
         <button class="game-card" data-game="quiz"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/></svg><span class="g-name">Parti Yarışması</span></div><span class="g-desc">Hız bonusu • Seri çarpanı</span></button>
         <button class="game-card" data-game="blindRanking"><div class="g-head"><svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><circle cx="19" cy="18" r="2"/></svg><span class="g-name">Kör Sıralama</span></div><span class="g-desc">Tek seçenek • 5/5 Kilitli Liste</span></button>
@@ -564,52 +556,54 @@ function hideModal() { document.getElementById('modalOverlay').classList.add('hi
 
 const LANDMARK_SVGS = {
   5: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M8 16l-2 4m10-4 2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg>`,
-  16: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
-  24: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v6c0 2.2 4 4 9 4s9-1.8 9-4V8M7 12v4m5-3v5m5-6v4"/></svg>`,
-  33: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18M7 17v3m10-3v3M7.5 13.5h.01M16.5 13.5h.01"/></svg>`
+  17: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+  26: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v6c0 2.2 4 4 9 4s9-1.8 9-4V8M7 12v4m5-3v5m5-6v4"/></svg>`,
+  34: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18M7 17v3m10-3v3M7.5 13.5h.01M16.5 13.5h.01"/></svg>`,
+  13: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  30: `<svg class="t-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
 };
 
-/* 36 KARE: 11x9 Izgara, 4 Köşe (0, 10, 18, 28) ve 4 Özel Mülk (5, 16, 24, 33) */
+/* 36 KARE: 11x9 Izgara, Onaylı 0–35 Dizilimi, 4 Köşe, 4 Özel Mülk, 2 AVM, 2 Kader, 2 Nasip Kısmet */
 const BOARD_TILES = [
-  { id: 0, name: 'Başlangıç', type: 'start', r: 9, c: 11 },
-  { id: 1, name: 'Eskişehir Bağları', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 10 },
-  { id: 2, name: 'Kader', type: 'kader', r: 9, c: 9 },
-  { id: 3, name: 'Battalgazi', type: 'prop', price: 60, color: '#8d5b4c', r: 9, c: 8 },
-  { id: 4, name: 'Uzun Boylu Adamı Ziyaret', type: 'tax', amount: 150, r: 9, c: 7 },
-  { id: 5, name: 'Tren Garı', type: 'landmark', price: 200, color: '#f59e0b', badge: 'ÖZEL', r: 9, c: 6 },
-  { id: 6, name: 'İldem', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 5 },
-  { id: 7, name: 'Beyazşehir', type: 'prop', price: 100, color: '#38bdf8', r: 9, c: 4 },
-  { id: 8, name: 'Nasip Kısmet', type: 'nasip', r: 9, c: 3 },
-  { id: 9, name: 'Mimsin', type: 'prop', price: 120, color: '#38bdf8', r: 9, c: 2 },
-  { id: 10, name: 'Komagene', type: 'jail', r: 9, c: 1 },
+  { id: 0, name: 'Başlangıç', type: 'start', group: 'corner', r: 9, c: 11 },
+  { id: 1, name: 'Eskişehir Bağları', type: 'prop', group: 'brown', price: 60, color: '#8d5b4c', r: 9, c: 10 },
+  { id: 2, name: 'Kader', type: 'kader', group: 'card', r: 9, c: 9 },
+  { id: 3, name: 'Battalgazi', type: 'prop', group: 'brown', price: 60, color: '#8d5b4c', r: 9, c: 8 },
+  { id: 4, name: 'Uzun Boylu Adamı Ziyaret', type: 'tax', group: 'tax', amount: 150, r: 9, c: 7 },
+  { id: 5, name: 'Tren Garı', type: 'landmark', group: 'landmark', price: 200, color: '#f59e0b', r: 9, c: 6 },
+  { id: 6, name: 'İldem', type: 'prop', group: 'lightblue', price: 100, color: '#38bdf8', r: 9, c: 5 },
+  { id: 7, name: 'Beyazşehir', type: 'prop', group: 'lightblue', price: 100, color: '#38bdf8', r: 9, c: 4 },
+  { id: 8, name: 'Mimsin', type: 'prop', group: 'lightblue', price: 120, color: '#38bdf8', r: 9, c: 3 },
+  { id: 9, name: 'Hacılar', type: 'prop', group: 'pink', price: 140, color: '#ec4899', r: 9, c: 2 },
+  { id: 10, name: 'Komagene / Ziyaret', type: 'jail', group: 'corner', r: 9, c: 1 },
 
-  { id: 11, name: 'Hacılar', type: 'prop', price: 140, color: '#ec4899', r: 8, c: 1 },
-  { id: 12, name: 'Hisarcık', type: 'prop', price: 140, color: '#ec4899', r: 7, c: 1 },
-  { id: 13, name: 'Melikgazi Belediyesi', type: 'utility', price: 150, color: '#94a3b8', r: 6, c: 1 },
-  { id: 14, name: 'Kayseri Forum', type: 'prop', price: 160, color: '#ec4899', r: 5, c: 1 },
-  { id: 15, name: 'Ağırnas', type: 'prop', price: 180, color: '#f97316', r: 4, c: 1 },
-  { id: 16, name: 'Havalimanı', type: 'landmark', price: 200, color: '#06b6d4', badge: 'ÖZEL', r: 3, c: 1 },
-  { id: 17, name: 'Alparslan', type: 'prop', price: 180, color: '#f97316', r: 2, c: 1 },
+  { id: 11, name: 'Hisarcık', type: 'prop', group: 'pink', price: 140, color: '#ec4899', r: 8, c: 1 },
+  { id: 12, name: 'Ağırnas', type: 'prop', group: 'pink', price: 160, color: '#ec4899', r: 7, c: 1 },
+  { id: 13, name: 'Kayseri Forum', type: 'mall', group: 'mall', price: 200, color: '#14b8a6', r: 6, c: 1 },
+  { id: 14, name: 'Nasip Kısmet', type: 'nasip', group: 'card', r: 5, c: 1 },
+  { id: 15, name: 'Fevzi Çakmak', type: 'prop', group: 'orange', price: 180, color: '#f97316', r: 4, c: 1 },
+  { id: 16, name: 'Alparslan', type: 'prop', group: 'orange', price: 200, color: '#f97316', r: 3, c: 1 },
+  { id: 17, name: 'Havalimanı', type: 'landmark', group: 'landmark', price: 200, color: '#06b6d4', r: 2, c: 1 },
 
-  { id: 18, name: 'Addis Ababa', type: 'pot', r: 1, c: 1 },
-  { id: 19, name: 'Tuna', type: 'prop', price: 200, color: '#f97316', r: 1, c: 2 },
-  { id: 20, name: 'Fevzi Çakmak', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 3 },
-  { id: 21, name: 'Belsin', type: 'prop', price: 220, color: '#ef4444', r: 1, c: 4 },
-  { id: 22, name: 'Esentepe', type: 'prop', price: 240, color: '#ef4444', r: 1, c: 5 },
-  { id: 23, name: 'Anafartalar', type: 'prop', price: 260, color: '#eab308', r: 1, c: 6 },
-  { id: 24, name: 'RHG Enertürk Enerji Stadyumu', type: 'landmark', price: 260, color: '#10b981', badge: 'ÖZEL', r: 1, c: 7 },
-  { id: 25, name: 'Erkilet', type: 'utility', price: 150, color: '#94a3b8', r: 1, c: 8 },
-  { id: 26, name: 'Yeşil Mahalle', type: 'prop', price: 280, color: '#eab308', r: 1, c: 9 },
-  { id: 27, name: 'Kayseri Park', type: 'prop', price: 300, color: '#22c55e', r: 1, c: 10 },
-  { id: 28, name: 'Canın Çiğköfte Çekti', type: 'gotojail', r: 1, c: 11 },
+  { id: 18, name: 'Addis Ababa', type: 'pot', group: 'corner', r: 1, c: 1 },
+  { id: 19, name: 'Tuna', type: 'prop', group: 'orange', price: 200, color: '#f97316', r: 1, c: 2 },
+  { id: 20, name: 'Anafartalar', type: 'prop', group: 'red', price: 220, color: '#ef4444', r: 1, c: 3 },
+  { id: 21, name: 'Belsin', type: 'prop', group: 'red', price: 220, color: '#ef4444', r: 1, c: 4 },
+  { id: 22, name: 'Esentepe', type: 'prop', group: 'red', price: 240, color: '#ef4444', r: 1, c: 5 },
+  { id: 23, name: 'Kader', type: 'kader', group: 'card', r: 1, c: 6 },
+  { id: 24, name: 'Yeşil Mahalle', type: 'prop', group: 'yellow', price: 260, color: '#eab308', r: 1, c: 7 },
+  { id: 25, name: 'Erkilet', type: 'prop', group: 'yellow', price: 280, color: '#eab308', r: 1, c: 8 },
+  { id: 26, name: 'RHG Enertürk Enerji Stadyumu', type: 'landmark', group: 'landmark', price: 260, color: '#10b981', r: 1, c: 9 },
+  { id: 27, name: 'Bahçelievler', type: 'prop', group: 'green', price: 300, color: '#22c55e', r: 1, c: 10 },
+  { id: 28, name: 'Canın Çiğköfte Çekti', type: 'gotojail', group: 'corner', r: 1, c: 11 },
 
-  { id: 29, name: 'Mithat Paşa', type: 'prop', price: 300, color: '#22c55e', r: 2, c: 11 },
-  { id: 30, name: 'Anayurt', type: 'prop', price: 320, color: '#22c55e', r: 3, c: 11 },
-  { id: 31, name: 'Bahçelievler', type: 'prop', price: 350, color: '#3b82f6', r: 4, c: 11 },
-  { id: 32, name: 'Mevlana', type: 'prop', price: 350, color: '#3b82f6', r: 5, c: 11 },
-  { id: 33, name: 'Otogar', type: 'landmark', price: 200, color: '#a855f7', badge: 'ÖZEL', r: 6, c: 11 },
-  { id: 34, name: 'Eğribucak', type: 'prop', price: 380, color: '#8b5cf6', r: 7, c: 11 },
-  { id: 35, name: 'Altınoluk', type: 'prop', price: 400, color: '#8b5cf6', r: 8, c: 11 }
+  { id: 29, name: 'Anayurt', type: 'prop', group: 'green', price: 300, color: '#22c55e', r: 2, c: 11 },
+  { id: 30, name: 'Kayseri Park', type: 'mall', group: 'mall', price: 200, color: '#14b8a6', r: 3, c: 11 },
+  { id: 31, name: 'Mevlana', type: 'prop', group: 'green', price: 320, color: '#22c55e', r: 4, c: 11 },
+  { id: 32, name: 'Nasip Kısmet', type: 'nasip', group: 'card', r: 5, c: 11 },
+  { id: 33, name: 'Altınoluk', type: 'prop', group: 'darkblue', price: 350, color: '#3b82f6', r: 6, c: 11 },
+  { id: 34, name: 'Otogar', type: 'landmark', group: 'landmark', price: 200, color: '#a855f7', r: 7, c: 11 },
+  { id: 35, name: 'Eğribucak', type: 'prop', group: 'darkblue', price: 400, color: '#3b82f6', r: 8, c: 11 }
 ];
 
 const KADER_CARDS = [
@@ -932,7 +926,7 @@ function renderLobby() {
   if (selected === 'voting') { settingsEl.innerHTML = `<label>Kategori <select id="setVoteCat" ${host?'':'disabled'}><option value="ALL">Tümü</option>${Object.keys(VOTING_BY_CAT).map(c => `<option value="${esc(c)}" ${st.voteCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Soru <select id="setVoteRounds" ${host?'':'disabled'}>${[5,8,10,12,15,20,30].map(n => `<option value="${n}" ${(st.voteRounds||10)==n?'selected':''}>${n}</option>`).join('')}</select></label>`; if (host) { document.getElementById('setVoteCat').onchange = e => roomRef.child('settings/voteCat').set(e.target.value); document.getElementById('setVoteRounds').onchange = e => roomRef.child('settings/voteRounds').set(+e.target.value); } }
   else if (selected === 'quiz') { settingsEl.innerHTML = `<label>Soru/kişi <select id="setQuizCount" ${host?'':'disabled'}>${[2,3,4,5].map(n => `<option value="${n}" ${(st.quizPerPlayer||2)==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Süre <select id="setQuizTime" ${host?'':'disabled'}>${[15,20,25,35].map(n => `<option value="${n}" ${(st.quizTime||25)==n?'selected':''}>${n} sn</option>`).join('')}</select></label>`; if (host) { document.getElementById('setQuizCount').onchange = e => roomRef.child('settings/quizPerPlayer').set(+e.target.value); document.getElementById('setQuizTime').onchange = e => roomRef.child('settings/quizTime').set(+e.target.value); } }
   else if (selected === 'blindRanking') settingsEl.innerHTML = `<span>Her oyuncuya farklı soru &amp; 5 rastgele seçenek</span><span>•</span><span>5/5 Kilitli Liste</span>`;
-  else settingsEl.innerHTML = `<span>1.500 TL</span><span>•</span><span>4 Özel Mülk (4/4: 2× kira)</span><span>•</span><span>Renk Seti: 1.5× kira &amp; -%25 ev</span>`;
+  else settingsEl.innerHTML = `<span>1.500 TL</span><span>•</span><span>4 Özel Mülk (4/4: 2× kira)</span><span>•</span><span>2 AVM (2/2: 250 TL)</span>`;
 
   document.getElementById('lobbyPlayers').innerHTML = list.map(p => `<div class="p-row ${p.ready&&p.online!==false?'is-ready':''} ${p.online===false?'offline':''}" style="--pcolor:${esc(p.color)}"><div class="p-left"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span class="p-name">${esc(p.name)}</span>${p.id===roomData.hostId?'<span class="tag host">Yönetici</span>':''}</div><div style="display:flex;align-items:center;gap:6px;"><span class="tag ${p.ready&&p.online!==false?'ready':''}">${p.online===false?'Bağlanıyor':(p.ready?'Hazır':'Bekliyor')}</span>${host&&p.id!==myId?`<button class="btn btn-sm btn-ghost-danger" onclick="kickPlayer('${esc(p.id)}')">At</button>`:''}</div></div>`).join('');
   const me = roomData.players?.[myId], rBtn = document.getElementById('readyToggleBtn');
@@ -1005,8 +999,9 @@ window.brHostReroll = () => { if (!isHost()) return; const gs = cloneState(roomD
 /* MONOPOLY */
 function setFx(gs, tileId, text, kind, sound, pulse = false) { gs.fx = { id: serverNow() + '_' + Math.random().toString(36).slice(2, 6), tileId, text, kind, sound, pulse }; }
 function addLog(gs, txt, highlight = false) { gs.lastLog = [txt, ...(gs.lastLog || [])].slice(0, 35); if (highlight) gs.lastHighlight = txt; }
-function logClass(txt) { if (txt.includes('Komagene')) return 'jail'; if (txt.includes('4/4') || txt.includes('devraldı')) return 'crit'; if (txt.includes('+') || txt.includes('aldı') || txt.includes('kurdu') || txt.includes('2×')) return 'plus'; if (txt.includes('-') || txt.includes('Vergi') || txt.includes('yıkıldı')) return 'minus'; return ''; }
+function logClass(txt) { if (txt.includes('Komagene')) return 'jail'; if (txt.includes('4/4') || txt.includes('2/2') || txt.includes('devraldı')) return 'crit'; if (txt.includes('+') || txt.includes('aldı') || txt.includes('kurdu') || txt.includes('2×')) return 'plus'; if (txt.includes('-') || txt.includes('Vergi') || txt.includes('yıkıldı')) return 'minus'; return ''; }
 function countOwnedLandmarks(gs, ownerId) { return BOARD_TILES.filter(t => t.type === 'landmark' && gs.ownership?.[t.id]?.ownerId === ownerId).length; }
+function countOwnedMalls(gs, ownerId) { return BOARD_TILES.filter(t => t.type === 'mall' && gs.ownership?.[t.id]?.ownerId === ownerId).length; }
 function hasFullColorSet(gs, color, ownerId) {
   if (!color || !ownerId) return false;
   const group = BOARD_TILES.filter(t => t.type === 'prop' && t.color === color);
@@ -1020,7 +1015,7 @@ function tileHouseCost(tile, gs = null, ownerId = null) {
 }
 function tileBuyoutPrice(tile, houses = 0) { return (tile.price || 0) + (houses || 0) * tileHouseCost(tile); }
 function tileSellValue(tile, houses = 0) { return Math.round(tileBuyoutPrice(tile, houses) * 0.5); }
-function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'landmark' || tile.type === 'station' || tile.type === 'utility'); }
+function isPurchasableTile(tile) { return tile && (tile.type === 'prop' || tile.type === 'landmark' || tile.type === 'mall' || tile.type === 'station' || tile.type === 'utility'); }
 function affordClass(money, cost, primary = false) { return money >= cost ? (primary ? 'btn-primary' : 'btn-can-afford') : 'btn-cant-afford'; }
 function calcRent(gs, tile, diceSum) {
   const own = gs.ownership?.[tile.id]; if (!own) return 0;
@@ -1028,6 +1023,10 @@ function calcRent(gs, tile, diceSum) {
     const n = Math.max(1, countOwnedLandmarks(gs, own.ownerId));
     const base = [50, 100, 200, 350][Math.min(3, n - 1)];
     return n === 4 ? base * 2 : base;
+  }
+  if (tile.type === 'mall') {
+    const n = Math.max(1, countOwnedMalls(gs, own.ownerId));
+    return n >= 2 ? 250 : 100;
   }
   if (tile.type === 'station') return 50 * BOARD_TILES.filter(t => t.type === 'station' && gs.ownership?.[t.id]?.ownerId === own.ownerId).length;
   if (tile.type === 'utility') return 15 * (diceSum || 7);
@@ -1076,11 +1075,18 @@ window.openTilePreview = (tileId) => {
             <div class="preview-kv"><span>Sahip</span><strong>${ownerP ? esc(ownerP.name) : 'Boş'}</strong></div>`;
   } else if (t.type === 'landmark') {
     const n = ownerP ? countOwnedLandmarks(gs, ownerP.id) : 0;
-    rows = `<div class="preview-kv"><span>Tür</span><strong>ÖZEL MÜLK</strong></div>
+    rows = `<div class="preview-kv"><span>Tür</span><strong>ÖZEL MÜLK (4'lü)</strong></div>
             <div class="preview-kv"><span>Fiyat</span><strong>${t.price} TL</strong></div>
             <div class="preview-kv"><span>Kira (1/2/3/4 adet)</span><strong>50 / 100 / 200 / 700 TL (4/4: 2×)</strong></div>
             <div class="preview-kv"><span>Devralma Bedeli</span><strong>${tileBuyoutPrice(t, 0)} TL</strong></div>
             <div class="preview-kv"><span>Sahip</span><strong>${ownerP ? `${esc(ownerP.name)} (${n}/4)` : 'Boş'}</strong></div>`;
+  } else if (t.type === 'mall') {
+    const n = ownerP ? countOwnedMalls(gs, ownerP.id) : 0;
+    rows = `<div class="preview-kv"><span>Tür</span><strong>AVM ÖZEL MÜLK (2'li)</strong></div>
+            <div class="preview-kv"><span>Fiyat</span><strong>${t.price} TL</strong></div>
+            <div class="preview-kv"><span>Kira (1/2 adet)</span><strong>100 / 250 TL (2/2 Set)</strong></div>
+            <div class="preview-kv"><span>Devralma Bedeli</span><strong>${tileBuyoutPrice(t, 0)} TL</strong></div>
+            <div class="preview-kv"><span>Sahip</span><strong>${ownerP ? `${esc(ownerP.name)} (${n}/2)` : 'Boş'}</strong></div>`;
   } else if (t.type === 'utility') {
     rows = `<div class="preview-kv"><span>Fiyat</span><strong>${t.price} TL</strong></div>
             <div class="preview-kv"><span>Kira</span><strong>Zar × 15 TL</strong></div>
@@ -1112,21 +1118,24 @@ function renderMonopoly(gs) {
       cls.push('landmark-tile');
       if (ownerP && countOwnedLandmarks(gs, ownerP.id) === 4) cls.push('lm-set');
     }
+    if (t.type === 'mall') {
+      cls.push('mall-tile');
+      if (ownerP && countOwnedMalls(gs, ownerP.id) === 2) cls.push('lm-set');
+    }
     if (t.type === 'prop' && ownerP && hasFullColorSet(gs, t.color, ownerP.id)) cls.push('color-set');
     const styleParts = [`grid-row:${t.r}`, `grid-column:${t.c}`];
     if (t.color) styleParts.push(`--lm-color:${t.color}`);
     if (ownerP && !cls.includes('color-set') && !cls.includes('lm-set')) styleParts.push(`box-shadow:inset 0 0 0 2px ${ownerP.color}`);
-    const badgeText = (t.type === 'landmark' && ownerP && countOwnedLandmarks(gs, ownerP.id) === 4) ? 'ÖZEL 2×' : t.badge;
     const tipTxt = isPurchasableTile(t)
       ? `${t.name} • ${t.price} TL${ownerP ? ` • Sahip: ${ownerP.name}` : ' • Boş'}`
       : (t.type === 'tax' ? `${t.name} • -${t.amount} TL` : t.name);
-    html += `<div class="${cls.join(' ')}" data-tile-id="${t.id}" onclick="openTilePreview(${t.id})" style="${styleParts.join(';')}">${badgeText ? `<span class="t-badge">${esc(badgeText)}</span>` : ''}<div class="tile-tip">${esc(tipTxt)}</div>${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own && t.type === 'prop' ? renderBuildingBadgesHtml(own.houses||0) : ''}${LANDMARK_SVGS[t.id] || ''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}">${esc((p.name||'?')[0].toUpperCase())}</span>`).join('')}</div></div>`;
+    html += `<div class="${cls.join(' ')}" data-tile-id="${t.id}" onclick="openTilePreview(${t.id})" style="${styleParts.join(';')}"><div class="tile-tip">${esc(tipTxt)}</div>${t.color?`<div class="t-bar" style="background:${t.color}"></div>`:''}${ownerP?`<span class="t-owner" style="background:${esc(ownerP.color)}"></span>`:''}${own && t.type === 'prop' ? renderBuildingBadgesHtml(own.houses||0) : ''}${LANDMARK_SVGS[t.id] || ''}<div class="t-name">${esc(t.name)}</div>${t.type==='pot'?`<div class="t-price" style="color:#86efac;">${gs.pot||0} TL</div>`:(t.price?`<div class="t-price">${t.price}</div>`:(t.amount?`<div class="t-price" style="color:#fca5a5;">-${t.amount}</div>`:''))}<div class="t-pawns">${pawnsHere.map(p=>`<span class="pawn ${p.id===activeP.id&&!gs.winnerId?'active-pulse':''}" style="background:${esc(p.color)}">${esc((p.name||'?')[0].toUpperCase())}</span>`).join('')}</div></div>`;
   }
   const canRollNow = isMyTurn && !gs.awaitingAction && !isRolling && !isMoving && (!activeP.inJail || gs.jailPaidThisTurn);
   html += `<div class="board-center"><div class="center-top"><div class="pot-display">Havuz: ${gs.pot||0} TL</div>${gs.lastHighlight?`<div class="event-strip">${esc(gs.lastHighlight)}</div>`:''}</div><div class="turn-banner">${gs.winnerId?`Kazanan: ${esc(gs.players.find(p=>p.id===gs.winnerId)?.name||'')}`:`<span class="pawn" style="background:${esc(activeP.color)};width:14px;height:14px;">${esc((activeP.name||'?')[0].toUpperCase())}</span> ${esc(activeP.name)}${activeP.inJail&&!gs.jailPaidThisTurn?` <span class="jail-tag">Komagene ${activeP.jailTurns}/3</span>`:''}`}</div><div class="dice-row"><div id="die0" class="die ${isRolling?'rolling':''}">${gs.dice?.[0]||1}</div><div id="die1" class="die ${isRolling?'rolling':''}">${gs.dice?.[1]||1}</div></div><div>${canRollNow?`<button class="btn btn-primary" style="padding:10px 28px;" onclick="rollDice()">Zar At</button>`:''}</div><div class="mono-log">${(gs.lastLog||[]).map(l=>`<div class="log-item ${logClass(l)}">${esc(l)}</div>`).join('')}</div></div>`;
   boardEl.innerHTML = html; syncDiceRollVisual(isRolling, `${gs.rollSeq||0}_${gs.rollStart||0}`); if (isMoving && activeP) observeRemoteStepWalk(gs);
   if (gs.fx) triggerBoardFx(gs.fx);
-  document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => `<div class="side-player ${idx===gs.turnIndex&&!gs.winnerId?'active':''} ${p.bankrupt?'bankrupt':''}"><div class="sp-head"><span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${p.inJail?`<span class="jail-tag">${p.jailTurns}/3</span>`:''}</span><span class="sp-cash">${p.bankrupt?'İFLAS':p.money+' TL'}</span></div><div class="sp-props">${BOARD_TILES.filter(t=>ownMap[t.id]?.ownerId===p.id).map(t=>`<span class="prop-chip" style="border-left-color:${t.color||'#64748b'}">${t.type==='landmark'?'★ ':''}${esc(t.name)}</span>`).join('')}</div></div>`).join('');
+  document.getElementById('monopolySide').innerHTML = gs.players.map((p, idx) => `<div class="side-player ${idx===gs.turnIndex&&!gs.winnerId?'active':''} ${p.bankrupt?'bankrupt':''}"><div class="sp-head"><span style="display:flex;align-items:center;gap:5px;overflow:hidden;"><span class="pawn-dot" style="background:${esc(p.color)}"></span><span>${esc(p.name)}</span>${p.inJail?`<span class="jail-tag">${p.jailTurns}/3</span>`:''}</span><span class="sp-cash">${p.bankrupt?'İFLAS':p.money+' TL'}</span></div><div class="sp-props">${BOARD_TILES.filter(t=>ownMap[t.id]?.ownerId===p.id).map(t=>`<span class="prop-chip" style="border-left-color:${t.color||'#64748b'}">${t.type==='landmark'?'★ ':(t.type==='mall'?'◆ ':'')}${esc(t.name)}</span>`).join('')}</div></div>`).join('');
 
   if (gs.winnerId) { const w = gs.players.find(p => p.id === gs.winnerId); showModal('Oyun Bitti', `<strong>${esc(w?.name||'')}</strong> kazandı.`, isHost() ? `<button class="btn btn-primary" onclick="startSelectedGame();hideModal();">Yeniden Başlat</button>` : ''); return; }
   if (isMyTurn && !isRolling && !isMoving) {
@@ -1138,13 +1147,15 @@ function renderMonopoly(gs) {
     const act = gs.awaitingAction;
     if (act?.type === 'buy') {
       const tile = BOARD_TILES[act.tileId]; if (!tile) return;
-      const isLandmark = tile.type === 'landmark', canHouses = tile.type === 'prop';
+      const isLandmark = tile.type === 'landmark', isMall = tile.type === 'mall', canHouses = tile.type === 'prop';
       const hCost = tileHouseCost(tile, gs, activeP.id), p0 = tile.price, p1 = p0 + hCost, p2 = p0 + 2 * hCost, p3 = p0 + 3 * hCost;
       const desc = isLandmark
         ? `Paran: <strong>${activeP.money} TL</strong> • <strong>ÖZEL MÜLK</strong><br/>Kira: 1 adet 50 • 2 adet 100 • 3 adet 200 • 4/4: 700 TL (2×)`
-        : `Paran: <strong>${activeP.money} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`;
+        : (isMall
+          ? `Paran: <strong>${activeP.money} TL</strong> • <strong>AVM ÖZEL MÜLK</strong><br/>Kira: 1 adet 100 • 2/2 Set: 250 TL`
+          : `Paran: <strong>${activeP.money} TL</strong> • Kira: ${tileBaseRent(tile)} TL${canHouses ? `<br/>Ev başı: ${hCost} TL • Otel için bu kareye tekrar gelmelisin.` : ''}`);
       showEventCardModal({
-        kind: isLandmark ? 'landmark' : 'nasip', badge: isLandmark ? 'ÖZEL MÜLK FIRSATI' : 'SATIN ALMA', serial: `#${tile.id}`, title: tile.name, text: desc, chipText: `${p0} TL`, chipClass: 'pos',
+        kind: (isLandmark || isMall) ? 'landmark' : 'nasip', badge: isLandmark ? 'ÖZEL MÜLK FIRSATI' : (isMall ? 'AVM FIRSATI' : 'SATIN ALMA'), serial: `#${tile.id}`, title: tile.name, text: desc, chipText: `${p0} TL`, chipClass: 'pos',
         actionsHtml: (canHouses
           ? `<div class="buy-grid">
               <button class="btn ${affordClass(activeP.money,p0,true)}" ${activeP.money>=p0?'':'disabled'} onclick="buyProperty(${tile.id},0)">Arsa (${p0})</button>
@@ -1161,7 +1172,7 @@ function renderMonopoly(gs) {
       const tile = BOARD_TILES[act.tileId], own = gs.ownership?.[tile?.id] || {}, ownerP = gs.players.find(p => p.id === own.ownerId);
       if (!tile) return;
       const price = act.buyoutPrice || tileBuyoutPrice(tile, own.houses || 0);
-      const bText = tile.type === 'landmark' ? ' özel mülkünü' : (own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : ''));
+      const bText = (tile.type === 'landmark' || tile.type === 'mall') ? ' özel mülkünü' : (own.houses >= 4 ? ' (OTEL dahil)' : (own.houses > 0 ? ` (${own.houses} ev dahil)` : ''));
       showEventCardModal({ kind: 'kader', badge: 'MÜLK DEVRALMA', serial: `#${tile.id}`, title: tile.name, text: `${ownerP?.name || 'Rakip'} oyuncusuna kiranı ödedin. Bu${bText} ${price} TL karşılığında devralabilirsin.`, chipText: `${price} TL → ${ownerP?.name || 'Rakip'}`, chipClass: 'warn', actionsHtml: `<div class="modal-row"><button class="btn ${affordClass(activeP.money,price,true)}" ${activeP.money>=price?'':'disabled'} onclick="buyoutProperty(${tile.id})">Devral (${price} TL)</button><button class="btn" onclick="skipAction(${act.isDouble?'true':'false'})">Geç</button></div>` });
       return;
     }
@@ -1273,8 +1284,9 @@ window.buyProperty = (tileId, houseCount = 0) => {
   p.money -= totalCost; gs.ownership = gs.ownership || {};
   gs.ownership[tileId] = { ownerId: p.id, houses: h };
   setFx(gs, tileId, `-${totalCost} TL`, 'minus', 'buy', true);
-  addLog(gs, `${p.name}, ${tile.name} ${tile.type === 'landmark' ? 'özel mülkünü ' : ''}aldı${h > 0 ? ` (+${h} ev)` : ''}.`);
+  addLog(gs, `${p.name}, ${tile.name} ${(tile.type === 'landmark' || tile.type === 'mall') ? 'özel mülkünü ' : ''}aldı${h > 0 ? ` (+${h} ev)` : ''}.`);
   if (tile.type === 'landmark' && countOwnedLandmarks(gs, p.id) === 4) addLog(gs, `${p.name} 4/4 özel mülkü topladı! Kira kalıcı 2×!`, true);
+  if (tile.type === 'mall' && countOwnedMalls(gs, p.id) === 2) addLog(gs, `${p.name} 2/2 AVM setini topladı! Kira 250 TL!`, true);
   gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
 };
 window.buyoutProperty = (tileId) => {
@@ -1290,6 +1302,7 @@ window.buyoutProperty = (tileId) => {
   setFx(gs, tileId, `DEVRALINDI`, 'plus', 'buy', true);
   addLog(gs, `${p.name}, ${tile.name} karesini devraldı${hadBuildings ? ' (ev/oteller yıkıldı)' : ''}.`, true);
   if (tile.type === 'landmark' && countOwnedLandmarks(gs, p.id) === 4) addLog(gs, `${p.name} 4/4 özel mülkü topladı! Kira kalıcı 2×!`, true);
+  if (tile.type === 'mall' && countOwnedMalls(gs, p.id) === 2) addLog(gs, `${p.name} 2/2 AVM setini topladı! Kira 250 TL!`, true);
   gs.awaitingAction = null; if (!isDouble) advanceTurn(gs); hideModal(); saveMono(gs);
 };
 window.upgradeProperty = (tileId) => {
